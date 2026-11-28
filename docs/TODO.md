@@ -9,13 +9,15 @@
 
 ### 1. 读取失败：剩下 zip 类失败待查
 - 证据（D1，11-24 至 11-27）：`analyze_fail` 里 `error:zip:zip` 5 次（首页 3、/pt/ 1、/premiere-2026-to-2025/ 1，其中 2 个大于 50 MB），说明用户传了 zip 但里面没找到 .prproj，或解压失败；另有 `error:mp4` 1 次、`error:prin` 1 次（传错文件）。`not_project:prproj:xml` 0 次，“用户传未压缩 XML”的推测目前没有证据。
-- 下一步：攒到 10 条 zip 失败后，看是否值得改提示（例如“zip 里要包含 .prproj 或整个 Production 文件夹”），或支持更大的 zip。
+- 11-28 起分开统计 ZIP 解压失败（zip_unpack）和单个 ZIP 解开后缺少工程（zip_no_project）。旧的 5 次无法追溯归类。按自然使用的新增原因决定是否调整入口说明或优化解压。
 - 日期：2026-11-28 更新
 
 ### 2. “工程可能已损坏”页：4 周后看效果
 - 状态：11-23 已在页面上加了从 Auto-Save 找回旧版本的步骤（da7a28c）。
 - 下一步：12-21 前后看这一页的点击和分析失败有没有变化。
 - 日期：2026-11-24 记录
+
+- 11-28 查 GSC，过去 3 个月窗口里有数据的日期为 11-11 至 11-26。全站 59 点击 / 752 曝光；27→2026 页 2 / 84，平均排名 7.1，可见查询只有两条各 1 次曝光；损坏页 0 / 23，平均排名 11，完整报错词 4 次曝光。当前保留两个标题，12-21 按页和查询复查。另关注 PRPROJ→XML 页（0 / 78）和 Production 页（0 / 66）。
 
 ### 3. Ableton 页面没在真软件里验证过（只能人做）
 - 11-28 用 [2Percent.als 原工程](https://github.com/djaboxx/iron-static/blob/946337f3317c8ad89c1b06b69c15465488f38431/ableton/sessions/Internal%20Project/2Percent.als)（Creator 为 Live 12.3.7）运行 downgradeTo11，解压两端 XML 比对。前后均有 6 个 MIDI 轨、4 个组轨、3 个返回轨、23 个 MIDI Clip、0 个音频 Clip。24 个 SampleRef 和 196 个 FileRef 数量一致；392 项相对及绝对路径按值和出现次数比对一致。

@@ -27,7 +27,7 @@
   const getWorker = () => {
     if (worker) return worker;
     worker = new Worker('/worker.js', { type: 'module' });
-    worker.onmessage = (e) => { const p = pending.get(e.data.id); if (!p) return; pending.delete(e.data.id); e.data.ok ? p.resolve(e.data.result) : p.reject(new Error(e.data.error)); };
+    worker.onmessage = (e) => { const p = pending.get(e.data.id); if (!p) return; pending.delete(e.data.id); e.data.ok ? p.resolve(e.data.result) : p.reject(Object.assign(new Error(e.data.error), { code: e.data.code, path: e.data.path })); };
     worker.onerror = (e) => {
       if (e && e.preventDefault) e.preventDefault();
       try { worker.terminate(); } catch (_) { /* ignore */ }
@@ -138,7 +138,13 @@
       const maxSeen = analysis.mode === 'production' ? analysis.version : Math.max(...analysis.items.filter((it) => !it.error).map((it) => it.version));
       setStatus(maxSeen > newest ? MSG.untested : '', maxSeen > newest ? 'error' : '');
       if (maxSeen > newest) addReportLink(`project version ${maxSeen}`);
-    } catch (err) { track('analyze_fail', `error:${await describe(items[0])}`); setStatus(tErr(err.message), 'error'); addReportLink(err.message); }
+    } catch (err) {
+      const kind = ['zip_unpack', 'zip_no_project'].includes(err.code) ? err.code : 'error';
+      const input = items.find(item => item.path === err.path) || items[0];
+      track('analyze_fail', `${kind}:${await describe(input)}`);
+      setStatus(tErr(err.message), 'error');
+      addReportLink(err.message);
+    }
   }
 
   async function convert() {

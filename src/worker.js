@@ -12,7 +12,7 @@ async function load(items) {
     const bytes = new Uint8Array(await it.file.arrayBuffer());
     if (/\.zip$/i.test(it.path)) {
       let entries;
-      try { entries = unzipSync(bytes); } catch (_) { throw new Error(`${it.path} could not be unzipped.`); }
+      try { entries = unzipSync(bytes); } catch (_) { throw Object.assign(new Error(`${it.path} could not be unzipped.`), { code: 'zip_unpack', path: it.path }); }
       for (const [p, b] of Object.entries(entries)) {
         if (p.endsWith('/') || p.startsWith('__MACOSX/') || /(^|\/)\.DS_Store$/.test(p)) continue;
         files.push({ path: p, bytes: b });
@@ -22,7 +22,7 @@ async function load(items) {
   return files;
 }
 
-function analyse(files) {
+function analyse(files, items = []) {
   const prodset = files.filter((f) => isProdset(f.path));
   if (prodset.length === 1) {
     const v = prodsetVersion(prodset[0].bytes);
@@ -30,6 +30,9 @@ function analyse(files) {
   }
   if (prodset.length > 1) throw new Error('These files contain more than one .prodset. Convert one Production at a time.');
   const projects = files.filter((f) => isProj(f.path));
+  if (!projects.length && items.length === 1 && /\.zip$/i.test(items[0].path)) {
+    throw Object.assign(new Error('No Premiere Pro project (.prproj) found.'), { code: 'zip_no_project' });
+  }
   if (!projects.length) throw new Error('No Premiere Pro project (.prproj) found.');
   return { mode: 'projects', items: projects.map((f) => { try { const i = inspect(f.bytes); return { path: f.path, version: i.version, release: i.release }; } catch (e) { return { path: f.path, error: e.message, code: e.code || 'read' }; } }) };
 }
@@ -41,7 +44,7 @@ self.onmessage = async (e) => {
   try {
     if (type === 'analyse') {
       cache = await load(payload.items);
-      self.postMessage({ id, ok: true, result: { ...analyse(cache), firstProduction: FIRST_PRODUCTION_VERSION } });
+      self.postMessage({ id, ok: true, result: { ...analyse(cache, payload.items), firstProduction: FIRST_PRODUCTION_VERSION } });
     } else if (type === 'convert') {
       const target = payload.target;
       const a = analyse(cache);
@@ -69,6 +72,6 @@ self.onmessage = async (e) => {
     }
   } catch (err) {
     const msg = err?.message && err.message !== '[object Object]' ? err.message : 'Something went wrong while reading these files.';
-    self.postMessage({ id, ok: false, error: msg });
+    self.postMessage({ id, ok: false, error: msg, code: err.code, path: err.path });
   }
 };

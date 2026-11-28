@@ -85,6 +85,15 @@ fs.writeFileSync(prodZip, Buffer.from(zipSync({
   const st = await p.textContent('#status'); const cell = await p.textContent('#items').catch(() => '');
   check('bad file message', /could not be read|does not look like/i.test(st + cell), (st + ' ' + cell).trim().slice(0, 120));
   if (!process.env.BASE_URL) {
+    for (const [code, bytes] of [
+      ['zip_unpack', Buffer.from([0x50, 0x4b, 0])],
+      ['zip_no_project', zipSync({ 'notes.txt': Buffer.from('no project') })],
+    ]) {
+      const event = p.waitForRequest(req => req.url().endsWith('/api/e') && req.postData()?.includes('analyze_fail'));
+      await p.setInputFiles('#file', { name: 'input.zip', mimeType: 'application/zip', buffer: Buffer.from(bytes) });
+      const detail = JSON.parse((await event).postData()).d;
+      check(code, detail === code + ':zip:zip:lt1mb', detail);
+    }
     for (const [reason, buffer, message] of [
       ['gzip', Buffer.from([0x1f, 0x8b, 0]), 'could not be decompressed'],
       ['no-version', zlib.gzipSync('<PremiereData/>'), 'Could not find the project version'],
