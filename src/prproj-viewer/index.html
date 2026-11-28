@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--ROBOTS-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRPROJ File Viewer: See Inside a Premiere Project | OpenOlder</title>
+<meta name="description" content="Open a .prproj file without Premiere Pro: see which Premiere version saved it, its sequences and bins, and every media file it links to. Free, runs in your browser, nothing uploaded.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenOlder PRPROJ File Viewer","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a .prproj file?","acceptedAnswer":{"@type":"Answer","text":"It is an Adobe Premiere Pro project. It holds the edit (sequences, bins, cuts, effects) and links to your media files, but not the media itself. Inside, it is gzip-compressed XML."}},{"@type":"Question","name":"Can I open a .prproj file without Premiere Pro?","acceptedAnswer":{"@type":"Answer","text":"You can see what is inside it: this viewer shows the Premiere version that saved it, the sequences, bins and the media files it links to. To play or edit the timeline you still need Premiere Pro."}},{"@type":"Question","name":"Can it convert a .prproj to MP4?","acceptedAnswer":{"@type":"Answer","text":"No. A project only points to media files and describes the edit; making a video means rendering every clip and effect, which only Premiere Pro (or Media Encoder) can do."}}]}]</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="22" height="22">OpenOlder</a>
+  <nav class="topnav"><a href="/">Premiere Pro</a><a href="/ableton-12-to-11/">Ableton Live</a><a href="/licenses/">Licenses</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>PRPROJ File Viewer</h1>
+  <p class="subtitle">See what's inside a Premiere Pro project without opening Premiere: the version that saved it, its sequences and bins, and the media files it needs.</p>
+  <div class="tool">
+    <div class="convert-row"><span class="pill">.prproj</span><span class="arrow" aria-hidden="true">→</span><span class="pill">version, sequences, media list</span></div>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a .prproj file">
+      <span class="btn-choose">Choose project</span>
+      <span class="drop-hint">or drop a .prproj file here</span>
+      <span class="drop-meta">Read only: nothing is changed or uploaded. Media files are not needed.</span>
+      <input id="file" type="file" accept=".prproj" hidden>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="result" hidden><div id="report"></div></div>
+  </div>
+  <ul class="trust"><li>Files stay on your device</li><li>No sign-up</li><li>Free</li></ul>
+</div></section>
+
+<main class="wrap content">
+  <section>
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li>Choose or drop a .prproj file. Auto-save copies from the Adobe Premiere Pro Auto-Save folder work too.</li>
+      <li>Read which Premiere version saved it. If it's newer than yours, you can <a href="/">convert it for an older Premiere Pro</a>.</li>
+      <li>Check the sequences and bins, and download the media list as CSV to see which files you need to copy or relink.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>What a .prproj file contains</h2>
+    <p>A Premiere Pro project is gzip-compressed XML. It stores the edit: bins, sequences, the cuts on every track, effects and settings. It does not contain your video, audio or images; it only records where they were on the computer that saved it. That is why a project sent on its own opens with "media offline", and why the media list here is useful before you hand a project over or archive it.</p>
+  </section>
+  <section>
+    <h2>What it can't do</h2>
+    <ul>
+      <li>It doesn't play the timeline or render a video. Turning a project into an MP4 needs Premiere Pro or Media Encoder, because every clip and effect has to be rendered.</li>
+      <li>It lists media by the path stored in the project. It can't check whether those files still exist on your computer.</li>
+      <li>Very large projects (hundreds of MB once decompressed) show the version only.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>FAQ</h2>
+    <details><summary>What is a .prproj file?</summary><p>It is an Adobe Premiere Pro project. It holds the edit (sequences, bins, cuts, effects) and links to your media files, but not the media itself.</p></details>
+    <details><summary>Can I open a .prproj file without Premiere Pro?</summary><p>You can see what is inside it with this viewer. To play or edit the timeline you still need Premiere Pro.</p></details>
+    <details><summary>How do I find out which Premiere version a project was saved in?</summary><p>Drop it here: the "Saved with" line shows the release, for example Premiere Pro 2026 or Premiere 27, and the internal project version number.</p></details>
+    <details><summary>Is my project uploaded?</summary><p>No. The file is read by your browser on your computer and never leaves it.</p></details>
+  </section>
+  <section>
+    <h2>Other pages</h2>
+    <div class="linkgrid"><a href="/">Open newer Premiere projects in older versions</a><a href="/premiere-27-to-2026/">Premiere 27 to 2026</a><a href="/prproj-to-xml/">PRPROJ to XML</a><a href="/fcpxml-to-xml/">FCPXML to Premiere XML</a></div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap footer-in">
+  <div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="20" height="20">OpenOlder</a></div>
+  <div class="footer-links"><a href="/about/">About</a><a href="/licenses/">Open-source licenses</a></div>
+</div><div class="wrap"><p class="small muted legal">OpenOlder is an independent tool, not affiliated with or endorsed by Adobe. Adobe and Premiere Pro are trademarks of Adobe. Project reading based on prem-down by Luis Gómez Gutiérrez (MIT).</p></div></footer>
+<script src="/app-view.js" defer></script>
+</body>
+</html>

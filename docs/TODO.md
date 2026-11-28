@@ -39,13 +39,27 @@
 
 ### 7. 扩展页候选（选词线 11-28 路线图）
 - 来源：选词线的补充（Jiayi 本机 `~/Projects/哥飞知识库/页面路线图-openolder-2026-11-28.md`）。降版本类词在 Semrush 美国库单个只有每月 20–30 次，以后选页以本站 Search Console 的真实查询为准，Semrush 只作参考。
-- **① prproj 文件查看器（采纳，排第一）**：不装 Premiere 也能看工程里的版本号、序列和素材列表。prproj file 170/KD26、prproj 110/KD17。现有工具拖入文件后已经能显示“用哪个版本保存”，解析可以复用，工作量小。本站 Search Console 里已有 prproj xml / prproj to xml 一类查询，说明有人在查 prproj 文件本身。计划：12 月初做成一个真实可用的工具页（从 src/pages.json 生成），只显示信息、不上传；做好后请求编入索引并推送 IndexNow。
-- **② FCPXML ↔ Premiere XML 互转（暂缓）**：fcpxml 110/KD27。格式映射复杂。等本站 Search Console 出现 fcpxml 相关查询，或 ① 上线后有数据再定；做的话先只转时间线结构。
-- **③ After Effects 降版本（先不做）**：.aep 是二进制格式，AE 自己只能另存为上一个版本。只在有空时做一次技术可行性检查，不排期。
+- 11-28 Jiayi 决定 ①②③ 都做（“都做了吧”）。① ② 已上线，见“最近完成”；下面是还要人做和要看的。
+- **① /prproj-viewer/ 待办**：上线后请求编入索引、推 IndexNow；12-21 看 Search Console 里 prproj file / prproj viewer / open prproj 一类查询和 D1 的 view_ok / view_fail。
+- **② /fcpxml-to-xml/（beta）待办**：只有合成样例和 OpenTimelineIO 自带的真实 FCP / Premiere 导出样例测过，还没在真软件里导入过。要人做：
+  - Premiere：拿一个 Final Cut 导出的 .fcpxml（没有 Final Cut 可以用 DaVinci Resolve 免费版导出一个）转成 .xml，在 Premiere 2026 里 File > Import，记录：轨道数、每个片段位置、素材能否自动链接、有无报错。
+  - 反方向：Premiere 导出 Final Cut Pro XML，转成 .fcpxml，在 DaVinci Resolve（免费版即可）File > Import > Timeline 导入，记录同样几项。有 Final Cut 的话也导一次。
+  - 两边都通过再去掉 beta；12-21 看 D1 的 tl_ok / tl_fail 和查询词。
+- **③ After Effects 降版本：技术检查结论（11-29）——技术上有门路，但这次不做页面。**
+  - .aep 是 RIFX 二进制（大端 RIFF），开头 `head` 块里有一个“文件格式版本”字节（AE 大版本号 + 71，AE 26 = 97），AE 打开时只要这个值比自己大就拒绝。这和 Premiere 27→2026 的情况类似：门槛可能主要是版本号。
+  - 但不只是版本号：开源的 MIT 解析库 forticheprod/aep_parser（py_aep，能读也能写 .aep）整理了各版本新建工程写入的块的差异（例如 AE 26 新增 UTF-8 代码页标记和视图图层字段，AE 25 新增标记材质阴影 alpha 等）。真实工程里新版本特效、表达式引擎等数据更多，降版本要按版本删改这些块，风险比 Premiere 高。
+  - 需求面：AE 自带“另存为前两个大版本”（26 可存 25.x / 24.x），所以真正需要的是“手上没有新版 AE 的人”，和 Premiere 那边的用户是同一类人。
+  - 没法在这里验证：该库的 AE 2018 / 2022–2026 样例工程存在 Git LFS 里，这里拿不到实体文件；更关键的是要真 AE 打开才算数。
+  - 如果以后要做，第一步：Jiayi 在 Creative Cloud 装 AE 2026 和 2025，用同一个简单工程分别保存两份发给 Claude 比对；先只做“新一版 → 上一版”，并且等本站 Search Console 出现 after effects / aep 相关查询再排期。
 - **不做**：prproj 转 mp4（要渲染整个工程，浏览器做不到）；不给 SketchUp、Illustrator 等专有格式做假的降版本工具，最多写“各软件如何另存旧版本”的教程页。
-- 日期：2026-11-28 记录
+- 日期：2026-11-29 更新
 
 ## 最近完成
+- 2026-11-29 新上线两个手写工具页（不走 pages.json 模板，因为模板是降版本工具）：
+  - /prproj-viewer/：拖入 .prproj 显示保存版本、序列（名称和画幅）、素材箱、片段数、链接的素材文件（可下载 CSV），Premiere 自带的彩条、黑场、字幕单独列出。只读，不上传。
+  - /fcpxml-to-xml/（beta）：Final Cut .fcpxml ⇄ Premiere XML（FCP7 xmeml）自动识别方向。只转时间线结构：序列、帧率、尺寸、起始时间码、视音频轨、片段位置和出入点、空隙、连接片段、次级故事情节、复合片段（展开）、多机位（取当前机位）、立体声；转场、特效、字幕、标记、变速只统计不转。.fcpxmld 包会提示用户取出 Info.fcpxml。
+  - 验证：npm test（新增 prproj-view 6 条、timeline 5 条）；用 OpenTimelineIO 带的真实 Final Cut 导出（含复合片段、次级故事情节、转场）和真实 Premiere 导出（含转场切点、立体声拆轨、嵌套序列）做往返对比，片段位置一致（OpenTimelineIO 自己读复合片段和 tcStart 有误差，已按 Apple 官方 DTD 核对以本工具为准）；新增 scripts/smoke-tools.cjs 浏览器测试。
+  - 首页及各降版本页的“Other pages”加了两个新页链接；站点地图、llms.txt 已加；D1 统计新增 view_ok / view_fail / view_csv / tl_ok / tl_fail / tl_download。
 - 2026-11-28 单项读取失败显示具体错误，D1 记录原因及输入特征。北京时间 14:52 在 /premiere-27-to-2026/ 验收通过：正常 Premiere 27 样本下载成功，解压核对工程版本为 45（2026）；损坏 gzip 显示无法解压。D1 当日 analyze_ok single:27 从 1 到 2，convert_ok single:2026 从 2 到 3，analyze_fail gzip:prproj:gzip:lt1mb 从 0 到 1。复盘时三项各扣除一次自测。
 - 2026-11-28 大项目修复：11-25 至 11-27 /premiere-27-to-2026/ 上 5 次“不是工程文件”（gzip、10 MB 以上）和 3 次转换出错，原因是大项目解压后超过浏览器字符串上限（约 5.4 亿字符，项目压缩率约 14 倍）。现在识别版本只解压开头；只改版本号的转换（27→2026 等）边解压边压缩，6 亿字符的模拟项目 27 秒转完；转到 2025 及更早仍要整体处理，太大时给出说明而不是报错；转换引擎崩溃时页面不再卡住。统计里转换失败细分为 too_large / crash / damaged / error，新增 crash 事件。
 - 2026-11-28 合并 main 到部署分支 demo-v0.1：推广文档和 11-25 至 11-28 的 TODO 记录进入部署分支，两边重新一致（原待办第 6 项）。

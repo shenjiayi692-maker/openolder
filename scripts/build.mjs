@@ -31,6 +31,12 @@ for (const f of ['lib/prproj.js', 'lib/als.js']) {
   fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace("from 'fflate'", "from '../vendor/fflate.js'"));
 }
 
+// Hand-written tool pages (src/<slug>/index.html) besides the Premiere converter pages.
+const TOOLS = [
+  { slug: 'prproj-viewer', name: 'PRPROJ file viewer', updated: '2026-11-28', about: 'see which Premiere version saved a .prproj, its sequences, bins and the media files it links to, without Premiere.' },
+  { slug: 'fcpxml-to-xml', name: 'FCPXML to Premiere XML (beta)', updated: '2026-11-28', about: 'convert a Final Cut Pro .fcpxml timeline to Premiere Pro XML and back; keeps tracks, cuts and media links.' },
+];
+
 // Premiere pages from the template
 const pages = JSON.parse(fs.readFileSync(path.join(src, 'pages.json'), 'utf8'));
 const tpl = fs.readFileSync(path.join(src, 'template.html'), 'utf8');
@@ -67,7 +73,7 @@ function render(p, l) {
   const steps = p.steps.map((s) => `<li>${esc(s)}</li>`).join('');
   const related = (l
     ? [...Object.entries(l.pages).filter(([s]) => s !== p.slug).map(([s, o]) => [`/${locSlug(l, s)}/`, o.h1.replace(/"/g, '')]), ['/', ui.moreEnglish], ['/ableton-12-to-11/', 'Ableton Live 12 → 11']]
-    : [...pages.filter((o) => o.slug !== p.slug).map((o) => [o.slug ? `/${o.slug}/` : '/', o.h1.replace(/"/g, '')]), ['/ableton-12-to-11/', 'Ableton Live 12 to 11']])
+    : [...pages.filter((o) => o.slug !== p.slug).map((o) => [o.slug ? `/${o.slug}/` : '/', o.h1.replace(/"/g, '')]), ...TOOLS.map((t) => [`/${t.slug}/`, t.name]), ['/ableton-12-to-11/', 'Ableton Live 12 to 11']])
     .map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join('');
   let compare = '';
   if (p.compare) {
@@ -126,7 +132,7 @@ for (const p of pages) {
 }
 
 // hand-written pages: add robots, canonical and share-preview tags
-const STATIC = ['licenses', 'ableton-12-to-11', 'about', 'changelog'];
+const STATIC = ['licenses', 'ableton-12-to-11', 'about', 'changelog', ...TOOLS.map((t) => t.slug)];
 for (const slug of STATIC) {
   const p = path.join(dist, slug, 'index.html');
   let html = fs.readFileSync(p, 'utf8');
@@ -136,12 +142,12 @@ for (const slug of STATIC) {
   fs.writeFileSync(p, html.replace('<!--ROBOTS-->', head));
 }
 
-const slugs = [...pages.map((p) => p.slug), 'ableton-12-to-11', 'about', 'changelog'];
-const updated = Object.fromEntries([...pages.map((p) => [p.slug, p.updated]), ...translated.map((t) => [t.slug, t.updated])]);
+const slugs = [...pages.map((p) => p.slug), ...TOOLS.map((t) => t.slug), 'ableton-12-to-11', 'about', 'changelog'];
+const updated = Object.fromEntries([...pages.map((p) => [p.slug, p.updated]), ...translated.map((t) => [t.slug, t.updated]), ...TOOLS.map((t) => [t.slug, t.updated])]);
 const xalt = (slug) => alternates(slug).map(([h, u]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${u}"/>`).join('');
 const smEntries = [...slugs.map((s) => [s, s]), ...translated.map((t) => [t.slug, t.en])];
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${smEntries.map(([s, en]) => `  <url><loc>${url(s)}</loc><lastmod>${updated[s] || CONTENT_UPDATED}</lastmod>${pages.some((p) => p.slug === en) ? xalt(en) : ''}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
-fs.writeFileSync(path.join(dist, 'llms.txt'), `# OpenOlder\n\n> Free browser tools that let older software open newer project files. Files are processed in the browser and never uploaded.\n\n## Premiere Pro\n${pages.map((p) => `- [${p.h1.replace(/"/g, '')}](${url(p.slug)}): ${p.description}`).join('\n')}\n\n## Ableton Live\n- [Ableton Live 12 to 11 (beta)](${url('ableton-12-to-11')}): inspect a Live set and convert a Live 12 set for Live 11.\n\n## About\n- [About OpenOlder](${url('about')}): who makes it, how it works, contact\n`);
+fs.writeFileSync(path.join(dist, 'llms.txt'), `# OpenOlder\n\n> Free browser tools that let older software open newer project files. Files are processed in the browser and never uploaded.\n\n## Premiere Pro\n${pages.map((p) => `- [${p.h1.replace(/"/g, '')}](${url(p.slug)}): ${p.description}`).join('\n')}\n\n## More video project tools\n${TOOLS.map((t) => `- [${t.name}](${url(t.slug)}): ${t.about}`).join('\n')}\n\n## Ableton Live\n- [Ableton Live 12 to 11 (beta)](${url('ableton-12-to-11')}): inspect a Live set and convert a Live 12 set for Live 11.\n\n## About\n- [About OpenOlder](${url('about')}): who makes it, how it works, contact\n`);
 fs.writeFileSync(path.join(dist, '404.html'), fs.readFileSync(path.join(dist, 'index.html'), 'utf8'));
 console.log(`Built ${pages.length + translated.length + STATIC.length} pages into dist/ for ${SITE}${NOINDEX ? ' (noindex preview)' : ''}`);

@@ -33,7 +33,7 @@ fs.writeFileSync(prodZip, Buffer.from(zipSync({
 
 (async () => {
   const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined;
-  const b = await chromium.launch(proxy ? { proxy } : {});
+  const b = await chromium.launch({ ...(proxy ? { proxy } : {}), ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
   let fail = 0;
   const check = (label, cond, extra = '') => { console.log(`${cond ? 'PASS' : 'FAIL'} ${label} ${extra}`); if (!cond) fail++; };
   async function run(pagePath, setFiles, pick, useFolder) {

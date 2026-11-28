@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--ROBOTS-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FCPXML to Premiere XML Converter (and Back) | OpenOlder</title>
+<meta name="description" content="Convert a Final Cut Pro .fcpxml timeline to Premiere Pro XML, or a Premiere XML back to FCPXML. Keeps tracks, cuts and media links. Free, in your browser, nothing uploaded.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenOlder FCPXML to Premiere XML Converter","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can Premiere Pro open an FCPXML file?","acceptedAnswer":{"@type":"Answer","text":"No. Premiere Pro imports the older Final Cut Pro 7 XML format (.xml), not Final Cut Pro X's .fcpxml. Convert the .fcpxml to Premiere XML first, then use File > Import in Premiere Pro."}},{"@type":"Question","name":"What does the conversion keep?","acceptedAnswer":{"@type":"Answer","text":"The edit: sequences, video and audio tracks, every clip's position, in and out points, gaps, compound clips (flattened) and the links to your media files. Effects, transitions, titles, markers and speed changes are listed but not converted."}},{"@type":"Question","name":"Is my file uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs in your browser and the file never leaves your computer."}}]}]</script>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="22" height="22">OpenOlder</a>
+  <nav class="topnav"><a href="/">Premiere Pro</a><a href="/ableton-12-to-11/">Ableton Live</a><a href="/licenses/">Licenses</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>FCPXML to Premiere XML <span class="beta">beta</span></h1>
+  <p class="subtitle">Move a timeline from Final Cut Pro to Premiere Pro, or back. Drop the XML and get the other format: tracks, cuts and media links stay in place.</p>
+  <div class="tool">
+    <div class="convert-row"><span class="pill">.fcpxml</span><span class="arrow" aria-hidden="true">⇄</span><span class="pill">Premiere .xml</span></div>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose an .fcpxml or .xml file">
+      <span class="btn-choose">Choose XML</span>
+      <span class="drop-hint">or drop an .fcpxml or Premiere .xml file here</span>
+      <span class="drop-meta">The direction is detected automatically. Media files are not needed.</span>
+      <input id="file" type="file" accept=".fcpxml,.xml" hidden>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="result" hidden><div id="report"></div></div>
+  </div>
+  <ul class="trust"><li>Files stay on your device</li><li>No sign-up</li><li>Free</li></ul>
+</div></section>
+
+<main class="wrap content">
+  <section>
+    <h2>How to use it</h2>
+    <h3>Final Cut Pro to Premiere Pro</h3>
+    <ol class="steps">
+      <li>In Final Cut Pro, select the project, then File &gt; Export XML. Newer versions save an .fcpxmld bundle: right-click it, choose Show Package Contents, and use the Info.fcpxml inside.</li>
+      <li>Drop the .fcpxml here and download the Premiere XML.</li>
+      <li>In Premiere Pro, File &gt; Import and choose the .xml. Relink the media if Premiere asks.</li>
+    </ol>
+    <h3>Premiere Pro to Final Cut Pro or DaVinci Resolve</h3>
+    <ol class="steps">
+      <li>In Premiere Pro, select the sequence, then File &gt; Export &gt; Final Cut Pro XML.</li>
+      <li>Drop the .xml here and download the .fcpxml.</li>
+      <li>In Final Cut Pro, File &gt; Import &gt; XML. In DaVinci Resolve, File &gt; Import &gt; Timeline.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>What is kept, what is not</h2>
+    <table class="spec"><tbody>
+      <tr><th>Kept</th><td>Sequences, frame rate and size, start timecode, video and audio tracks, every clip's position with its in and out points, gaps, connected clips and secondary storylines, compound clips (flattened onto the timeline), linked audio, and the paths to your media.</td></tr>
+      <tr><th>Listed, not converted</th><td>Transitions (they become straight cuts), effects and colour, titles and generators, markers, speed changes, keyframes and audio levels. The result page tells you how many of each your timeline had.</td></tr>
+    </tbody></table>
+    <p>That is the same scope as a classic XML round trip between editors: it saves you rebuilding the edit, and you redo the finishing in the other app.</p>
+  </section>
+  <section>
+    <h2>Why a converter is needed</h2>
+    <p>Final Cut Pro X writes FCPXML, a format built around its magnetic timeline: a main storyline with clips connected above and below it, and compound clips. Premiere Pro reads the older Final Cut Pro 7 XML, which uses plain numbered tracks. The two describe the same edit in different ways, so each connected clip has to be placed on a track, compound clips have to be opened up, and every time has to be converted between seconds and frames.</p>
+  </section>
+  <section>
+    <h2>FAQ</h2>
+    <details><summary>Can Premiere Pro open an FCPXML file?</summary><p>No. Premiere Pro only imports Final Cut Pro 7 style XML. Convert the .fcpxml here first.</p></details>
+    <details><summary>Will my clips be offline after import?</summary><p>The XML stores where each file was on the computer that exported it. If the media is in the same place, clips link straight away; otherwise relink them to the new location.</p></details>
+    <details><summary>Does it work with DaVinci Resolve?</summary><p>Yes. Resolve imports both formats, so you can also use the converted file there.</p></details>
+    <details><summary>Is my file uploaded?</summary><p>No. The conversion runs in your browser and the file never leaves your computer.</p></details>
+  </section>
+  <section>
+    <h2>Other pages</h2>
+    <div class="linkgrid"><a href="/">Open newer Premiere projects in older versions</a><a href="/prproj-viewer/">PRPROJ file viewer</a><a href="/prproj-to-xml/">PRPROJ to XML</a><a href="/premiere-27-to-2026/">Premiere 27 to 2026</a></div>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap footer-in">
+  <div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="20" height="20">OpenOlder</a></div>
+  <div class="footer-links"><a href="/about/">About</a><a href="/licenses/">Open-source licenses</a></div>
+</div><div class="wrap"><p class="small muted legal">OpenOlder is an independent tool, not affiliated with or endorsed by Adobe or Apple. Premiere Pro is a trademark of Adobe. Final Cut Pro is a trademark of Apple.</p></div></footer>
+<script src="/app-timeline.js" defer></script>
+</body>
+</html>

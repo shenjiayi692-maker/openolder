@@ -15,7 +15,7 @@ const xml = src.slice(src.indexOf('<?xml'), src.indexOf('</Ableton>') + 10).repl
 const setFile = path.join(os.tmpdir(), 'synthetic_live12.als'); fs.writeFileSync(setFile, zlib.gzipSync(xml));
 (async () => {
   const proxy = process.env.HTTPS_PROXY ? { server: process.env.HTTPS_PROXY, bypass: 'localhost,127.0.0.1' } : undefined;
-  const b = await chromium.launch(proxy ? { proxy } : {});
+  const b = await chromium.launch({ ...(proxy ? { proxy } : {}), ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}) });
   const ctx = await b.newContext({ acceptDownloads: true, ignoreHTTPSErrors: true, viewport: { width: 1280, height: 1000 } });
   const p = await ctx.newPage(); let fail = 0; p.on('pageerror', (e) => { fail++; console.log('pageerror', e.message); });
   await p.goto(BASE + '/ableton-12-to-11/');
