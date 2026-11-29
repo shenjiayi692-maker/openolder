@@ -34,7 +34,7 @@ for (const f of ['lib/prproj.js', 'lib/als.js']) {
 // Hand-written tool pages (src/<slug>/index.html) besides the Premiere converter pages.
 const TOOLS = [
   { slug: 'prproj-viewer', name: 'PRPROJ file viewer', updated: '2026-11-28', about: 'see which Premiere version saved a .prproj, its sequences, bins and the media files it links to, without Premiere.' },
-  { slug: 'fcpxml-to-xml', name: 'FCPXML to Premiere XML (beta)', updated: '2026-11-28', about: 'convert a Final Cut Pro .fcpxml timeline to Premiere Pro XML and back; keeps tracks, cuts and media links.' },
+  { slug: 'fcpxml-to-xml', name: 'FCPXML to Premiere XML', updated: '2026-11-29', about: 'convert a Final Cut Pro .fcpxml timeline to Premiere Pro XML and back; keeps tracks, cuts and media links.' },
 ];
 
 // Premiere pages from the template
