@@ -29,6 +29,8 @@
 - AlternativeTo：11-15 已提交，在审核队列（Gmail 有提醒），不要重复提交。
 - VideoHelp：11-25 表单已填好，Jiayi 已提交，等审核（官方说可能要几周）。
 - SaaSHub：要 Jiayi 自己注册、自己填（提交页要求 AI 代理让真人提交）。12-01 已在 Jiayi 的 Chrome 打开提交页（已登录），文案用对话里给的新版（含 27、查看器和 FCPXML 转换），由她提交。12-01 Jiayi 已提交；为加快审核，模板 head 加了 SaaSHub 验证 meta（saashub-verification），验证已通过（状态 ACTIVE，每季度要在 https://www.saashub.com/manage/openolder 点一次 Verify，下次约 2027-03）。资料已改：描述换新版、分类只留 Video + File Converter、竞品 Adobe Premiere Elements / Premiere Pro / Final Cut Pro / DaVinci Resolve、价格 Free；Features 页面找不到，暂不填。验证 meta 留着。填法见 `docs/promotion/directories.md` 顶部状态说明；联系邮箱用 hello@openolder.com，竞品至少填一个。
+- Product Hunt：12-01 在 Jiayi 的账号里建了发布草稿（名称、标语、描述已填，新产品页）。素材放在 https://openolder.com/press/ （logo-240.png 和 3 张 2540×1520 截图）。还差：logo、图片、价格 Free、标签、发布日期、第一条评论，发布要 Jiayi 自己点。
+- Show HN：Jiayi 还没有 Hacker News 账号，要她自己注册。HN 规定帖子里不能放 AI 生成的文字、也不能自动发帖，所以标题和正文由她自己写，Claude 只给要点。
 - 下一步：12 月中查一次三家有没有通过；通过后把链接记到这里。
 - 日期：2026-11-27 记录
 
