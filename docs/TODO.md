@@ -27,13 +27,13 @@
 ### 4. Shorts 置顶评论
 - 状态：横屏视频 11-27 已发布 https://youtu.be/QFufWWuYIzQ ；Shorts 11-27 已发布 https://youtube.com/shorts/pMvr-etf9OE 。
 - 11-27 已用 @JiayiBuildsTools 在 Shorts 下发了带 openolder.com 链接和完整视频链接的评论。
-- 11-28 决定（Jiayi）：暂不验证手机号，先不置顶，不影响发布。以后方便时去 youtube.com/verify 验证，再在评论 ⋮ → Pin；验证后也能传自定义缩略图。
+- 11-28 决定（Jiayi）：暂不验证手机号，先不置顶，不影响发布。12-01 再次确认先放着。以后方便时去 youtube.com/verify 验证，再在评论 ⋮ → Pin；验证后也能传自定义缩略图。
 - 日期：2026-11-27 记录
 
 ### 5. 目录站收录
 - AlternativeTo：11-15 已提交，在审核队列（Gmail 有提醒），不要重复提交。
 - VideoHelp：11-25 表单已填好，Jiayi 已提交，等审核（官方说可能要几周）。
-- SaaSHub：要 Jiayi 自己注册、自己填（提交页要求 AI 代理让真人提交）。填法见 `docs/promotion/directories.md` 顶部状态说明；联系邮箱用 hello@openolder.com，竞品至少填一个。
+- SaaSHub：要 Jiayi 自己注册、自己填（提交页要求 AI 代理让真人提交）。12-01 已在 Jiayi 的 Chrome 打开提交页（已登录），文案用对话里给的新版（含 27、查看器和 FCPXML 转换），由她提交。填法见 `docs/promotion/directories.md` 顶部状态说明；联系邮箱用 hello@openolder.com，竞品至少填一个。
 - 下一步：12 月中查一次三家有没有通过；通过后把链接记到这里。
 - 日期：2026-11-27 记录
 
