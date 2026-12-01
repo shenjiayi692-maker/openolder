@@ -19,11 +19,6 @@
 
 - 11-28 查 GSC，过去 3 个月窗口里有数据的日期为 11-11 至 11-26。全站 59 点击 / 752 曝光；27→2026 页 2 / 84，平均排名 7.1，可见查询只有两条各 1 次曝光；损坏页 0 / 23，平均排名 11，完整报错词 4 次曝光。当前保留两个标题，12-21 按页和查询复查。另关注 PRPROJ→XML 页（0 / 78）和 Production 页（0 / 66）。
 
-### 3. Ableton 页面没在真软件里验证过（只能人做）
-- 11-28 用 [2Percent.als 原工程](https://github.com/djaboxx/iron-static/blob/946337f3317c8ad89c1b06b69c15465488f38431/ableton/sessions/Internal%20Project/2Percent.als)（Creator 为 Live 12.3.7）运行 downgradeTo11，解压两端 XML 比对。前后均有 6 个 MIDI 轨、4 个组轨、3 个返回轨、23 个 MIDI Clip、0 个音频 Clip。24 个 SampleRef 和 196 个 FileRef 数量一致；392 项相对及绝对路径按值和出现次数比对一致。
-- 保留 beta。本机未找到 Live 11。待用 Live 11 打开转换件，记录实际版本、打开警告、轨道顺序和路由、采样缺失数、试听及另存重开结果。另用含音频轨和已收集 WAV 的工程核验音频 Clip 位置、长度、重定位及播放。
-
-
 ### 4. Shorts 置顶评论
 - 状态：横屏视频 11-27 已发布 https://youtu.be/QFufWWuYIzQ ；Shorts 11-27 已发布 https://youtube.com/shorts/pMvr-etf9OE 。
 - 11-27 已用 @JiayiBuildsTools 在 Shorts 下发了带 openolder.com 链接和完整视频链接的评论。
@@ -52,6 +47,7 @@
 - 日期：2026-11-29 更新
 
 ## 最近完成
+- 2026-12-01 Ableton 12→11：Jiayi 在真 Live 11 里测过转换件，结果 OK（她的原话“真软件测试已经测完了，是 OK 的”）。去掉页面、About、llms.txt 的 beta 字样，CLAUDE.md 状态同步；原第 3 项（真软件验证）关闭。页面仍须免费、无广告（live_set 非商业许可）。
 - 2026-12-01 时间线转换器开源：公开仓库 https://github.com/shenjiayi692-maker/fcpxml-premiere-xml （MIT，代码与 src/lib/timeline.js 相同，带测试和 README，README 及仓库 Website 链回 /fcpxml-to-xml/ 和 /xml-to-fcpxml/）。两个转换页页脚加了仓库链接。以后改 src/lib/timeline.js 时，同步更新这个仓库（复制文件、跑 npm test、推送）。npm 还没发布（要 Jiayi 的 npm 账号），等有人用再说。
 - 2026-12-01 定时任务跟上新页面：6 小时异常报警加入 view_fail / tl_fail 和 /fcpxml-to-xml/ 健康检查，只看本站两个 site；每周推广包加找“FCPXML 导入 Premiere / Premiere 转 Final Cut / 看 prproj 版本”类帖子；12-19 复盘加三个新页的数据和关键词；每月 AI 引用检查清单（geounpack 仓库 geo-checklist.md）加 O11–O13。
 - 2026-12-01 第二条视频脚本写好（docs/promotion/youtube-scripts.md Video 4：Final Cut 时间线导入 Premiere）。要 Jiayi 录两段 Premiere 画面，见脚本开头说明。
