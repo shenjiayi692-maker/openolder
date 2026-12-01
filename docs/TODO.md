@@ -52,6 +52,9 @@
 - 日期：2026-11-29 更新
 
 ## 最近完成
+- 2026-12-01 时间线转换器开源：公开仓库 https://github.com/shenjiayi692-maker/fcpxml-premiere-xml （MIT，代码与 src/lib/timeline.js 相同，带测试和 README，README 及仓库 Website 链回 /fcpxml-to-xml/ 和 /xml-to-fcpxml/）。两个转换页页脚加了仓库链接。以后改 src/lib/timeline.js 时，同步更新这个仓库（复制文件、跑 npm test、推送）。npm 还没发布（要 Jiayi 的 npm 账号），等有人用再说。
+- 2026-12-01 定时任务跟上新页面：6 小时异常报警加入 view_fail / tl_fail 和 /fcpxml-to-xml/ 健康检查，只看本站两个 site；每周推广包加找“FCPXML 导入 Premiere / Premiere 转 Final Cut / 看 prproj 版本”类帖子；12-19 复盘加三个新页的数据和关键词；每月 AI 引用检查清单（geounpack 仓库 geo-checklist.md）加 O11–O13。
+- 2026-12-01 第二条视频脚本写好（docs/promotion/youtube-scripts.md Video 4：Final Cut 时间线导入 Premiere）。要 Jiayi 录两段 Premiere 画面，见脚本开头说明。
 - 2026-12-01 按手册第 5 节补内链和单词单页：首页及所有英文模板页的工具框下方加 “More free tools” 一行（id=more-tools，列出 PRPROJ 查看器、FCPXML→Premiere XML、Premiere XML→FCPXML、Ableton）；所有页面顶部导航把 “Licenses” 换成 “More tools”（指向 /#more-tools，页脚仍有许可证链接；ja/es/pt 已翻译）。新页 /xml-to-fcpxml/（Premiere XML→FCPXML，同一个转换器，文案只对准这个方向），/fcpxml-to-xml/ 副标题改成只讲 FCPXML→Premiere，两页互链。smoke-tools 加了新页和首页入口检查。
 - 2026-11-29 新上线两个手写工具页（不走 pages.json 模板，因为模板是降版本工具）：
   - /prproj-viewer/：拖入 .prproj 显示保存版本、序列（名称和画幅）、素材箱、片段数、链接的素材文件（可下载 CSV），Premiere 自带的彩条、黑场、字幕单独列出。只读，不上传。

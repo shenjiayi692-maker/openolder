@@ -128,6 +128,47 @@ Made by Jiayi, an independent developer. Not affiliated with Adobe. Premiere Pro
 
 ---
 
+## Video 4: "Import a Final Cut Pro timeline (FCPXML) into Premiere Pro"（2026-12-01 加）
+
+**给 Jiayi：** 第二条视频选这个，因为它对应两个新页面（/fcpxml-to-xml/ 和 /xml-to-fcpxml/），而且“Premiere 打不开 fcpxml”是一个常见问题。要你录的只有两段：① Premiere 里 File > Import 这个 .fcpxml 时报错或者导不进；② 导入转换后的 .xml，时间线正常出现、播放几秒。用你 11-29 测试时的那个 .fcpxml 就行，不要用含客户素材的工程。网页操作那段我可以用测试文件录好；配音稿照旧给你一整段 txt，用 Fish Audio 生成。
+
+- **Title (60 chars):** Import a Final Cut Pro FCPXML into Premiere Pro (Free Tool)
+- **Thumbnail text:** big ".fcpxml → Premiere", small "keep your edit". No Apple or Adobe logos.
+- **Length:** about 50 s
+
+| Time | Shot | On-screen caption | Voice-over |
+|---|---|---|---|
+| 0:00–0:06 | Premiere Pro, File > Import, choose the .fcpxml; it is greyed out or errors | "Premiere Pro can't import .fcpxml" | "Got a Final Cut Pro timeline, but you edit in Premiere? Premiere can't import FCPXML." |
+| 0:06–0:12 | Browser: openolder.com/fcpxml-to-xml/ | "openolder.com – free, runs in your browser" | "This free tool converts it. It runs in your browser, so the file is never uploaded." |
+| 0:12–0:22 | Drop the .fcpxml; result table shows sequence, clip counts and "Not converted: transitions…" | "1. Drop the .fcpxml" | "Drop it in. You see what's in the timeline, and what can't be converted, like transitions and effects." |
+| 0:22–0:27 | Click Download | "2. Download the Premiere XML" | "Download the Premiere XML." |
+| 0:27–0:42 | Premiere: File > Import the .xml; sequence opens with tracks and clips; play a few seconds | "3. File > Import in Premiere ✓" | "Import it in Premiere Pro. Your tracks, cuts and media links are all there." |
+| 0:42–0:50 | Text card | "Effects & transitions: redo in Premiere · Premiere → Final Cut: openolder.com/xml-to-fcpxml" | "Effects and transitions you redo in Premiere. It works the other way too. Link in the description." |
+
+**Description:**
+```
+Premiere Pro can't import Final Cut Pro's .fcpxml files. Here's a free browser tool that converts an FCPXML timeline to Premiere Pro XML, so you keep your tracks, cuts and media links. Nothing is uploaded, no install, no account.
+
+FCPXML to Premiere XML: https://openolder.com/fcpxml-to-xml/
+Premiere XML to FCPXML (the other way): https://openolder.com/xml-to-fcpxml/
+
+What is kept: sequences, frame rate, video and audio tracks, every clip's position and in/out points, connected clips, compound clips (flattened), linked audio, media paths.
+What is not: transitions (become cuts), effects and colour, titles, markers, speed changes.
+
+Newer Final Cut versions export an .fcpxmld bundle: right-click it > Show Package Contents and use the Info.fcpxml inside.
+
+The converter is open source (MIT): https://github.com/shenjiayi692-maker/fcpxml-premiere-xml
+
+I'm Jiayi, the independent developer who built OpenOlder. Not affiliated with Apple or Adobe. Final Cut Pro is a trademark of Apple; Premiere Pro is a trademark of Adobe.
+
+0:00 The problem
+0:06 The tool
+0:22 Import in Premiere
+```
+**Tags:** fcpxml to premiere, final cut pro to premiere pro, import fcpxml premiere, fcpxml to xml, convert fcpxml, final cut to premiere timeline, premiere xml to fcpxml, video editing workflow
+
+---
+
 ## How to record and upload (中文步骤)
 
 ### 录屏（免费工具）
