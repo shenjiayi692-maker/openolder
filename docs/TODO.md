@@ -33,7 +33,7 @@
 ### 5. 目录站收录
 - AlternativeTo：11-15 已提交，在审核队列（Gmail 有提醒），不要重复提交。
 - VideoHelp：11-25 表单已填好，Jiayi 已提交，等审核（官方说可能要几周）。
-- SaaSHub：要 Jiayi 自己注册、自己填（提交页要求 AI 代理让真人提交）。12-01 已在 Jiayi 的 Chrome 打开提交页（已登录），文案用对话里给的新版（含 27、查看器和 FCPXML 转换），由她提交。12-01 Jiayi 已提交；为加快审核，模板 head 加了 SaaSHub 验证 meta（saashub-verification），上线后在 https://www.saashub.com/verify/openolder 点 Confirm verification。验证通过后这个 meta 可以留着。填法见 `docs/promotion/directories.md` 顶部状态说明；联系邮箱用 hello@openolder.com，竞品至少填一个。
+- SaaSHub：要 Jiayi 自己注册、自己填（提交页要求 AI 代理让真人提交）。12-01 已在 Jiayi 的 Chrome 打开提交页（已登录），文案用对话里给的新版（含 27、查看器和 FCPXML 转换），由她提交。12-01 Jiayi 已提交；为加快审核，模板 head 加了 SaaSHub 验证 meta（saashub-verification），验证已通过（状态 ACTIVE，每季度要在 https://www.saashub.com/manage/openolder 点一次 Verify，下次约 2027-03）。资料已改：描述换新版、分类只留 Video + File Converter、竞品 Adobe Premiere Elements / Premiere Pro / Final Cut Pro / DaVinci Resolve、价格 Free；Features 页面找不到，暂不填。验证 meta 留着。填法见 `docs/promotion/directories.md` 顶部状态说明；联系邮箱用 hello@openolder.com，竞品至少填一个。
 - 下一步：12 月中查一次三家有没有通过；通过后把链接记到这里。
 - 日期：2026-11-27 记录
 
