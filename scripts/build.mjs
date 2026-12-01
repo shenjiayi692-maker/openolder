@@ -34,7 +34,8 @@ for (const f of ['lib/prproj.js', 'lib/als.js']) {
 // Hand-written tool pages (src/<slug>/index.html) besides the Premiere converter pages.
 const TOOLS = [
   { slug: 'prproj-viewer', name: 'PRPROJ file viewer', updated: '2026-11-28', about: 'see which Premiere version saved a .prproj, its sequences, bins and the media files it links to, without Premiere.' },
-  { slug: 'fcpxml-to-xml', name: 'FCPXML to Premiere XML', updated: '2026-11-29', about: 'convert a Final Cut Pro .fcpxml timeline to Premiere Pro XML and back; keeps tracks, cuts and media links.' },
+  { slug: 'fcpxml-to-xml', name: 'FCPXML to Premiere XML', updated: '2026-12-01', about: 'convert a Final Cut Pro .fcpxml timeline to Premiere Pro XML; keeps tracks, cuts and media links.' },
+  { slug: 'xml-to-fcpxml', name: 'Premiere XML to FCPXML', updated: '2026-12-01', about: 'convert a Premiere Pro XML export to .fcpxml for Final Cut Pro or DaVinci Resolve; keeps tracks, cuts and media links.' },
 ];
 
 // Premiere pages from the template
@@ -42,7 +43,7 @@ const pages = JSON.parse(fs.readFileSync(path.join(src, 'pages.json'), 'utf8'));
 const tpl = fs.readFileSync(path.join(src, 'template.html'), 'utf8');
 // Template UI text (English default). Translations: src/i18n/<lang>.json "ui"; "app" overrides src/app.js messages.
 const EN_UI = {
-  navLicenses: 'Licenses', pillOlder: 'older Premiere', dropAria: 'Choose a .prproj file', choose: 'Choose projects',
+  navLicenses: 'Licenses', navTools: 'More tools', pillOlder: 'older Premiere', dropAria: 'Choose a .prproj file', choose: 'Choose projects',
   dropHint: 'or drop .prproj files, a Production folder or a .zip here ·', pickFolder: 'choose a folder',
   dropMeta: 'Your originals are not changed. New copies are downloaded.', thFile: 'File', thSaved: 'Saved with', openIn: 'Open in',
   batchHint: 'Checking many projects? Drop them all at once to see which Premiere version saved each one, without converting anything.', csv: 'Download this list as CSV',
@@ -114,6 +115,7 @@ function render(p, l) {
     .replace('{{compare}}', compare)
     .replace('{{faq}}', faq)
     .replace('{{related}}', related)
+    .replace('{{moretools}}', l ? '' : `<p class="moretools" id="more-tools">More free tools: ${[...TOOLS.map((t) => [`/${t.slug}/`, t.name]), ['/ableton-12-to-11/', 'Ableton Live 12 to 11']].map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join(' · ')}</p>`)
     .replace('{{config}}', JSON.stringify({ defaultTarget: p.defaultTarget }))
     .replace('{{i18nscript}}', l ? `<script>window.OPENOLDER_I18N = ${JSON.stringify(l.app).replace(/</g, '\\u003c')};</script>` : '');
 }

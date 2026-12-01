@@ -52,6 +52,7 @@
 - 日期：2026-11-29 更新
 
 ## 最近完成
+- 2026-12-01 按手册第 5 节补内链和单词单页：首页及所有英文模板页的工具框下方加 “More free tools” 一行（id=more-tools，列出 PRPROJ 查看器、FCPXML→Premiere XML、Premiere XML→FCPXML、Ableton）；所有页面顶部导航把 “Licenses” 换成 “More tools”（指向 /#more-tools，页脚仍有许可证链接；ja/es/pt 已翻译）。新页 /xml-to-fcpxml/（Premiere XML→FCPXML，同一个转换器，文案只对准这个方向），/fcpxml-to-xml/ 副标题改成只讲 FCPXML→Premiere，两页互链。smoke-tools 加了新页和首页入口检查。
 - 2026-11-29 新上线两个手写工具页（不走 pages.json 模板，因为模板是降版本工具）：
   - /prproj-viewer/：拖入 .prproj 显示保存版本、序列（名称和画幅）、素材箱、片段数、链接的素材文件（可下载 CSV），Premiere 自带的彩条、黑场、字幕单独列出。只读，不上传。
   - /fcpxml-to-xml/：Final Cut .fcpxml ⇄ Premiere XML（FCP7 xmeml）自动识别方向。只转时间线结构：序列、帧率、尺寸、起始时间码、视音频轨、片段位置和出入点、空隙、连接片段、次级故事情节、复合片段（展开）、多机位（取当前机位）、立体声；转场、特效、字幕、标记、变速只统计不转。.fcpxmld 包会提示用户取出 Info.fcpxml。

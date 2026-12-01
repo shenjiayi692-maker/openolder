@@ -46,6 +46,14 @@ fs.writeFileSync(fcpx, src.match(/const FCPX = `([\s\S]*?)`;/)[1]);
   const [dl2] = await Promise.all([p.waitForEvent('download'), p.click('#dl')]);
   const x2 = fs.readFileSync(await dl2.path(), 'utf8');
   console.log('back:', dl2.suggestedFilename(), /<fcpxml version="1\.8">/.test(x2)); if (!/<fcpxml version="1\.8">/.test(x2)) fail++;
+  // reverse-direction page
+  await p.goto(BASE + '/xml-to-fcpxml/');
+  await p.setInputFiles('#file', out);
+  await p.waitForSelector('#result:not([hidden])', { timeout: 30000 });
+  const r3 = (await p.textContent('#report')).replace(/\s+/g, ' ');
+  console.log('xml-to-fcpxml:', r3.slice(0, 120)); if (!/→ Final Cut Pro XML/.test(r3)) fail++;
+  const home = await (await ctx.newPage()).goto(BASE + '/').then((r) => r.text());
+  if (!/id="more-tools"[^]*\/xml-to-fcpxml\//.test(home)) { fail++; console.log('home: more-tools strip missing'); }
   // wrong file
   await p.setInputFiles('#file', path.resolve(__dirname, '../package.json'));
   await p.waitForFunction(() => document.querySelector('#status').textContent.length > 0);

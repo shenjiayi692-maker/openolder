@@ -5,6 +5,7 @@
   "name": "Português",
   "ui": {
     "navLicenses": "Licenças",
+    "navTools": "Mais ferramentas",
     "pillOlder": "Premiere anterior",
     "dropAria": "Escolher um arquivo .prproj",
     "choose": "Escolher projetos",

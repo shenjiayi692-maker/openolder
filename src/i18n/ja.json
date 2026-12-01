@@ -5,6 +5,7 @@
   "name": "日本語",
   "ui": {
     "navLicenses": "ライセンス",
+    "navTools": "その他のツール",
     "pillOlder": "旧バージョン",
     "dropAria": ".prproj ファイルを選択",
     "choose": "プロジェクトを選択",

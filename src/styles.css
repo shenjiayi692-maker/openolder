@@ -50,6 +50,7 @@ code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; bac
 .status.error { color: var(--warn); }
 .status.ok { color: var(--ok); }
 .trust { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 6px 22px; padding: 0; margin: 14px 0 0; font-size: .85rem; color: var(--muted); }
+.moretools { text-align: center; font-size: .85rem; color: var(--muted); margin: 10px 0 0; }
 .trust li::before { content: "✓"; color: var(--ok); margin-right: 6px; font-weight: 700; }
 
 /* layer table */
