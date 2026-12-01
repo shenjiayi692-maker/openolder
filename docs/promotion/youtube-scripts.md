@@ -130,6 +130,8 @@ Made by Jiayi, an independent developer. Not affiliated with Adobe. Premiere Pro
 
 ## Video 4: "Import a Final Cut Pro timeline (FCPXML) into Premiere Pro"（2026-12-01 加）
 
+**12-01 素材更新：** 第②段（Premiere 导入 xml、时间线出现）可用 Greg Miller Media 的 https://www.youtube.com/watch?v=wlJlqiKV8Vg 1:35–2:05（新版 Premiere 界面，静音用，字幕是 YouTube 自动字幕不是烧录的），需作者授权（频道 About 页 “View email address” 要本人点开）。第①段（Premiere 导入 .fcpxml 失败）网上没找到合适画面（Singerville 那条是 2019 年旧界面；Hey Delphi 那条只有文字动画）→ 改成文字卡“Premiere Pro can't import .fcpxml”，或 Jiayi 自录 5 秒。
+
 **给 Jiayi：** 第二条视频选这个，因为它对应两个新页面（/fcpxml-to-xml/ 和 /xml-to-fcpxml/），而且“Premiere 打不开 fcpxml”是一个常见问题。要你录的只有两段：① Premiere 里 File > Import 这个 .fcpxml 时报错或者导不进；② 导入转换后的 .xml，时间线正常出现、播放几秒。用你 11-29 测试时的那个 .fcpxml 就行，不要用含客户素材的工程。网页操作那段我可以用测试文件录好；配音稿照旧给你一整段 txt，用 Fish Audio 生成。
 
 - **Title (60 chars):** Import a Final Cut Pro FCPXML into Premiere Pro (Free Tool)
