@@ -40,7 +40,7 @@
 ### 7. 扩展页候选（选词线 11-28 路线图）
 - 来源：选词线的补充（Jiayi 本机 `~/Projects/哥飞知识库/页面路线图-openolder-2026-11-28.md`）。降版本类词在 Semrush 美国库单个只有每月 20–30 次，以后选页以本站 Search Console 的真实查询为准，Semrush 只作参考。
 - 11-28 Jiayi 决定 ①②③ 都做（“都做了吧”）。① ② 已上线，见“最近完成”；下面是还要人做和要看的。
-- **① /prproj-viewer/ 待办**：11-29 上线（Jiayi 同意推到 demo-v0.1），请求编入索引、推 IndexNow；12-21 看 Search Console 里 prproj file / prproj viewer / open prproj 一类查询和 D1 的 view_ok / view_fail。
+- **① /prproj-viewer/ 待办**：11-29 上线（Jiayi 同意推到 demo-v0.1）。12-01 Jiayi 已推 IndexNow；同日在 Search Console 检查网址，/prproj-viewer/ 和 /fcpxml-to-xml/ 都已是“网址已收录”，无需再请求编入索引。12-21 看 Search Console 里 prproj file / prproj viewer / open prproj 一类查询和 D1 的 view_ok / view_fail。
 - **② /fcpxml-to-xml/ 待办**：11-29 Jiayi 回复“测试通过”（真软件导入测试），已去掉 beta 标签。12-21 看 D1 的 tl_ok / tl_fail 和 Search Console 里 fcpxml 相关查询。
 - **③ After Effects 降版本：技术检查结论（11-29）——技术上有门路，但这次不做页面。**
   - .aep 是 RIFX 二进制（大端 RIFF），开头 `head` 块里有一个“文件格式版本”字节（AE 大版本号 + 71，AE 26 = 97），AE 打开时只要这个值比自己大就拒绝。这和 Premiere 27→2026 的情况类似：门槛可能主要是版本号。
