@@ -51,6 +51,31 @@
 - **不做**：prproj 转 mp4（要渲染整个工程，浏览器做不到）；不给 SketchUp、Illustrator 等专有格式做假的降版本工具，最多写“各软件如何另存旧版本”的教程页。
 - 日期：2026-11-29 更新
 
+### 8. 批量上页面风险自评（2026-12-02，只评估未改代码）
+- 背景：哥飞“新站批量上页面必死”+ 2026-03 核心更新打击换词模板页。按他的标准逐页自查。
+- 新站判断：是新站。域名 2026-11-13 在 Cloudflare 注册（RDAP），同日起正式收录（之前 pages.dev 预览为 noindex）；GSC 外部链接 0（报告有滞后，已知外链只有 GitHub 仓库、SaaSHub、YouTube 简介、Adobe 论坛帖，远少于 100）；DR 未知（Ahrefs 查不到，3 周新域名按接近 0 看待）。
+- 收录（GSC 页面报告，更新到 11-27）：已编入 21，未编入 4 = 3 个 http/www 跳转（正常）+ 1 个 /cdn-cgi/l/email-protection 404（Cloudflare 邮箱混淆，无害）；“已发现-尚未编入”0，“已抓取-尚未编入”0。11-29 后的 3 个新工具页不在这份报告里，之前检查网址时已收录。
+- 效果（GSC，数据到 11-29；28 天和 3 个月相同，因为站点从 11 月中才有数据）：全站 81 点击 / 1030 展示。
+- 可收录页面 24 个（sitemap 23 + /licenses/），分组：
+  - 版本组合工具页 4（pages.json）：27→2026（6/118，位 6.8）、2026→2025（14/194，位 5.0）、2026→2023（7/74）、2026→2024（1/75）。同一个工具，差异是默认目标版本和文案；27→2026、2025、2023 各有独立内容（27 新命名 / 2026 缺字段 / 可选到 CS4），2024 页正文基本是“和 2025 一样”，最像换词模板。
+  - 报错/问题页 2：project-saved-in-newer-version（0/37）、project-could-not-be-loaded-damaged（0/41，有 Auto-Save 找回步骤）。真实报错词，有展示无点击。
+  - 指南/对比页 4：open-premiere-project-in-older-version（0/75，位 28）、premiere-xml-vs-project-downgrade（0/28，位 33.5）、premiere-production-downgrade（0/82，Production 文件夹是独立功能）、prproj-to-xml（1/93，位 31.7，查询多是“prproj to xml converter”，但页面并不提供 XML 转换，需求和页面有错位）。前两页互相重叠，也和首页抢“open in older version”。
+  - 手写工具页 4：ableton-12-to-11（7/135）、prproj-viewer、fcpxml-to-xml、xml-to-fcpxml（后三页 11-29 至 12-01 上线，尚无数据）。功能各不相同；fcpxml-to-xml 和 xml-to-fcpxml 是同一转换器的两个方向。
+  - 站点页 3：about（7/40）、changelog（0/17）、licenses（0/5）。
+  - 多语言 6（11-21 上线，Claude 翻译，未经母语者校对）：es/ja/pt 首页（5/2/4 展示）和 es/ja/pt 的 2026→2025（31/16/7 展示），合计 1 点击。GSC 可见查询里没有西/日/葡语词（反而有几条法语“prproj en xml”）。工具界面也已翻译，所以不是纯文字复制，但需求证据很弱。
+- 分类：
+  - A 保留：首页、27→2026、2026→2025、2026→2023、两个报错页、production-downgrade、ableton、prproj-viewer、fcpxml-to-xml、about、changelog、licenses。
+  - B 改进（12-21 看数据再动，一次只改一处）：2026→2024（补 2024 独有内容，或并入 2026→2023 的“2023 及更早”页并 301）；open-premiere-project-in-older-version 与 premiere-xml-vs-project-downgrade（考虑合并成一页并 301）；prproj-to-xml（标题和开头对准页面真能做的事）；6 个多语言页（不再扩语言、不再加译页）；xml-to-fcpxml（观察）。
+  - C 合并或 noindex：目前没有。在 openolder.com 上最早的页面才上线约 3 周，不满 4～6 周，且几乎每页都有展示。
+- 结论：风险等级“中”。不是高：页面少（24 个），每个英文页都带能用的工具，全部被收录，绝大多数有展示。不是低：新站，且有 3 处符合被打击的形态（2024 换词页、两个重叠的指南页、无需求证据的机器翻译页）。
+- 待办（Jiayi 确认后才动代码）：
+  1. 现在：不删页、不新增页面。11-29～12-01 这批 3 个工具页就是当前批次。
+  2. 12-21 复盘（已排期）按上面 B 项逐个决定，每次只做一项合并或改写，合并用 301 不用删除。
+  3. 2027-01-02 前后（多语言上线满 6 周）：6 个译页若仍几乎 0 点击，先给 ja、pt 两组加 noindex，es 视数据定；不加法语页，除非法语查询继续增多。
+  4. 2027-01-12 前后（xml-to-fcpxml 满 6 周）：若 0 展示，并入 fcpxml-to-xml（301）。
+- 今后上新页节奏：每批最多 5 个（全站规模小，比哥飞的 10 个更保守）；上一批在 GSC 有收录和展示后（约 2～3 周）再上下一批；每页必须是独立能用的工具或独立功能，一个页面对应一个关键词；不再做版本组合页（Premiere 出新版时只加一页“新版→上一版”），不再加语言，除非 GSC 出现该语言的真实查询。
+- 日期：2026-12-02 记录
+
 ## 最近完成
 - 2026-12-01 Ableton 12→11：Jiayi 在真 Live 11 里测过转换件，结果 OK（她的原话“真软件测试已经测完了，是 OK 的”）。去掉页面、About、llms.txt 的 beta 字样，CLAUDE.md 状态同步；原第 3 项（真软件验证）关闭。页面仍须免费、无广告（live_set 非商业许可）。
 - 2026-12-01 时间线转换器开源：公开仓库 https://github.com/shenjiayi692-maker/fcpxml-premiere-xml （MIT，代码与 src/lib/timeline.js 相同，带测试和 README，README 及仓库 Website 链回 /fcpxml-to-xml/ 和 /xml-to-fcpxml/）。两个转换页页脚加了仓库链接。以后改 src/lib/timeline.js 时，同步更新这个仓库（复制文件、跑 npm test、推送）。npm 还没发布（要 Jiayi 的 npm 账号），等有人用再说。
