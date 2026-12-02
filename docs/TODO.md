@@ -19,9 +19,10 @@
 
 - 11-28 查 GSC，过去 3 个月窗口里有数据的日期为 11-11 至 11-26。全站 59 点击 / 752 曝光；27→2026 页 2 / 84，平均排名 7.1，可见查询只有两条各 1 次曝光；损坏页 0 / 23，平均排名 11，完整报错词 4 次曝光。当前保留两个标题，12-21 按页和查询复查。另关注 PRPROJ→XML 页（0 / 78）和 Production 页（0 / 66）。
 
-### 4. Shorts 置顶评论
+### 4. Shorts 置顶评论和相关视频（等手机号验证）
 - 状态：横屏视频 11-27 已发布 https://youtu.be/QFufWWuYIzQ ；Shorts 11-27 已发布 https://youtube.com/shorts/pMvr-etf9OE 。
 - 11-27 已用 @JiayiBuildsTools 在 Shorts 下发了带 openolder.com 链接和完整视频链接的评论。
+- 12-02：第二条视频的 Shorts（Dh_ag3iuMhM）也想把“相关视频”设为横屏版 RaOVKaLzZ1A，同样要求先验证手机号，验证后一起做。
 - 11-28 决定（Jiayi）：暂不验证手机号，先不置顶，不影响发布。12-01 再次确认先放着。以后方便时去 youtube.com/verify 验证，再在评论 ⋮ → Pin；验证后也能传自定义缩略图。
 - 日期：2026-11-27 记录
 
@@ -53,7 +54,8 @@
 - 2026-12-01 Ableton 12→11：Jiayi 在真 Live 11 里测过转换件，结果 OK（她的原话“真软件测试已经测完了，是 OK 的”）。去掉页面、About、llms.txt 的 beta 字样，CLAUDE.md 状态同步；原第 3 项（真软件验证）关闭。页面仍须免费、无广告（live_set 非商业许可）。
 - 2026-12-01 时间线转换器开源：公开仓库 https://github.com/shenjiayi692-maker/fcpxml-premiere-xml （MIT，代码与 src/lib/timeline.js 相同，带测试和 README，README 及仓库 Website 链回 /fcpxml-to-xml/ 和 /xml-to-fcpxml/）。两个转换页页脚加了仓库链接。以后改 src/lib/timeline.js 时，同步更新这个仓库（复制文件、跑 npm test、推送）。npm 还没发布（要 Jiayi 的 npm 账号），等有人用再说。
 - 2026-12-01 定时任务跟上新页面：6 小时异常报警加入 view_fail / tl_fail 和 /fcpxml-to-xml/ 健康检查，只看本站两个 site；每周推广包加找“FCPXML 导入 Premiere / Premiere 转 Final Cut / 看 prproj 版本”类帖子；12-19 复盘加三个新页的数据和关键词；每月 AI 引用检查清单（geounpack 仓库 geo-checklist.md）加 O11–O13。
-- 2026-12-01 第二条视频已做好（横屏 45 秒 + 竖屏 Shorts，配音 Fish Audio，第②段用 Greg Miller Media 授权画面 3.7–15.8 秒并标注来源），待 Jiayi 上传到 Jiayi Builds Tools（上传前先确认当前频道）。
+- 2026-12-02 第二条视频发布（频道 Jiayi Builds Tools）：Shorts https://youtube.com/shorts/Dh_ag3iuMhM （12-01 发）；横屏 https://youtu.be/RaOVKaLzZ1A （12-02 发，标题 “Import a Final Cut Pro FCPXML into Premiere Pro (Free Tool)”，简介链两个转换页和 GitHub 仓库、注明 Greg Miller Media 授权画面）。注意：YouTube 简介不允许尖括号，菜单路径要写成文字，脚本已改。Shorts 的“相关视频”要先验证手机号才能设，和第 4 项一起等验证后再做。
+- 2026-12-01 第二条视频已做好（横屏 45 秒 + 竖屏 Shorts，配音 Fish Audio，第②段用 Greg Miller Media 授权画面 3.7–15.8 秒并标注来源）。
 - 2026-12-01 第二条视频脚本写好（docs/promotion/youtube-scripts.md Video 4：Final Cut 时间线导入 Premiere）。要 Jiayi 录两段 Premiere 画面，见脚本开头说明。
 - 2026-12-01 /xml-to-fcpxml/ 和首页已推 IndexNow，并在 Search Console 请求编入索引（新页当时“Google 不知道此网址”，已进优先抓取队列）。12-21 一起看。
 - 2026-12-01 按手册第 5 节补内链和单词单页：首页及所有英文模板页的工具框下方加 “More free tools” 一行（id=more-tools，列出 PRPROJ 查看器、FCPXML→Premiere XML、Premiere XML→FCPXML、Ableton）；所有页面顶部导航把 “Licenses” 换成 “More tools”（指向 /#more-tools，页脚仍有许可证链接；ja/es/pt 已翻译）。新页 /xml-to-fcpxml/（Premiere XML→FCPXML，同一个转换器，文案只对准这个方向），/fcpxml-to-xml/ 副标题改成只讲 FCPXML→Premiere，两页互链。smoke-tools 加了新页和首页入口检查。

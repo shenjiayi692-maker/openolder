@@ -157,7 +157,7 @@ Premiere XML to FCPXML (the other way): https://openolder.com/xml-to-fcpxml/
 What is kept: sequences, frame rate, video and audio tracks, every clip's position and in/out points, connected clips, compound clips (flattened), linked audio, media paths.
 What is not: transitions (become cuts), effects and colour, titles, markers, speed changes.
 
-Newer Final Cut versions export an .fcpxmld bundle: right-click it > Show Package Contents and use the Info.fcpxml inside.
+Newer Final Cut versions export an .fcpxmld bundle: right-click it, choose Show Package Contents, and use the Info.fcpxml inside.
 
 The converter is open source (MIT): https://github.com/shenjiayi692-maker/fcpxml-premiere-xml
 
