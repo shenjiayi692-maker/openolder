@@ -22,6 +22,7 @@
 ### 4. Shorts 置顶评论和相关视频（等手机号验证）
 - 状态：横屏视频 11-27 已发布 https://youtu.be/QFufWWuYIzQ ；Shorts 11-27 已发布 https://youtube.com/shorts/pMvr-etf9OE 。
 - 11-27 已用 @JiayiBuildsTools 在 Shorts 下发了带 openolder.com 链接和完整视频链接的评论。
+- 12-02 已用 @JiayiBuildsTools 在第二条 Shorts（Dh_ag3iuMhM）下发了评论，带横屏版和 /fcpxml-to-xml/ 链接（Shorts 评论里的链接点不了，只能复制）。注意：Jiayi 的 Chrome 里 YouTube 默认可能是 China Care Explained 频道，发评论前先确认头像是粉色 J。
 - 12-02：第二条视频的 Shorts（Dh_ag3iuMhM）也想把“相关视频”设为横屏版 RaOVKaLzZ1A，同样要求先验证手机号，验证后一起做。
 - 11-28 决定（Jiayi）：暂不验证手机号，先不置顶，不影响发布。12-01 再次确认先放着。以后方便时去 youtube.com/verify 验证，再在评论 ⋮ → Pin；验证后也能传自定义缩略图。
 - 日期：2026-11-27 记录
