@@ -63,3 +63,26 @@ PLAN-2026-12.md 第 3B、3C 项的结果。研究方法：在 Jiayi 的 Chrome �
 - **URL:** https://github.com/shenjiayi692-maker/fcpxml-premiere-xml
 - **Description:** Dependency-free JavaScript library that converts Final Cut Pro FCPXML timelines to Premiere Pro XML (FCP7 XMEML) and back: tracks, clip positions, gaps, compound and multicam clips, media links. Runs in the browser or Node; MIT.
 - **Category:** Conversion & Format Tools；表单里没有的话，选最接近的 Media Tools。
+
+## 4. Video Production Stack Exchange #3804 的回答草稿（留着以后用）
+
+- **12-03 检查结果：** 回答这个受保护问题，需要在 Video Production 站上**自己挣到** 10 点声望，别的站带过来的关联加分不算。Jiayi 现在还不能回答。
+- **怎么挣到 10 点：** 先在这个站认真回答 1～2 个普通问题，不放链接，拿到一个赞就是 10 点。
+- **AI 声明必须保留：** 站规允许 AI 起草，但必须注明。下面草稿最后一行就是这句声明，不能删。
+
+```
+**Update for Premiere Pro 2026 and later**
+
+The approach above (unzip the .prproj, lower `Project Version`, zip it again) no longer works for projects saved by Premiere Pro 2026 (project version 45) when you open them in 2025 (version 43) or older. 2026 writes a more compact project file and leaves out some fields that older versions require, for example the lower and upper bounds on video effect parameters. With only the version number changed, the older Premiere says "The project could not be loaded, it may be damaged or contain outdated elements."
+
+What works now:
+
+1. **Official route:** in 2026, select the sequence and use File > Export > Final Cut Pro XML, then File > Import in the older version. Fine for cuts; many effects, masks, captions and transitions can be lost.
+2. **Restore the missing fields, then lower the version.** The open-source command-line tool prem-down (https://github.com/lucuma13/prem-down) does this. I also built a free browser version based on it, OpenOlder (https://openolder.com/premiere-2026-to-2025/). It runs locally in the browser, so the project isn't uploaded, and it writes a new copy. Disclosure: OpenOlder is my project.
+3. **Premiere 27 to 2026:** 27 keeps the 2026 file layout, so lowering the version is enough there.
+
+In every case, features that only exist in the newer version (for example Object Mask) won't appear in the older one, so keep the original file.
+
+*Parts of this answer were drafted with Claude (Anthropic's AI assistant); I checked them against my own tests in Premiere 2026, 2025 and 27.*
+```
+

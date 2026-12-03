@@ -79,16 +79,16 @@ Legend: **Fetched** = I opened and read the page. **Search only** = seen in sear
 
 #### #3 Creative COW: "backwards compatible"
 - URL: https://creativecow.net/forums/thread/backwards-compatible-2/ . **Fetched.**
-- Dates: posted 2026-05-21 (Malcolm Desoto); latest reply 2026-05-22. Open (login to reply).
+- Dates: posted 2026-05-21 (Malcolm Desoto); latest reply 2026-05-22. Open (login to reply). 2026-12-03 rechecked: still 2 replies, nobody has posted a tool that handles 2026; Jiayi is not logged in to Creative COW yet. Draft updated (27 to 2026 is supported now).
 - Summary: asks if anyone has solved Premiere's lack of backward compatibility; one online downgrader didn't work. Replies suggest FCP XML, Notepad++ edit of "Project Version", other downgraders (one link now 404).
 - Linking: OK as an answer with disclosure (see rules above). Ask which versions first, as Devrim did, or answer for the common 2026 case.
 - Draft reply:
 
 > Malcolm, if the project came from Premiere 2026, that would explain why the downgrader and the Notepad++ edit fail. 2026 saves a compact project that leaves out fields 2025 and older need, so after a plain version change the older Premiere reports the project as damaged.
 >
-> Disclosure: I built a free browser tool that adds those fields back before setting the version: https://openolder.com/ (why the hand edit gives "may be damaged": https://openolder.com/project-could-not-be-loaded-damaged/). It runs locally in the browser (nothing uploaded), writes a new copy and leaves the original alone, and handles Productions too. I've tested 2026 to 2025 in Premiere.
+> Disclosure: I built a free browser tool that adds those fields back before setting the version: https://openolder.com/premiere-2026-to-2025/ (why the hand edit gives "may be damaged": https://openolder.com/project-could-not-be-loaded-damaged/). It runs locally in the browser (nothing uploaded), writes a new copy and leaves the original alone, and handles Productions too. I've tested 2026 to 2025 in Premiere, and it also converts Premiere 27 projects for 2026.
 >
-> Rob's FCP XML route is the official one and is fine for cuts-only edits; it loses more of the Premiere-specific effects and settings. Either way, things that only exist in the newer version (Object Mask, new text tools) won't show up in the older one, and it doesn't support Premiere 27.0 projects yet. Which versions are you going between?
+> Rob's FCP XML route is the official one and is fine for cuts-only edits; it loses more of the Premiere-specific effects and settings. Either way, things that only exist in the newer version (Object Mask, new text tools) won't show up in the older one. Which versions are you going between?
 
 #### #4 Adobe Community (Premiere Beta forum): "Has version "2026" killed the ability to downgrade a project to a previous version?"
 - URL: https://community.adobe.com/questions-734/has-version-2026-killed-the-ability-to-downgrade-a-project-to-a-previous-version-1612945 . **Fetched.**
