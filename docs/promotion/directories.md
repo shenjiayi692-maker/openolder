@@ -175,3 +175,13 @@
 
 - **University media-lab help pages.** Emerson's IT support article "Premiere Pro: Opening a Project Created in a Different Version" (https://support.emerson.edu/hc/en-us/articles/48214856551067-Premiere-Pro-Opening-a-Project-Created-in-a-Different-Version, search only) recommends the XML route. University help desks get this question every semester. A short, polite email to such help desks ("free, browser-only, nothing uploaded, in case it helps your students") can earn a link. Send at most a few, personally written.
 - **Not recommended:** Adobe Exchange (it's for plugins and would tie the brand to Adobe), paid "launch directory" bundles, and AI-tool directories (wrong audience).
+
+## 7. 2026-12-03 新核实的目录和列表
+
+详细过程见 `backlink-research-2026-12.md` 第 3 节。
+
+- **FCP Cafe（fcp.cafe）**：第 1 优先，通过 GitHub PR 投稿，文件和步骤在 `fcpcafe/` 目录。
+- **awesome-video（krzemienski）**：在 https://awesome.video 点 Submit Resource，投 fcpxml-premiere-xml 仓库，文案在研究文件里。
+- **awesome-video（sitkevij）**：第 2 周提 PR，放进 Javascript 一节，按字母排序。
+- **不做**：findly.tools（免费要挂互换徽章，付费等于买链接）、thehackstack.com（价值低）。
+

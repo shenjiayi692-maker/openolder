@@ -35,6 +35,11 @@
 - Adobe 论坛 #4（“Has version 2026 killed…”）：12-01 Jiayi 已发出（12-01，帖子回复数 7→8）；同帖 12-01 有人推 downgradekit.com（只转 XML）。
 - Show HN：12-01 Jiayi 注册了 HN 账号，但发帖时被拦到 news.ycombinator.com/showlim：HN 暂时限制新用户发 Show HN（新人涌入太多），要求先正常参与社区一段时间。决定：先放着；Jiayi 有空时在视频剪辑 / 开发相关帖子里正常评论（不提自己网站），2027-01 再试一次。HN 规定帖子里不能放 AI 生成的文字、也不能自动发帖，所以标题和正文由她自己写，Claude 只给要点。
 - 12-02 推广外链执行计划写进 `docs/promotion/PLAN-2026-12.md`（依据哥飞知识库，12 月页面冻结期以推广为主，目标 12-31 前新增 10～15 个真实引荐域名，外链记录表在第 5 节）。定时任务“OpenOlder 每日待回复巡检”每天北京时间 08:43 在 Jiayi 的 Chrome 里查 Gmail、Product Hunt、YouTube、GitHub、Adobe 帖子和 HN 回复，只读不发，附回复草稿（HN、V2EX 不附）；12-02 21:47 另有一次 Product Hunt 当天加检。
+- 12-03 竞品外链研究和新目录核实完成（`docs/promotion/backlink-research-2026-12.md`）。本周可做：
+  - FCP Cafe 的 GitHub PR，文件在 `docs/promotion/fcpcafe/`；
+  - awesome.video 表单；
+  - Video Production Stack Exchange 老问题 #3804 下作答，由 Jiayi 自己写。
+  - 另外，新竞品 DowngradeKit（12-02 上线，把 .prproj 转成 XML 或 FCPXML，免费预览，$5 或 $15 付费导出）留作 12-21 复盘 prproj-to-xml 页的参考。
 - 下一步：12 月中查一次三家有没有通过；通过后把链接记到这里。
 - 日期：2026-11-27 记录
 
