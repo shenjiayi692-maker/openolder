@@ -61,11 +61,11 @@
   },
   "pages": {
     "": {
-      "title": "Abrir projeto do Premiere Pro em versão anterior | OpenOlder",
+      "title": "Abrir ou salvar projeto do Premiere Pro em versão anterior | OpenOlder",
       "description": "Converta um projeto (.prproj) ou uma Produção do Premiere Pro para abrir em uma versão anterior, inclusive projetos do Premiere Pro 2026. Grátis, funciona no navegador e nada é enviado.",
       "h1": "Converter projetos do Premiere Pro para uma versão anterior",
       "subtitle": "Abra em uma versão anterior do Premiere Pro um projeto salvo em uma versão mais nova, inclusive projetos do 2026. Seus arquivos ficam no seu computador.",
-      "lead": "O Premiere Pro não abre um projeto salvo em uma versão mais nova. Esta ferramenta reescreve uma cópia do projeto para que a versão escolhida consiga abri-lo. Funciona com um projeto, com vários de uma vez e com Produções inteiras.",
+      "lead": "O Premiere Pro não abre um projeto salvo em uma versão mais nova. Esta ferramenta reescreve uma cópia do projeto para que a versão mais antiga que você escolher consiga abri-lo. Funciona com um projeto, com vários de uma vez e com Produções inteiras.",
       "steps": [
         "Arraste um ou mais arquivos .prproj, uma pasta de Produção ou um .zip com eles.",
         "Escolha a versão do Premiere Pro em que você precisa abrir o projeto.",
@@ -89,14 +89,22 @@
           "Não. Só o arquivo de projeto é convertido. Ao abrir, se o Premiere pedir, indique onde está a sua mídia, como sempre."
         ]
       ],
-      "updated": "2026-11-21"
+      "updated": "2026-12-06",
+      "body": [
+        {
+          "h2": "Como salvar um projeto do Premiere Pro para uma versão mais antiga",
+          "p": [
+            "O Premiere Pro não tem opção para salvar um projeto em uma versão anterior. Há três caminhos: atualizar o Premiere Pro, pedir a quem enviou o projeto que exporte um XML do Final Cut Pro (muitos efeitos e ajustes se perdem) ou converter o arquivo .prproj aqui. A conversão mantém o projeto como projeto do Premiere, com sequências, bins e efeitos; só ficam de fora os recursos que a versão mais antiga não tem."
+          ]
+        }
+      ]
     },
     "premiere-2026-to-2025": {
-      "title": "Abrir projeto do Premiere Pro 2026 no 2025: conversor grátis | OpenOlder",
+      "title": "Abrir projeto do Premiere Pro 2026 no 2025 (versão anterior): conversor grátis | OpenOlder",
       "description": "O Premiere Pro 2025 diz que o projeto foi salvo em uma versão mais nova? Converta o .prproj do 2026 no navegador e abra no 2025. Grátis, sem instalar nada e sem enviar arquivos.",
       "h1": "Abrir um projeto do Premiere Pro 2026 no 2025",
       "subtitle": "Converta um projeto do 2026 para que o Premiere Pro 2025 consiga abri-lo.",
-      "lead": "O Premiere Pro 2026 salva os projetos em um formato mais compacto. As versões anteriores precisam de campos que o 2026 deixa de fora, então só trocar o número da versão gera o erro de \"projeto danificado\". Esta ferramenta coloca esses campos de volta e depois muda a versão para 2025.",
+      "lead": "Se o Premiere Pro 2025 diz que o projeto foi salvo em uma versão mais recente, ele veio do Premiere Pro 2026. O 2026 salva os projetos em um formato mais compacto e deixa de fora campos de que as versões anteriores precisam, então só trocar o número da versão gera o erro de \"projeto danificado\". Esta ferramenta coloca esses campos de volta e depois muda a versão para 2025.",
       "steps": [
         "Arraste o arquivo .prproj do 2026 (ou vários).",
         "Deixe \"Premiere Pro 2025\" selecionado.",
@@ -114,7 +122,7 @@
       ],
       "body": [
         {
-          "h2": "Por que o 2025 recusa um projeto do 2026",
+          "h2": "Por que o 2025 diz que o projeto foi salvo em uma versão mais recente",
           "p": [
             "Um arquivo `.prproj` é um XML compactado com gzip, e as primeiras linhas registram a versão do projeto. O Premiere Pro confere esse número ao abrir e recusa qualquer projeto mais novo que ele, com a mensagem de que o projeto foi salvo em uma versão mais nova. O Premiere Pro não tem uma opção para salvar em uma versão anterior, então o projeto precisa ser convertido fora dele."
           ]
@@ -136,7 +144,7 @@
           ]
         }
       ],
-      "updated": "2026-11-21"
+      "updated": "2026-12-06"
     }
   }
 }
