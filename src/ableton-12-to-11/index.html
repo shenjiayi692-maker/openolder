@@ -37,13 +37,58 @@
 
 <main class="wrap content">
   <section>
-    <h2>Before you convert</h2>
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li>In Live 12, save the set. If it uses Roar or Meld, freeze and flatten those tracks first (see below).</li>
+      <li>Drop the .als file above, or click Choose set. A short report shows what is in the set and what Live 11 will not get.</li>
+      <li>Click <strong>Convert to Live 11 &amp; download</strong>. You get a new file ending in <code>_Live11.als</code>; the original is not changed.</li>
+      <li>Put the new file in the same project folder as the original, so the sample paths still match, and open it in Live 11.</li>
+      <li>Play it through and check each track, including sends to return tracks, before you carry on working in Live 11.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Convert an Ableton 12 project to 11</h2>
+    <p>Live has no "save for an older version" command. A Live 12 set is a compressed XML file stamped with the Live 12 version, and Live 11 refuses to open it. Editing the version number by hand is not enough, because Live 12 also renamed some parts of the file and added parts that Live 11 does not understand.</p>
+    <p>This tool reads the set in your browser and rewrites a copy the way Live 11 expects:</p>
     <ul class="steps">
-      <li>Tested by opening converted sets in Live 11. You get a new copy and your original set is not changed; play it through in Live 11 before you rely on it.</li>
-      <li>Devices that only exist in Live 12 (for example Roar and Meld) are removed. Freeze and flatten those tracks in Live 12 first to keep their sound.</li>
-      <li>MIDI take lanes, tuning systems and some Live 12 view settings are dropped, because Live 11 has no place for them.</li>
-      <li>Copy your samples along with the set, or use Collect All and Save in Live 12 first.</li>
+      <li>The version is set to Live 11.3, so the copy opens in Live 11.3 or later.</li>
+      <li>Parts Live 12 renamed get their Live 11 names back, for example the Main track becomes the Master track again.</li>
+      <li>Parts that only exist in Live 12 are removed, and settings Live 11 needs are filled in with their default values.</li>
+      <li>The rest of the set, such as tracks, clips, notes and third-party plug-ins, is left as it is.</li>
     </ul>
+  </section>
+  <section>
+    <h2>What Live 11 does not get</h2>
+    <ul class="steps">
+      <li><strong>Roar and Meld.</strong> These devices only exist in Live 12 and are removed. To keep their sound, freeze and flatten those tracks in Live 12 before you convert.</li>
+      <li><strong>MIDI take lanes.</strong> The extra takes are dropped; the clips on the main lane stay.</li>
+      <li><strong>Tuning systems and scale settings.</strong> Live 11 has no tuning systems, and scale settings on audio clips and the set's note spelling are removed.</li>
+      <li><strong>Note probability groups and some Live 12 view settings</strong>, such as which panels were open.</li>
+    </ul>
+    <p>Other devices added in Live 12 are not converted. If the set uses one, Live 11 shows it as missing; the report above lists the Live 12-only devices it finds.</p>
+  </section>
+  <section>
+    <h2>If Live 11 still won't open it, or something is missing</h2>
+    <ul class="steps">
+      <li><strong>Live 11 refuses the file:</strong> update Live 11 to the latest 11.3 release, since the copy is marked as a Live 11.3 set.</li>
+      <li><strong>Missing samples:</strong> Live is looking at the paths saved in the set. Keep the converted file next to the original, or use File Manager to locate the folder. Next time, use Collect All and Save in Live 12 first, then copy the whole project folder.</li>
+      <li><strong>Missing plug-ins:</strong> third-party plug-ins have to be installed on the computer that runs Live 11, in the same format (VST2, VST3 or AU).</li>
+      <li><strong>Max for Live devices that don't load:</strong> drag the device onto the track again from your library.</li>
+      <li><strong>Frozen tracks:</strong> Live 11 may freeze them again when you open the set.</li>
+    </ul>
+    <p>If a set still fails, tell us what the report showed through the contact details on the <a href="/about/">About page</a>.</p>
+  </section>
+  <section>
+    <h2>What the report shows</h2>
+    <p>Any .als file can be checked, not just Live 12 sets. The report shows which version of Live saved it, the tempo, how many MIDI, audio, return and group tracks it has, the third-party plug-ins it uses, how many samples it refers to, and, for a Live 12 set, what will be removed in Live 11. It is a quick way to see what a set needs before you open it on another computer.</p>
+  </section>
+  <section>
+    <h2>FAQ</h2>
+    <details><summary>Is my set uploaded?</summary><p>No. The file is read and converted by your browser on your computer and never leaves it.</p></details>
+    <details><summary>Is my original set changed?</summary><p>No. You download a new copy ending in _Live11.als. Keep the original in case you go back to Live 12.</p></details>
+    <details><summary>Do I need to include the samples?</summary><p>No. Only the .als file is converted. The samples stay where they are, and the converted set refers to them the same way the original does.</p></details>
+    <details><summary>Can it convert Live 11 sets to Live 10?</summary><p>Not yet. It only converts Live 12 sets to Live 11.</p></details>
+    <details><summary>Can I open the converted set in Live 12 again?</summary><p>Yes, Live 12 opens Live 11 sets. The removed Live 12 parts will not come back, so keep working from the original if you return to Live 12.</p></details>
   </section>
   <section>
     <h2>Credits</h2>
