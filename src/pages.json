@@ -6,7 +6,7 @@
     "h1": "Premiere Pro Project Downgrader",
     "subtitle": "Open a project from a newer Premiere Pro in an older one, including 2026 projects. Your files stay on your computer.",
     "defaultTarget": null,
-    "lead": "Premiere Pro refuses to open a project saved by a newer version. This tool rewrites a copy of the project so the version you pick can open it. It works on single projects, several projects at once, and whole Productions.",
+    "lead": "Premiere Pro refuses to open a project saved by a newer version. This tool lets you convert a Premiere Pro project to an older version: it rewrites a copy of the project so the version you pick can open it. It works on single projects, several projects at once, and whole Productions.",
     "steps": [
       "Drop one or more .prproj files, a Production folder, or a .zip of either.",
       "Pick the Premiere Pro version you need to open it in.",
@@ -29,6 +29,14 @@
         "Do I need my media files?",
         "No. Only the project file is converted. When you open it, point Premiere to your media as usual if it asks."
       ]
+    ],
+    "body": [
+      {
+        "h2": "Convert a Premiere Pro project to an older version",
+        "p": [
+          "Premiere Pro has no Save As Older Version command, and an older Premiere Pro will not open a newer project. Exporting a Final Cut Pro XML from the newer version is the usual workaround, but it needs the newer version and loses many effects and settings. This tool converts the .prproj file itself, so you only need the project file and the older Premiere Pro you want to open it in."
+        ]
+      }
     ]
   },
   {
@@ -95,7 +103,7 @@
     "h1": "Open a Premiere Pro 2026 Project in 2025",
     "subtitle": "Convert a 2026 project so Premiere Pro 2025 can open it.",
     "defaultTarget": 43,
-    "lead": "Premiere Pro 2026 saves projects in a more compact form. Older versions need fields that 2026 leaves out, so simply changing the version number gives a \"project is damaged\" error. This tool adds those fields back, then sets the version to 2025.",
+    "lead": "Going from Premiere Pro 2026 to 2025 takes more than a version change. 2026 saves projects in a more compact form, and older versions need fields that 2026 leaves out, so simply changing the version number gives a \"project is damaged\" error. This tool adds those fields back, then sets the version to 2025.",
     "steps": [
       "Drop the 2026 .prproj file (or several).",
       "Keep 'Premiere Pro 2025' selected.",
@@ -119,7 +127,7 @@
         ]
       },
       {
-        "h2": "What the converter changes",
+        "h2": "What the converter changes from Premiere Pro 2026 to 2025",
         "p": [],
         "list": [
           "Sets the project version to the one Premiere Pro 2025 expects.",
@@ -135,7 +143,7 @@
         ]
       }
     ],
-    "updated": "2026-11-21"
+    "updated": "2026-12-06"
   },
   {
     "slug": "premiere-2026-to-2024",
@@ -198,7 +206,24 @@
         "Can Productions go back that far?",
         "Productions only exist since Premiere Pro 2020 (April 2020), so a Production can go back to 2020.1 at most."
       ]
-    ]
+    ],
+    "body": [
+      {
+        "h2": "Which version to pick",
+        "p": [
+          "Pick the newest version you actually have installed. Each Premiere Pro release writes its own project version number, and a project opens in that release and anything newer. If your computer runs Premiere Pro 2023, choose 2023, even if a colleague's machine only has 2022: a 2022 project would open in both, but going further back than needed only removes more.",
+          "Updates within one year usually keep the same project version. A few mid-year releases did change it (2014.1, 2015.1, 2018.1, 2019.1 and 2020.1), so they appear separately in the list. If you are not sure which one you have, check About Premiere Pro (under Help on Windows, under the Premiere Pro menu on a Mac)."
+        ]
+      },
+      {
+        "h2": "What you lose going further back",
+        "p": [
+          "The tool does not delete anything from your edit. Converting from 2026 restores the fields that older versions require and then sets the version number. Anything the older Premiere Pro does not know, such as effects, transitions or settings added after it was released, is still in the file, and that version shows it as missing or ignores it.",
+          "The further back you go, the more of the project falls into that group, and very old targets such as CS6 or CS5 are the most likely to fail. Productions only exist since 2020.1, so a Production cannot go further back than that. If a converted project will not open, try the next newer version, and keep your original 2026 project as the master copy."
+        ]
+      }
+    ],
+    "updated": "2026-12-06"
   },
   {
     "slug": "project-saved-in-newer-version",
