@@ -184,6 +184,27 @@
     else handle([...e.dataTransfer.files].map((f) => ({ path: f.name, file: f })));
   });
   btn.addEventListener('click', convert);
+  // PRPROJ to XML page only (pages.json "xmlExtract"): download the project's own XML, unzipped in the browser.
+  if (CFG.xmlExtract) {
+    const xb = document.createElement('button'); xb.id = 'xml'; xb.type = 'button'; xb.className = 'btn-primary btn-secondary'; xb.textContent = 'Download the project XML';
+    btn.after(xb);
+    xb.addEventListener('click', async () => {
+      if (!analysis) return;
+      xb.disabled = true; setStatus('Extracting the XML…', 'busy');
+      try {
+        const r = await call('xml', {});
+        download(r.name, r.bytes);
+        let msg = r.count > 1 ? `Done. ${r.count} XML files are in the downloaded .zip.` : 'Done. This is Premiere\'s own project XML (not Final Cut Pro XML): open it in a text editor or a script.';
+        if (r.errors?.length) msg += ` ${r.errors.length} file(s) could not be read: ${r.errors.map((e) => e.path.split('/').pop()).join(', ')}.`;
+        track('xml_extract_ok', r.count > 1 ? 'multi' : 'one');
+        setStatus(msg, r.errors?.length ? 'error' : 'ok');
+      } catch (err) {
+        track('xml_extract_fail', err.message === MSG.crashed ? 'crash' : /decompress/i.test(err.message) ? 'damaged' : 'error');
+        if (!analysis) panel.hidden = true;
+        setStatus(tErr(err.message), 'error');
+      } finally { xb.disabled = false; }
+    });
+  }
   // Version list as CSV (file, saved with, status). Opens in Excel; a BOM keeps accents readable.
   $('#csv').addEventListener('click', () => {
     if (!analysis || analysis.mode === 'production') return;

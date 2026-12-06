@@ -106,6 +106,18 @@ fs.writeFileSync(prodZip, Buffer.from(zipSync({
         detail === reason + ':prproj:gzip:lt1mb', detail);
     }
   }
+  // 6b. PRPROJ to XML page: download the project's own XML
+  {
+    const ctx2 = await b.newContext({ acceptDownloads: true }); const p2 = await ctx2.newPage(); p2.on('pageerror', (e) => { fail++; console.log('pageerror', e.message); });
+    await p2.goto(BASE + '/prproj-to-xml/');
+    await p2.setInputFiles('#file', p26);
+    await p2.waitForSelector('#result:not([hidden])', { timeout: 60000 });
+    const [dl] = await Promise.all([p2.waitForEvent('download', { timeout: 60000 }), p2.click('#xml')]);
+    const out = path.join(tmp, dl.suggestedFilename()); await dl.saveAs(out);
+    check('prproj-to-xml extract', dl.suggestedFilename() === 'fixture_ppro26.xml' && fs.readFileSync(out).equals(zlib.gunzipSync(fs.readFileSync(p26))), dl.suggestedFilename());
+    check('xml button only on prproj-to-xml', !(await p.goto(BASE + '/').then(() => p.$('#xml'))));
+    await ctx2.close();
+  }
   // 7. all pages load
   for (const s of ['/', '/premiere-27-to-2026/', '/premiere-2026-to-2023/', '/project-saved-in-newer-version/', '/project-could-not-be-loaded-damaged/', '/open-premiere-project-in-older-version/', '/licenses/', '/ableton-12-to-11/']) {
     const res = await p.goto(BASE + s); check('page ' + s, res.status() === 200);

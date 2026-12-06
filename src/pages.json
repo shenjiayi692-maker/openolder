@@ -537,38 +537,43 @@
   },
   {
     "slug": "prproj-to-xml",
-    "updated": "2026-11-21",
-    "title": "Convert a Premiere Pro Project (.prproj) to XML: What Works | OpenOlder",
-    "h1": "Convert a .prproj to XML",
-    "description": "Need a Premiere Pro project as XML? A .prproj is already compressed XML, but other apps need Final Cut Pro XML. How to get each, even when your Premiere is too old to open the project.",
-    "subtitle": "Two different things are called 'Premiere XML'. Here is how to get each one.",
+    "updated": "2026-12-06",
+    "title": "PRPROJ to XML: Extract the XML from a Premiere Pro Project (Free, Online)",
+    "h1": "PRPROJ to XML",
+    "description": "Extract the XML inside a Premiere Pro .prproj file in your browser, nothing uploaded. Plus how to get Final Cut Pro XML when your Premiere is too old to open the project.",
+    "subtitle": "Drop a .prproj to download the XML inside it. Need Final Cut Pro XML instead? See below.",
     "defaultTarget": null,
-    "lead": "People asking for a .prproj as XML usually want one of two things: Final Cut Pro XML to move a sequence into another editor or an older Premiere, or the raw XML inside the project file. The tool above helps when your Premiere Pro is too old to open the project and export it.",
+    "lead": "This page converts a .prproj to XML in your browser: drop the project and click Download the project XML. A .prproj is Premiere Pro's own project data, gzip-compressed, and the tool unpacks it to a readable .xml file. That is not Final Cut Pro XML: other editors can't import it as an edit. For Final Cut Pro XML, open the project in Premiere Pro and export it; if your Premiere is too old to open the project, convert it to your version with the same tool first.",
     "steps": [
-      "If your Premiere Pro can't open the project because it is newer, convert it with the tool above first.",
-      "Open the project in your Premiere Pro, select the sequence, and choose File > Export > Final Cut Pro XML.",
-      "Import the .xml into DaVinci Resolve, Final Cut Pro, Avid or another Premiere Pro with File > Import."
+      "To get the raw XML: drop one or more .prproj files above and click Download the project XML. Several projects come back as one .zip.",
+      "To get Final Cut Pro XML: if your Premiere Pro can't open the project because it is newer, convert it with the tool above first.",
+      "Open the project in Premiere Pro, select the sequence, and choose File > Export > Final Cut Pro XML.",
+      "Import that .xml into DaVinci Resolve, Final Cut Pro, Avid or another Premiere Pro with File > Import."
     ],
     "faq": [
       [
         "Is there an online prproj to XML converter?",
-        "Not for Final Cut Pro XML. That format can only be written by Premiere Pro itself, because it requires interpreting the whole project. Online tools that claim to do it only decompress the raw project file."
+        "Yes for the project's own XML: this page extracts it in your browser, without uploading the file. No for Final Cut Pro XML: that format can only be written by Premiere Pro itself, because it requires interpreting the whole project."
       ],
       [
         "Can I just rename .prproj to .xml?",
-        "No. A .prproj is gzip-compressed. Rename a copy to .gz and extract it with 7-Zip or gunzip to get the raw XML, which is readable text but only Premiere Pro understands it."
+        "No. A .prproj is gzip-compressed, so a renamed file is unreadable. Use the button above, or rename a copy to .gz and extract it with 7-Zip or gunzip."
+      ],
+      [
+        "What can I do with the project XML?",
+        "Read it in a text editor, search it for media file paths, compare two versions of a project, or process it with a script. Premiere Pro itself opens the .prproj, not the extracted .xml."
       ],
       [
         "Does XML keep everything?",
-        "No. Final Cut Pro XML carries cuts, clips, basic transforms and some effects, but many Premiere effects, titles and project settings are lost. To move a project to an older Premiere Pro, converting the project keeps more."
+        "Final Cut Pro XML carries cuts, clips, basic transforms and some effects, but many Premiere effects, titles and project settings are lost. To move a project to an older Premiere Pro, converting the project keeps more."
       ]
     ],
     "body": [
       {
-        "h2": "Final Cut Pro XML vs the raw project XML",
+        "h2": "Convert a .prproj to XML: two kinds of XML",
         "p": [
-          "Final Cut Pro XML (often just 'XML' in Premiere's menus) is an interchange format other editing apps can import. Premiere Pro writes it from File > Export > Final Cut Pro XML, one project or sequence at a time.",
-          "The raw XML is what a `.prproj` already is underneath: Premiere's own project data, gzip-compressed. Decompressing it is useful for scripts, for searching file paths or for troubleshooting, but no other application can import it as an edit."
+          "The raw XML is what a `.prproj` already is underneath: Premiere's own project data, gzip-compressed. The Download the project XML button unpacks it. It is useful for scripts, for searching file paths or for troubleshooting, but no other application can import it as an edit.",
+          "Final Cut Pro XML (often just 'XML' in Premiere's menus) is an interchange format other editing apps can import. Premiere Pro writes it from File > Export > Final Cut Pro XML, one project or sequence at a time."
         ]
       },
       {
@@ -577,6 +582,7 @@
           "Exporting XML requires opening the project, and an older Premiere Pro refuses projects saved by a newer version. Convert the project to your version with the tool above, open it, then export the XML. If you only wanted to open the edit in your older Premiere, you can skip the XML step entirely: the converted project keeps more than XML would."
         ]
       }
-    ]
+    ],
+    "xmlExtract": true
   }
 ]

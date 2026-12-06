@@ -116,7 +116,7 @@ function render(p, l) {
     .replace('{{faq}}', faq)
     .replace('{{related}}', related)
     .replace('{{moretools}}', l ? '' : `<p class="moretools" id="more-tools">More free tools: ${[...TOOLS.map((t) => [`/${t.slug}/`, t.name]), ['/ableton-12-to-11/', 'Ableton Live 12 to 11']].map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join(' · ')}</p>`)
-    .replace('{{config}}', JSON.stringify({ defaultTarget: p.defaultTarget }))
+    .replace('{{config}}', JSON.stringify({ defaultTarget: p.defaultTarget, ...(p.xmlExtract ? { xmlExtract: true } : {}) }))
     .replace('{{i18nscript}}', l ? `<script>window.OPENOLDER_I18N = ${JSON.stringify(l.app).replace(/</g, '\\u003c')};</script>` : '');
 }
 
