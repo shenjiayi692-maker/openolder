@@ -188,3 +188,15 @@ test('version-only conversion (27 -> 2026) streams and gives the same XML as the
   const x = unzip(downgrade(b, 45).bytes);
   assert.equal(x, setProjectVersion(unzip(b), 45));
 });
+
+test('projectXmlBytes: gunzips a .prproj to its project XML, passes plain XML through, rejects other files', async () => {
+  const { projectXmlBytes } = await import('../src/lib/prproj.js');
+  const src = fx('fixture_ppro26.prproj');
+  const xml = projectXmlBytes(src);
+  assert.equal(strFromU8(xml), unzip(src));
+  assert.match(strFromU8(xml.slice(0, 200)), /^\s*<\?xml|<PremiereData/);
+  const plain = strToU8('<?xml version="1.0"?><PremiereData/>');
+  assert.equal(projectXmlBytes(plain), plain);
+  assert.throws(() => projectXmlBytes(strToU8('hello')), DowngradeError);
+  assert.throws(() => projectXmlBytes(new Uint8Array([0x1f, 0x8b, 0])), DowngradeError);
+});

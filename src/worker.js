@@ -1,5 +1,5 @@
 // Premiere conversion worker. Files never leave the browser.
-import { inspect, downgrade, downgradeProduction, prodsetVersion, releaseName, FIRST_PRODUCTION_VERSION } from './lib/prproj.js';
+import { inspect, downgrade, projectXmlBytes, downgradeProduction, prodsetVersion, releaseName, FIRST_PRODUCTION_VERSION } from './lib/prproj.js';
 import { unzipSync, zipSync } from './vendor/fflate.js';
 
 const isProj = (p) => /\.prproj$/i.test(p);
@@ -45,6 +45,21 @@ self.onmessage = async (e) => {
     if (type === 'analyse') {
       cache = await load(payload.items);
       self.postMessage({ id, ok: true, result: { ...analyse(cache, payload.items), firstProduction: FIRST_PRODUCTION_VERSION } });
+    } else if (type === 'xml') {
+      // PRPROJ to XML page: the raw project XML of each dropped project (inside a Production too).
+      const out = []; const errors = [];
+      for (const f of (cache || []).filter((x) => isProj(x.path))) {
+        try { out.push({ name: f.path.split('/').pop().replace(/\.prproj$/i, '') + '.xml', bytes: projectXmlBytes(f.bytes) }); } catch (err) { errors.push({ path: f.path, error: err.message }); }
+      }
+      if (!out.length) throw new Error(errors[0]?.error || 'No Premiere Pro project (.prproj) found.');
+      if (out.length === 1) {
+        self.postMessage({ id, ok: true, result: { name: out[0].name, bytes: out[0].bytes, errors, count: 1 } }, [out[0].bytes.buffer]);
+      } else {
+        const seen = {}; const entries = {};
+        for (const f of out) { let n = f.name; if (seen[n]) n = n.replace(/\.xml$/, `_${++seen[f.name]}.xml`); else seen[n] = 1; entries[n] = f.bytes; }
+        const zip = zipSync(entries);
+        self.postMessage({ id, ok: true, result: { name: 'premiere_project_xml.zip', bytes: zip, errors, count: out.length } }, [zip.buffer]);
+      }
     } else if (type === 'convert') {
       const target = payload.target;
       const a = analyse(cache);

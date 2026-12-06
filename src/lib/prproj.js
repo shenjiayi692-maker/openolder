@@ -200,6 +200,18 @@ export function decodeProject(bytes) {
   return strFromU8(raw);
 }
 
+/** OpenOlder addition: the project's own XML as bytes (gunzipped), for "PRPROJ to XML".
+ * Kept as bytes, not a string, so projects whose XML is larger than a JavaScript string still work. */
+export function projectXmlBytes(bytes) {
+  if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
+    try { return gunzipSync(bytes); } catch (_) { throw new DowngradeError('gzip', 'This file is damaged and could not be decompressed.'); }
+  }
+  let i = bytes[0] === 0xef && bytes[1] === 0xbb && bytes[2] === 0xbf ? 3 : 0;
+  while (i < bytes.length && i < 64 && /\s/.test(String.fromCharCode(bytes[i]))) i++;
+  if (bytes[i] === 0x3c) return bytes; // already plain XML
+  throw new DowngradeError('not-premiere', 'This file does not look like a Premiere Pro project.');
+}
+
 /** Inspect a project without converting it. */
 // Large projects: a 40 MB .prproj inflates to ~600 MB of XML, more than a JavaScript string can hold
 // (~512 MB) and more than a browser tab can comfortably copy. Reading the version only needs the
