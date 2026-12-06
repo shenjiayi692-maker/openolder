@@ -90,6 +90,49 @@
 - 今后上新页节奏：每批最多 5 个（全站规模小，比哥飞的 10 个更保守）；上一批在 GSC 有收录和展示后（约 2～3 周）再上下一批；每页必须是独立能用的工具或独立功能，一个页面对应一个关键词；不再做版本组合页（Premiere 出新版时只加一页“新版→上一版”），不再加语言，除非 GSC 出现该语言的真实查询。
 - 日期：2026-12-02 记录
 
+### 9. 按哥飞 19 条 SEO 技巧评估（2026-12-06，只评估未改代码）
+- 依据：哥飞 2026-12-03《我在深圳讲的19个SEO实战技巧》第 10、11、16～19 条，加 12-05 外部体检。
+- 核对方式：12-06 重新抓线上 24 页，线上与仓库构建一致。GSC 取近 3 个月数据，到 12-06：全站 155 点击 / 1690 展示，平均位置 15.8。收录 24 页，未收录 4 页：3 个跳转属正常，1 个 404 是旧网址。
+- 外部体检核对：
+  - Ableton 页正文只有 130 词（体检说 205 词，是把页头页脚算进去了），5 个内链，2 个 H2。确实偏薄。
+  - 日语页：/ja/ 867 字，/ja/2026→2025 1427 字。按日文 2～2.5 字约等于 1 个英文词折算，分别和英文首页（312 词）、英文 2026→2025（447 词）的篇幅相当。内容是同一套段落的完整翻译，不算薄。
+  - 精确词 "premiere pro 2026 to 2025" 不在标题、开头、H2 里，但 GSC 里也没有这个词的展示。
+- 各页 GSC 数据（点击/展示/平均位置）和主要查询：
+  - 首页 76/282/14.8：一半是品牌词 openolder；非品牌词 "convert premiere (pro) project to older version" 位置 8.4，展示 25，但这个词组不在标题、开头、H2 里。
+  - 2026→2025 30/333/6.2：查询多是 "how to open (premiere) project in older version"（位置 1），"how to open premiere pro 2026 project in 2025" 位置 8.1。
+  - 27→2026 14/206/6.5：可见查询很少。
+  - ableton 11/176/7.3：可见查询有 "open ableton 12 project in 11"（位置 1）、"convert ableton 12 project to 11"（位置 17），大部分展示被 GSC 隐去了。
+  - 2026→2023 7/117/16.2；2026→2024 3/110/10.2：2024 页几乎只有品牌词。
+  - prproj-to-xml 2/162/35.7：全是 "prproj to xml (online) converter" 类查询，还有法语 "convertisseur prproj en xml"。用户要的是在线转换，页面却在解释为什么转不了，需求和页面错位。
+  - production-downgrade 0/129/28.0、open-premiere-project-in-older-version 0/107/26.5：查询是 "save premiere project as older version"、"premiere pro downgrader" 一类，和首页抢同一批词。
+  - 两个报错页 0/54 和 0/46；es/ja/pt 六页合计 2 点击、约 100 展示，几乎全是品牌词，只出现过一条西语词 "como guardar un proyecto de premiere en una version anterior"（位置 32）。
+- 改动清单（按优先级）。全部只改现有页面、不新增页面；每次只做一项，做完等 1～2 周看 GSC 再做下一项：
+  1. **prproj-to-xml：补工具能力 + 改标题和开头。** 在现有页面加一个“下载项目里的原始 XML”按钮（在浏览器里解压 .prproj 即可，不上传）。标题和开头改成真实能做的事，例如 "PRPROJ to XML: Extract the XML from a Premiere Project (Online, Free)"，并写明这不是 Final Cut Pro XML。展示最多、错位最明显（原第 8 项 B 类，提前做）。
+  2. **首页：把 "convert a Premiere Pro project to an older version" 放进开头第一句和一个 H2。** 标题先不动，品牌词点击都来自首页。
+  3. **Ableton 页：加内容，不 noindex。** 它有 176 展示、11 点击，体检里“没有曝光才 noindex”的条件不成立。补“怎么用”步骤、Live 11 打不开或缺设备时怎么办、哪些 Live 12 功能会丢、FAQ，加一个 H2 "Convert an Ableton 12 project to 11"，正文补到约 500～800 词，不注水。页面继续免费、无广告、无付费推广（live_set 非商业许可）。
+  4. **2026→2025：在 H2 和开头里写一次 "Premiere Pro 2026 to 2025"。** 标题不动，这页位置 6.2、点击率 9%，已经在涨。
+  5. **2026→2023：补“选 2023 还是 2022、更老版本会丢哪些东西”。** 正文只有 247 词；查询里有 "downgrade premiere project 2026 to 2023"。
+  6. **多语言页本地化（第 16 条），先核实再改：**
+     - es 页没有西语官方报错原文 "Este proyecto se ha guardado en una versión más reciente de Adobe Premiere Pro y no se puede abrir"，西语用户在 Adobe 论坛发帖时用的就是这句（官方原文的重音和大小写要再核实）；首页也没有 "guardar"。
+     - pt 页没有 "salvar" 和葡语报错原文。
+     - ja 页通篇用“旧バージョン”，没有“下位バージョン”“下位互換”等日本用户常用说法，也没有日文官方报错原文。日文原文要在日文版 Premiere 截图或日文 Adobe 社区里核实，不能凭翻译猜。
+     - 做法：每种语言在标题、开头、一个 H2 里各补当地说法和报错原文，一次改一种语言。01-04 的 noindex 判断照旧。
+  7. **留到 12-21 复盘再定（原第 8 项 B 类）：** 2026→2024 并入 2023 页；open-premiere-project-in-older-version 和 premiere-xml-vs-project-downgrade 合并；production-downgrade 的标题对准 "Production"，避免和首页抢 "downgrader"。
+  - 不改的：FAQPage/HowTo 结构化数据已不出富结果，但无害，不专门去删。
+- 收费设计（第 18、19 条，目前未收款，只是方案）：
+  - 现状：Cloudflare 真人访问近 30 天约 1.3k。按哥飞粗算，挂广告约 $5/千访问，即每月约 $6；付费工具约 $100/千访问，即每月约 $130。付费比广告合理，但量还小。
+  - 竞品参照：DowngradeKit（12-02 上线）免费预览，导出 $5 买 24 小时、$15 买 30 天。
+  - 免费做到哪一步（获客）：单个项目降到任意版本、两个报错页、PRPROJ 查看器、FCPXML/XML 互转（已 MIT 开源，留作外链和信任来源）。Ableton 页因许可必须永久免费。标题里 "Free" 的页面，免费承诺保持不变。
+  - 可收费的：批量转换（一次多个项目）和整个 Production 文件夹/zip，这两类是工作室和团队的需求，愿意付钱的概率更高。可选价格：参照 DowngradeKit 的 $5/天、$15/30 天，或一次性 $9～19 买断。
+  - 风险：
+    - 收费逻辑在浏览器里，懂技术的人能绕过；接受这一点，目标用户是赶时间的剪辑师。
+    - 收费需要 Jiayi 开 Lemon Squeezy 或 Paddle 这类代收税的平台账号。
+    - production-downgrade 页标题含 "Free"，开收费时要改，点击率可能掉。
+    - prem-down 是 MIT 许可，商用没问题，归属声明照留。
+  - 什么时候定：先确认 D1 有没有分开记录“批量”和“Production”的使用次数，没有就先加计数（要改代码，等确认）。等 GSC 加 Cloudflare 每周来自搜索的真人访问稳定在约 300 以上，且批量/Production 有人在用，再开收费。建议在 12-28 月底总结时看数据决定。
+- 状态：等 Jiayi 确认要做哪几项，确认前不改代码。
+- 日期：2026-12-06 记录
+
 ## 最近完成
 - 2026-12-01 Ableton 12→11：Jiayi 在真 Live 11 里测过转换件，结果 OK（她的原话“真软件测试已经测完了，是 OK 的”）。去掉页面、About、llms.txt 的 beta 字样，CLAUDE.md 状态同步；原第 3 项（真软件验证）关闭。页面仍须免费、无广告（live_set 非商业许可）。
 - 2026-12-01 时间线转换器开源：公开仓库 https://github.com/shenjiayi692-maker/fcpxml-premiere-xml （MIT，代码与 src/lib/timeline.js 相同，带测试和 README，README 及仓库 Website 链回 /fcpxml-to-xml/ 和 /xml-to-fcpxml/）。两个转换页页脚加了仓库链接。以后改 src/lib/timeline.js 时，同步更新这个仓库（复制文件、跑 npm test、推送）。npm 还没发布（要 Jiayi 的 npm 账号），等有人用再说。
