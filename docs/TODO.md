@@ -130,8 +130,16 @@
     - production-downgrade 页标题含 "Free"，开收费时要改，点击率可能掉。
     - prem-down 是 MIT 许可，商用没问题，归属声明照留。
   - 什么时候定：先确认 D1 有没有分开记录“批量”和“Production”的使用次数，没有就先加计数（要改代码，等确认）。等 GSC 加 Cloudflare 每周来自搜索的真人访问稳定在约 300 以上，且批量/Production 有人在用，再开收费。建议在 12-28 月底总结时看数据决定。
-- 状态：等 Jiayi 确认要做哪几项，确认前不改代码。
-- 日期：2026-12-06 记录
+- 状态（2026-12-06 晚）：Jiayi 说“能做的全部开并行agent做”，第 1～6 项已一起上线（4 个分支合并，测试全过）：
+  - 1 prproj-to-xml：页面新增“Download the project XML”（浏览器里解压，多项目/Production 打包 zip；计数 xml_extract_ok/fail），标题改为 "PRPROJ to XML: Extract the XML from a Premiere Pro Project (Free, Online)"，写明不是 Final Cut Pro XML。changelog 1.9。
+  - 2 首页：开头第一句和新 H2 都含 "convert a Premiere Pro project to an older version"；标题未动。
+  - 3 Ableton：正文约 130 → 约 790 词（步骤、转换改了什么、Live 11 没有的功能、打不开怎么办、报告说明、FAQ）。仍免费、无广告、无付费推广。注意：als.js 会清空 Mixer/Sends，页面没有承诺混音设置全保留，提示用户检查发送量；有真实工程时验证一次发送量是否保留。
+  - 4 2026→2025：开头和一个 H2 含 "Premiere Pro 2026 to 2025"；标题未动。
+  - 5 2026→2023：新增“选哪个版本”“越往回丢得越多”两节（约 240 词）。
+  - 6 es/ja/pt 首页和 2026→2025：标题、开头、一个 H2 加当地说法。日文官方报错原文已核实（Adobe 日本官方公告 + 用户帖逐字一致）并替换了原来编的写法；西语只用了多人一致的片段 "se ha guardado en una versión más reciente"；葡语报错原文查不到，没写；日文“下位バージョン/下位互換”找不到真实用例，没用，改用 Adobe 日文公告里的“以前のバージョン”。
+- 注意：6 处一起改，之后排名变化分不清是哪一处带来的。12-21 复盘按页面分别看，改动日期统一记为 12-06。
+- 第 7 项（合并类）照旧留到 12-21；收费部分等数据和 Jiayi 开收款账号。批量/Production 使用次数 D1 已经在记（convert_ok 的 detail 前缀是 single/batch/production），不用加代码。
+- 日期：2026-12-06 记录，同日上线
 
 ## 最近完成
 - 2026-12-01 Ableton 12→11：Jiayi 在真 Live 11 里测过转换件，结果 OK（她的原话“真软件测试已经测完了，是 OK 的”）。去掉页面、About、llms.txt 的 beta 字样，CLAUDE.md 状态同步；原第 3 项（真软件验证）关闭。页面仍须免费、无广告（live_set 非商业许可）。
