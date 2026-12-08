@@ -141,11 +141,11 @@
       setStatus(maxSeen > newest ? MSG.untested : '', maxSeen > newest ? 'error' : '');
       if (maxSeen > newest) addReportLink(`project version ${maxSeen}`);
     } catch (err) {
-      const kind = ['zip_unpack', 'zip_no_project'].includes(err.code) ? err.code : 'error';
+      const kind = ['zip_unpack', 'zip_no_project', 'aep'].includes(err.code) ? err.code : 'error';
       const input = items.find(item => item.path === err.path) || items[0];
       track('analyze_fail', `${kind}:${await describe(input)}`);
       setStatus(tErr(err.message), 'error');
-      addReportLink(err.message);
+      if (kind !== 'aep') addReportLink(err.message); // an After Effects file is not a bug
     }
   }
 
