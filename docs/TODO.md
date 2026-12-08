@@ -251,6 +251,13 @@
 3. 2026→2023 页“选哪个版本”一节放一张版本对照表。
 4. 手机小修：顶部导航不折行；prproj-to-xml 的箭头标签改成 ".prproj → XML"。这不是排名相关的改动，可以随时做。
 5. 收费：等 Jiayi 开好支付平台账号，并且 D1 里看得到批量和 Production 有人用，再做。
+- 状态（2026-12-08 晚）：Jiayi 说“能做的都开并行agent做”，改动清单第 1～4 项已一起上线。第 5 项收费等她开好支付平台账号。冻结期内又一次改了好几处，12-21 复盘时按页面分开看，改动日期记为 12-08。
+  - 1 27→2026：开头写 "often called Premiere Pro 2027 … going from 27 to 26"，H2 改为 "Why Premiere Pro 2026 refuses a 27.x (2027) project"。
+  - 2 /prproj-viewer/：副标题开头和 H2 改成 "Check which Premiere Pro version saved a project"；标题没动，改了会超过 65 字符。
+  - 3 2026→2023：在“选哪个版本”一节加版本对照表，27 = 46 一直到 CS6 = 25。表格在构建时从 RELEASES 生成，以后加新版本会自动更新。
+  - 4 手机端：顶部导航不再把一个链接拆成两行，窄屏时整行导航放到 logo 下面；prproj-to-xml 页的箭头标签改为 ".prproj → XML"。
+  - 外联草稿：`docs/promotion/outreach-2026-12-08.md`，3 封高校和培训机构邮件、5 条论坛回答，由 Jiayi 改完自己发。注意 Adobe 1548595 帖里 11-22 已经有人发过 openolder；只有那个账号是 Jiayi 本人时才跟帖。
+  - 看站表已补上 olaf 和 pr2xml 的外链数据。Wayback 在 12-08 仍然打不开，历史变化留到 01-12 回看时补。
 - 日期：2026-12-08 记录
 
 ## 最近完成
