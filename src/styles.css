@@ -22,7 +22,7 @@ code { font: .88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; bac
 .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--fg); font-size: 1.02rem; }
 .brand:hover { text-decoration: none; }
 .topnav { display: flex; gap: 18px; font-size: .9rem; }
-.topnav a { color: var(--muted); }
+.topnav a { color: var(--muted); white-space: nowrap; }
 .topnav a:hover { color: var(--fg); text-decoration: none; }
 
 /* hero + tool */
@@ -96,7 +96,8 @@ summary { cursor: pointer; font-weight: 600; }
 .prose { max-width: 720px; padding-top: 24px; padding-bottom: 24px; }
 
 @media (max-width: 560px) {
-  .topnav { gap: 12px; font-size: .85rem; }
+  .topnav { gap: 10px; font-size: .8rem; }
+  .topbar-in { gap: 4px 8px; flex-wrap: wrap; height: auto; min-height: 54px; padding-top: 8px; padding-bottom: 8px; }
   .hero { padding-top: 22px; }
   .layers th:nth-child(5), .layers td:nth-child(5) { display: none; }
 }
