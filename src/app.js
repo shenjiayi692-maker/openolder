@@ -160,6 +160,16 @@
       if (r.errors?.length) msg += t('partial', { n: r.errors.length, names: r.errors.map((e) => e.path.split('/').pop()).join(', ') });
       const mode = analysis.mode === 'production' ? 'production' : /\.zip$/.test(r.name) ? 'batch' : 'single';
       track('convert_ok', `${mode}:${relName(target)}`);
+      // How often the same browser converts: today's count on this computer (1, 2, 3-5, 6+) and whether it also converted on an earlier day.
+      // Kept only in this browser's localStorage (date and two small numbers); only the bucket is sent, for deciding a fair free allowance.
+      try {
+        const day = new Date().toISOString().slice(0, 10);
+        const u = JSON.parse(localStorage.getItem('oo_use') || '{}');
+        const ret = u.first && u.first < day ? 'ret' : 'new';
+        const n = u.day === day ? (u.n || 0) + 1 : 1;
+        localStorage.setItem('oo_use', JSON.stringify({ first: u.first || day, day, n }));
+        track('conv_nth', `${n === 1 ? '1' : n === 2 ? '2' : n <= 5 ? '3-5' : '6plus'}:${ret}:${mode}`);
+      } catch (_) { /* storage blocked: skip */ }
       if (r.errors?.length) track('convert_fail', 'partial');
       setStatus(msg, r.errors?.length ? 'error' : 'ok');
       if (r.errors?.length) addReportLink(r.errors.map((e) => tErr(e.error || '')).join('; '));
