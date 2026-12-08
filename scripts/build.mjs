@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { RELEASES } from '../src/lib/prproj.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
@@ -66,8 +67,15 @@ const alternates = (slug) => {
   return [['en', url(slug)], ...ls.map((l) => [l.hreflang, url(locSlug(l, slug))]), ['x-default', url(slug)]];
 };
 
+// Table of Premiere releases and their project version numbers, newest first, built from RELEASES
+// (src/lib/prproj.js) so it never drifts from what the converter knows. opts: { from, head, names }.
+function releasesTable({ from = 0, head = ['Premiere Pro release', 'Project version'], names = {} }) {
+  const rows = RELEASES.filter((r) => r.version >= from).reverse();
+  return `<div class="table-wrap"><table class="spec"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th>${esc(names[r.name] || r.name)}</th><td>${r.version}</td></tr>`).join('')}</tbody></table></div>`;
+}
+
 function render(p, l) {
-  const ui = { ...EN_UI, ...(l ? l.ui : {}) };
+  const ui = { ...EN_UI, ...(l ? l.ui : {}), ...(p.pill ? { pillOlder: p.pill } : {}) };
   const slug = locSlug(l, p.slug);
   const home = l ? `/${l.path}/` : '/';
   const faq = p.faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n');
@@ -81,7 +89,7 @@ function render(p, l) {
     const [head, ...rows] = p.compare;
     compare = `<section><h2>${escText(ui.comparison)}</h2><div class="table-wrap"><table class="spec compare"><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div></section>`;
   }
-  const body = (p.body || []).map((s) => `<section><h2>${esc(s.h2)}</h2>${(s.p || []).map((t) => `<p>${rich(t)}</p>`).join('')}${s.list ? `<ul>${s.list.map((t) => `<li>${rich(t)}</li>`).join('')}</ul>` : ''}</section>`).join('\n  ');
+  const body = (p.body || []).map((s) => `<section><h2>${esc(s.h2)}</h2>${(s.p || []).map((t) => `<p>${rich(t)}</p>`).join('')}${s.list ? `<ul>${s.list.map((t) => `<li>${rich(t)}</li>`).join('')}</ul>` : ''}${s.releasesTable ? releasesTable(s.releasesTable) : ''}</section>`).join('\n  ');
   const jsonld = JSON.stringify([
     { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: 'OpenOlder Premiere Pro Project Downgrader', applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (web browser)', url: url(slug), description: p.description, ...(l ? { inLanguage: l.lang } : {}), offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, publisher: { '@id': `${SITE}/#org` } },
     ...(p.slug || l ? [] : [

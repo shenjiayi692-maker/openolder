@@ -46,7 +46,7 @@
     "h1": "Open a Premiere 27 Project in Premiere Pro 2026",
     "subtitle": "Convert a Premiere 27.x project so Premiere Pro 2026 (or an older version) can open it.",
     "defaultTarget": 45,
-    "lead": "Premiere 27.0, released in November 2026, saves projects with a newer version number, so Premiere Pro 2026 refuses them with \"This project was saved in a newer version of Adobe Premiere Pro and cannot be opened in this version.\" This tool rewrites a copy of the project for the version you have. Tested in real Premiere: a 27 project converted here opens in Premiere Pro 2026 with its clips, transitions and titles.",
+    "lead": "Premiere 27.0 (often called Premiere Pro 2027), released in November 2026, saves projects with a newer version number, so Premiere Pro 2026 refuses them with \"This project was saved in a newer version of Adobe Premiere Pro and cannot be opened in this version.\" This tool rewrites a copy of the project for the version you have, so going from 27 to 26 takes one step. Tested in real Premiere: a 27 project converted here opens in Premiere Pro 2026 with its clips, transitions and titles.",
     "steps": [
       "Drop the 27.x .prproj file (or several, or a Production folder).",
       "Keep 'Premiere Pro 2026' selected, or pick an older version.",
@@ -72,7 +72,7 @@
     ],
     "body": [
       {
-        "h2": "Why Premiere Pro 2026 refuses a 27.x project",
+        "h2": "Why Premiere Pro 2026 refuses a 27.x (2027) project",
         "p": [
           "A `.prproj` file is gzip-compressed XML with a version number near the top. Premiere checks that number when it opens a project and refuses anything newer than itself. There is no Save As Older Version command, so the project has to be converted outside Premiere. This happens most often when a colleague or client has updated to 27 and you are still on 2026, for example because your computer or your studio's setup is staying on 2026."
         ]
@@ -94,7 +94,7 @@
         ]
       }
     ],
-    "updated": "2026-11-22"
+    "updated": "2026-12-08"
   },
   {
     "slug": "premiere-2026-to-2025",
@@ -212,8 +212,16 @@
         "h2": "Which version to pick",
         "p": [
           "Pick the newest version you actually have installed. Each Premiere Pro release writes its own project version number, and a project opens in that release and anything newer. If your computer runs Premiere Pro 2023, choose 2023, even if a colleague's machine only has 2022: a 2022 project would open in both, but going further back than needed only removes more.",
-          "Updates within one year usually keep the same project version. A few mid-year releases did change it (2014.1, 2015.1, 2018.1, 2019.1 and 2020.1), so they appear separately in the list. If you are not sure which one you have, check About Premiere Pro (under Help on Windows, under the Premiere Pro menu on a Mac)."
-        ]
+          "Updates within one year usually keep the same project version. A few mid-year releases did change it (2014.1, 2015.1, 2018.1, 2019.1 and 2020.1), so they appear separately in the list. If you are not sure which one you have, check About Premiere Pro (under Help on Windows, under the Premiere Pro menu on a Mac).",
+          "The table lists the project version each release writes, newest first. The PRPROJ file viewer shows the number inside any project."
+        ],
+        "releasesTable": {
+          "from": 25,
+          "names": {
+            "27": "27 (also called 2027)",
+            "CC": "CC (2013)"
+          }
+        }
       },
       {
         "h2": "What you lose going further back",
@@ -223,7 +231,7 @@
         ]
       }
     ],
-    "updated": "2026-12-06"
+    "updated": "2026-12-08"
   },
   {
     "slug": "project-saved-in-newer-version",
@@ -583,6 +591,7 @@
         ]
       }
     ],
-    "xmlExtract": true
+    "xmlExtract": true,
+    "pill": "XML"
   }
 ]
