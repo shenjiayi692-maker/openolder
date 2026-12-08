@@ -141,6 +141,118 @@
 - 第 7 项（合并类）照旧留到 12-21；收费部分等数据和 Jiayi 开收款账号。批量/Production 使用次数 D1 已经在记（convert_ok 的 detail 前缀是 single/batch/production），不用加代码。
 - 日期：2026-12-06 记录，同日上线
 
+### 10. 按「不晚」老词实战补评估（2026-12-08，只评估未改代码）
+- 依据：哥飞公众号 2026-12-07《做老词，什么时候都不晚》（龙门客栈 S01E05，嘉宾「不晚」）。这是群友的个人经验，不是哥飞原话；和哥飞知识库冲突的地方按哥飞，下面标【冲突】。
+- 详细材料：看站表 `docs/research/competitors-2026-12.md`；外链资源库 `docs/promotion/backlink-library.md`。
+- 冻结期照旧：12-21 复盘前不新增页面；12-06 已经一次改了 6 处，现有页面要等 12-21 看完数据，之后每次只改一处、隔 1～2 周。
+
+**1. 竞品深拆（结论）**
+- 美国 Google 首页前 3 名：
+  - downgrader.elements.tv：只改版本号，2026 工程会坏；
+  - joshcluderay.com：要上传，同样会坏；
+  - vakago-tools.com：支持 2026、不上传，有 51 个版本组合页；网页免费，Premiere 内的面板插件卖 $9.95。
+- 1 年内的新站：
+  - olafmotion.com（2026-02 注册）：免费、限 25 MB、单文件，用工具给设计服务导流；
+  - pr2xml.com（2026-02 注册）：要上传、要注册；13 个免费小工具引流；收费是一次性的，单项目 €25，终身 €75（默认推荐），没有订阅。
+- 获客：都是 SEO 加内页；vakago 另有 Adobe Exchange，pr2xml 另有博客和联盟计划。没有发现靠社媒起来的。
+- 我们多给的：2026 能真正打开、不上传、无 25 MB 上限、批量和 Production、27→2026、CS4 起的全部版本、查看器、XML 导出、三种语言。
+- 能做得更好的：
+  - 版本对照表（vakago 靠它被引用）；
+  - 27 页里用上用户的叫法 "2027"、"27 to 26"；
+  - 手机顶部导航折成两行；
+  - prproj-to-xml 页的箭头标签应为 ".prproj → XML"。
+- 没查完：Ahrefs 人机验证，olaf 和 pr2xml 的外链与页面流量待补；Wayback 12-08 停服，历史变化待补。
+
+**2. 外链：跳出 AI 圈**
+- 新资源库已建：高校帮助页 5 条、论坛 10 条、教程 5 组、开源/目录 6 条，都有落地页和状态。
+- 最准的人群是“学校机房装旧版 Premiere 的学生”。依据：爱默生学院帮助页 2026 年刚更新，只推 XML 方法，原文提到“机房版本”；它和 UT Austin 维基页都在美国首页。
+- 最值钱的内容资产是“为什么 2026 起改版本号会坏”的技术解释，因为网上大量旧教程已经失效。
+- 【冲突】「不晚」买 PR 稿，哥飞知识库加 Google 链接规范说不买链接，按哥飞，不做。
+
+**3. 找词：拆解法候选（只列候选，不建页）**
+- 拆法：
+  - 动作：open、downgrade、convert、save as、revert、roll back；
+  - 输入：.prproj、Production、多个项目；
+  - 输出：指定旧版本、XML、FCPXML、Resolve、版本信息；
+  - 人群：学生、自由剪辑师和客户、团队；
+  - 场景：机房旧版、客户版本旧、自动更新、新版本发布；
+  - 约束：online、free、no upload、batch、without Premiere；
+  - 同义：2027 = 27，2026 = 26，previous、earlier、lower version。
+- 12-08 在美国 Google 核对搜索意图的结果：
+  - "premiere pro 27 to 26"：同一工具、用户换了叫法（Reddit、cutsio 博客、Adobe 社区）。**并入 27→2026 页**的文案。
+  - "check premiere pro project version"：工具意图，pr2xml 的版本检查器排第 2。**并入 /prproj-viewer/**，它本来就显示版本。
+  - "save premiere project as older version"、"premiere project older version school computer"：和首页同一意图。**并入首页**和 XML 对比页的文案。
+  - "open ableton 12 project in ableton 11"：我们已排第 6，维持现状。
+  - "open after effects project in older version"：独立功能，有工具意图（GitHub AEP-Downgrader、downframe.net、olaf），但需要新引擎。**候选**：冻结期后、且主词在涨时才考虑。
+  - "open audition session in older version"：没有工具意图，**不做**。
+  - "premiere pro project to davinci resolve"：12-08 没取到搜索结果；pr2xml 收 €25 做这件事。**候选的付费功能**，不建页。
+- 【冲突】「不晚」不用 intitle 和 KGR，我们照哥飞：候选词量级用 Ahrefs 加 Trends，KGR 照算。
+- 上内页节奏：「不晚」说主词已收录、有排名、流量在涨时，每周加 1 个精品页。比我们第 8 项“每批最多 5 个”更保守，**采用每周最多 1 个**。
+
+**4. 冷启动：选 2 种**
+- 选了「精准社媒」和「小词带大词」。
+- 没选的：
+  - 「老站导流」：GeoUnpack 的用户是做地理信息的，和剪辑师不是同一群人；
+  - 「免费小工具」：查看器、XML 导出、FCPXML 已经在做，只需要互相加链接。
+  - 投广告、付费导航站、免费额度、分享送积分，目前都不适用。
+- **精准社媒**，人群拆三组：
+  - 学校机房用旧版的影视和传媒学生：去学校 IT 帮助页、学生会去的 r/premiere；
+  - 要把工程交给旧版客户的自由剪辑师：r/premiere、r/editors、Creative COW、Adobe 社区；
+  - Live 版本不一致的音乐制作人：r/ableton、forum.ableton.com。
+- 执行步骤：
+  1. 每周从资源库 B 组挑 2～3 个正在被搜索的帖子，用真实回答、写明 "I built this"。Reddit 照旧由 GPT 起草，Jiayi 改完再发；HN 照旧只给要点。
+  2. 每周给 A 组 1 所学校写一封一对一邮件，说明 2026 起旧方法失效，附免费、不上传的工具。
+  3. 链接带 utm。周一周报里看各来源的访问，连续两周 0 访问的渠道就停。
+- **小词带大词**：首页做主词（open / convert Premiere project to older version），内页承接具体场景（2026→2025、27→2026、Production、报错文案）。每个内页开头和结尾都链回首页，首页链出到对应场景。现有链接已经基本成形，12-21 后每次只补一处。
+
+**5. 商业化（还没收款，接第 9 项的收费方案）**
+- 生意账：
+  - 谁付钱：赶工期的自由剪辑师和工作室，Production 和批量是工作室的需求。学生多半不付；印度、巴基斯坦、印尼的点击多，付费能力低。
+  - 多久用一次：一次事故用一次，低频。
+  - 免费竞品能交付到哪：单个项目降到 2026 以下，vakago 和 olaf 都免费做到了，所以单个转换收不了钱。
+  - 剩下值钱的：批量、Production、大工程（olaf 限 25 MB）、新版本第一时间支持；还有 prproj 转 Resolve 或 FCPXML（pr2xml 收 €25，DowngradeKit 收 $5），这个我们还没有。
+  - 每次服务成本：约 0，都在浏览器里转。只有支付平台手续费，大约是售价的 5% 加 0.5 美元，开户前核实。
+- 工作日规律：GSC 只有 3 个完整周（11-16 至 12-06 前后），工作日的展示是周均的 1.08 倍，周末是 0.79 倍，点击没有差别。信号弱，又叠加了整体在涨，12-19 拉数据时再看。现有信号支持“工作任务、低频”，所以**做一次性付费，不做月付订阅**。三家收费竞品（vakago、pr2xml、DowngradeKit）也都没有订阅。
+- 初步方案：
+  - 免费：单个项目降到任意版本、查看器、XML 导出、FCPXML 互转。Ableton 页因许可永久免费。
+  - 付费：批量和 Production。分析和预览免费，先看到结果，在下载那一步付款，学 pr2xml 的触发点。
+  - 价格先试一次性 $9（7 天内不限次），对照 DowngradeKit 的 $5/天、$15/30 天和 vakago 的 $9.95。是否加“终身”档等有订单后再定。
+  - 印度等低价区要不要按购买力定价，等有订单后再看。
+- 粗算（全是假设）：每月真人访问约 1.3k，1% 付费、每单 $9，约 $117/月，扣手续费约 $100。真实付费率要看 D1 里批量和 Production 的使用次数（convert_ok 的 batch、production 计数）。
+
+**6. 埋点和 90 天节奏**
+- 现有事件对照（D1 只存每天每页的总数，不存访客，所以漏斗只能算“事件数之比”，不是人数之比）：
+  - landing_view → view（带来源，12-05 已加）；
+  - 上传成功/失败 → analyze_ok/fail、view_ok/fail、tl_ok/fail、als_ok/fail；
+  - 转换成功/失败 → convert_ok/fail、als_convert_ok/fail；
+  - 下载结果：降版本是转完自动下载（等于 convert_ok）；其余有 tl_download、xml_extract_ok、view_csv、versions_csv；
+  - **缺** pricing_view、checkout_started、payment_succeeded：要等开收费再加；付款以支付平台的服务端回调为准，不能以跳转成功页为准。
+- 会话录屏（如 Microsoft Clarity）：**建议先不加**。
+  - 理由一：网站承诺“文件不离开电脑、无 cookie”。录屏工具默认要设 cookie，About 页的隐私说明也得改。
+  - 理由二：每天只有几十个真人访问，录屏样本太少。
+  - 替代做法：看 analyze_fail、convert_fail 的错误细分，加上页面上的 "Tell us" 反馈。
+  - 要不要加，由 Jiayi 定。
+- 每周记录：并进已有的周一 08:47 周报。记这几项：
+  - 核心查询的展示和点击（首页词、2026→2025、27→2026、prproj to xml、ableton 12 to 11）；
+  - Cloudflare 真人访问；
+  - 任务完成数（convert_ok、als_convert_ok、xml_extract_ok、tl_download）；
+  - 引荐来源；
+  - 本周改了什么（一次只改一处）。
+- 已有排名的页面一次只改一处，比如只改 Title 或只改 H1，观察 1～2 周再改下一处。12-06 那次一起改了 6 处属于例外，12-21 复盘时按页面分开看。
+- 3 个月分类：openolder.com 从 2026-11-13 开始被收录，**2027-02-13 归类**，三类标准如下：
+  - 重点发展：GSC 点击按周仍在涨，且有批量或 Production 使用；
+  - 低成本维护：曝光稳定但不涨；
+  - 停止投入：曝光下降，且没有任务完成。
+  - 现在的信号：每天点击从 11 月中的约 2 次涨到 12 月初的 10～20 次。
+
+**改动清单（按优先级，全部等 Jiayi 确认；12-21 复盘后开始，一次一处）**
+1. 27→2026 页：开头和一个 H2 写进 "Premiere Pro 2027"、"27 to 26"。
+2. /prproj-viewer/：H2 和开头写进 "check which Premiere version saved a project"。
+3. 2026→2023 页“选哪个版本”一节放一张版本对照表。
+4. 手机小修：顶部导航不折行；prproj-to-xml 的箭头标签改成 ".prproj → XML"。这不是排名相关的改动，可以随时做。
+5. 收费：等 Jiayi 开好支付平台账号，并且 D1 里看得到批量和 Production 有人用，再做。
+- 日期：2026-12-08 记录
+
 ## 最近完成
 - 2026-12-01 Ableton 12→11：Jiayi 在真 Live 11 里测过转换件，结果 OK（她的原话“真软件测试已经测完了，是 OK 的”）。去掉页面、About、llms.txt 的 beta 字样，CLAUDE.md 状态同步；原第 3 项（真软件验证）关闭。页面仍须免费、无广告（live_set 非商业许可）。
 - 2026-12-01 时间线转换器开源：公开仓库 https://github.com/shenjiayi692-maker/fcpxml-premiere-xml （MIT，代码与 src/lib/timeline.js 相同，带测试和 README，README 及仓库 Website 链回 /fcpxml-to-xml/ 和 /xml-to-fcpxml/）。两个转换页页脚加了仓库链接。以后改 src/lib/timeline.js 时，同步更新这个仓库（复制文件、跑 npm test、推送）。npm 还没发布（要 Jiayi 的 npm 账号），等有人用再说。
