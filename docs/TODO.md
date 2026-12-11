@@ -270,6 +270,7 @@
 - 日期：2026-12-08 记录
 
 ## 最近完成
+- 2026-12-11 识别时间线文件：12-09、12-10 首页各有 1 次 `error:fcpxml:xml`（把 Final Cut 的 .fcpxml 拖进了 Premiere 转换器），12-10 在 27→2026 页有 1 次 `not-premiere:prproj:xml`（扩展名是 .prproj、内容是未压缩 XML，推测是 XML 导出改了名）。现在：内容是 `<fcpxml` 的说明这是 Final Cut 文件，指向本站 /fcpxml-to-xml/；内容是 `<xmeml`（FCP7/Premiere XML）的说明任何 Premiere 版本都能直接 File > Import。这两类不附反馈链接，统计记 `fcpxml` / `xmeml`。smoke-browser 加了这两个用例；npm test 通过，smoke-browser failures: 0。同日全站查错：6 个网站都能打开、最近部署全部成功；.prp 失败 12-08 修好后没再出现；另有 1 次 worker 崩溃（12-10，多半是项目太大）和 1 次 zip 内无项目（12-11，>50 MB），暂不处理。
 - 2026-12-08 按内容识别项目：12-04 至 12-08 首页有 5 次 `error:prp:gzip:lt1mb`（扩展名是 .prp、内容是 gzip，查不到 .prp 是 Premiere 的扩展名，推测是扩展名被改短的项目）。现在不只看扩展名：解压开头几 KB 是 `<PremiereData` 就当项目处理（识别、转换、导出 XML 三处都改），输出一律用 .prproj；内容不是项目的照常拒绝。另外 12-07 有 2 次传了 After Effects 的 .aep，现在说明这是 AE 项目、AE 自己能另存为上一版本，不再附反馈链接，统计记 `aep`。浏览器实测：改名 .prp 的真实项目能转、非项目 .prp 和 .aep 正确拒绝；npm test 41/41，smoke-browser、smoke-ableton failures: 0。
 - 2026-12-01 Ableton 12→11：Jiayi 在真 Live 11 里测过转换件，结果 OK（她的原话“真软件测试已经测完了，是 OK 的”）。去掉页面、About、llms.txt 的 beta 字样，CLAUDE.md 状态同步；原第 3 项（真软件验证）关闭。页面仍须免费、无广告（live_set 非商业许可）。
 - 2026-12-01 时间线转换器开源：公开仓库 https://github.com/shenjiayi692-maker/fcpxml-premiere-xml （MIT，代码与 src/lib/timeline.js 相同，带测试和 README，README 及仓库 Website 链回 /fcpxml-to-xml/ 和 /xml-to-fcpxml/）。两个转换页页脚加了仓库链接。以后改 src/lib/timeline.js 时，同步更新这个仓库（复制文件、跑 npm test、推送）。npm 还没发布（要 Jiayi 的 npm 账号），等有人用再说。

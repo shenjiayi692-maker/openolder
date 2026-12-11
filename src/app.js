@@ -122,11 +122,11 @@
         const ok = analysis.items.filter((it) => !it.error);
         if (!ok.length) {
           const first = analysis.items[0];
-          const code = ['gzip', 'no-version', 'not-premiere'].includes(first.code) ? first.code : 'read';
+          const code = ['gzip', 'no-version', 'not-premiere', 'fcpxml', 'xmeml'].includes(first.code) ? first.code : 'read';
           track('analyze_fail', `${code}:${await describe(failedItem(items, analysis))}`);
           const message = analysis.items.length === 1 ? tErr(first.error) : MSG.notProjects;
           setStatus(message, 'error');
-          return addReportLink(message);
+          return code === 'fcpxml' || code === 'xmeml' ? undefined : addReportLink(message); // a timeline file is not a bug
         }
         if (!fillTargets(Math.min(...ok.map((it) => it.version)))) return track('analyze_fail', 'no_older'), setStatus(MSG.alreadyOldest, 'error');
       }
@@ -141,11 +141,11 @@
       setStatus(maxSeen > newest ? MSG.untested : '', maxSeen > newest ? 'error' : '');
       if (maxSeen > newest) addReportLink(`project version ${maxSeen}`);
     } catch (err) {
-      const kind = ['zip_unpack', 'zip_no_project', 'aep'].includes(err.code) ? err.code : 'error';
+      const kind = ['zip_unpack', 'zip_no_project', 'aep', 'fcpxml', 'xmeml'].includes(err.code) ? err.code : 'error';
       const input = items.find(item => item.path === err.path) || items[0];
       track('analyze_fail', `${kind}:${await describe(input)}`);
       setStatus(tErr(err.message), 'error');
-      if (kind !== 'aep') addReportLink(err.message); // an After Effects file is not a bug
+      if (!['aep', 'fcpxml', 'xmeml'].includes(kind)) addReportLink(err.message); // an After Effects or timeline file is not a bug
     }
   }
 

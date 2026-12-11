@@ -13,6 +13,18 @@ function looksLikeProject(bytes) {
   try { return projectHead(bytes, 4096).includes('<PremiereData'); } catch (_) { return false; }
 }
 const withoutExt = (p) => p.split('/').pop().replace(/\.[^.]+$/, '');
+// Timeline exchange files are not projects (seen in the stats, 2026-12: .fcpxml dropped on the converter,
+// and a .prproj that was really XML). Say what the file is and where it can be opened instead.
+function timelineKind(path, bytes) {
+  if (/\.fcpxml$/i.test(path)) return 'fcpxml';
+  let head = '';
+  try { head = projectHead(bytes, 4096); } catch (_) { return null; }
+  return head.includes('<fcpxml') ? 'fcpxml' : head.includes('<xmeml') ? 'xmeml' : null;
+}
+const TIMELINE_MSG = {
+  fcpxml: 'This is a Final Cut Pro XML file (.fcpxml), not a Premiere Pro project. To get the timeline into Premiere, convert it with the FCPXML to Premiere XML tool on this site (openolder.com/fcpxml-to-xml/), then use File > Import in Premiere.',
+  xmeml: 'This is an XML timeline export (Final Cut Pro 7 / Premiere XML), not a Premiere Pro project. Any Premiere Pro version can open it directly: File > Import.',
+};
 
 // Expand dropped items into {path, bytes}; zip archives are unpacked.
 async function load(items) {
@@ -40,6 +52,10 @@ function analyse(files, items = []) {
   }
   if (prodset.length > 1) throw new Error('These files contain more than one .prodset. Convert one Production at a time.');
   const projects = files.filter((f) => f.proj);
+  if (!projects.length) {
+    const kind = files.map((f) => timelineKind(f.path, f.bytes)).find(Boolean);
+    if (kind) throw Object.assign(new Error(TIMELINE_MSG[kind]), { code: kind });
+  }
   if (!projects.length && items.length === 1 && /\.zip$/i.test(items[0].path)) {
     throw Object.assign(new Error('No Premiere Pro project (.prproj) found.'), { code: 'zip_no_project' });
   }
@@ -47,7 +63,10 @@ function analyse(files, items = []) {
     throw Object.assign(new Error('This is an After Effects project (.aep). OpenOlder converts Premiere Pro projects (.prproj). After Effects can save a copy for the previous major version itself: File > Save As > Save a Copy As (previous version).'), { code: 'aep' });
   }
   if (!projects.length) throw new Error('No Premiere Pro project (.prproj) found.');
-  return { mode: 'projects', items: projects.map((f) => { try { const i = inspect(f.bytes); return { path: f.path, version: i.version, release: i.release }; } catch (e) { return { path: f.path, error: e.message, code: e.code || 'read' }; } }) };
+  return { mode: 'projects', items: projects.map((f) => { try { const i = inspect(f.bytes); return { path: f.path, version: i.version, release: i.release }; } catch (e) {
+    const kind = e.code === 'not-premiere' && timelineKind(f.path, f.bytes);
+    return kind ? { path: f.path, error: TIMELINE_MSG[kind], code: kind } : { path: f.path, error: e.message, code: e.code || 'read' };
+  } }) };
 }
 
 let cache = null;

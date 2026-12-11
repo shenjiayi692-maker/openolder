@@ -105,6 +105,16 @@ fs.writeFileSync(prodZip, Buffer.from(zipSync({
       check('visible error and diagnostic ' + reason, (await p.textContent('#status')).includes(message) &&
         detail === reason + ':prproj:gzip:lt1mb', detail);
     }
+    // timeline files: say what they are, no report link (seen in the stats 2026-12)
+    for (const [name, text, want, message] of [
+      ['cut.fcpxml', '<?xml version="1.0"?>\n<fcpxml version="1.11"/>', 'fcpxml:fcpxml:xml:lt1mb', 'fcpxml-to-xml'],
+      ['export.prproj', '<?xml version="1.0"?>\n<xmeml version="4"/>', 'xmeml:prproj:xml:lt1mb', 'File > Import'],
+    ]) {
+      const event = p.waitForRequest(req => req.url().endsWith('/api/e') && req.postData()?.includes('analyze_fail'));
+      await p.setInputFiles('#file', { name, mimeType: 'application/octet-stream', buffer: Buffer.from(text) });
+      const detail = JSON.parse((await event).postData()).d;
+      check('timeline file ' + name, (await p.textContent('#status')).includes(message) && detail === want, detail);
+    }
   }
   // 6b. PRPROJ to XML page: download the project's own XML
   {
