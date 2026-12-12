@@ -89,6 +89,8 @@
     b.replaceWith(f); track('video_play', '');
   }));
 
+  document.querySelectorAll('[data-ytlink]').forEach((a) => a.addEventListener('click', () => track('video_play', 'link')));
+
   function download(name, bytes) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes])); a.download = name;
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 2000);

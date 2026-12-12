@@ -154,3 +154,4 @@ html:lang(ja) .topnav a:last-child { white-space: nowrap; }
 .video-play { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; background: #111113; color: #fff; font: inherit; font-weight: 600; text-align: center; cursor: pointer; }
 .video-icon { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, .16); font-size: 1.3rem; padding-left: 4px; }
 .video-play:hover .video-icon { background: rgba(255, 255, 255, .3); }
+a.video-play { text-decoration: none; box-sizing: border-box; }

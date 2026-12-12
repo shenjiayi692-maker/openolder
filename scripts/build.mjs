@@ -30,6 +30,7 @@ const CONVERSIONS_SHOWN = 1500;
 // Voluntary payment link shown after a successful Premiere conversion ("Leave a tip"). Empty = nothing is
 // shown. Paste the payment link here (https://...) to switch it on. Never shown on the Ableton page,
 // which does not use this template and must stay free of payments.
+const VIDEO_EMBED = false; // see the demo video note in render()
 const TIP_URL = '';
 
 fs.rmSync(dist, { recursive: true, force: true });
@@ -114,8 +115,14 @@ function render(p, l) {
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@context': 'https://schema.org', '@type': 'HowTo', name: p.h1, step: p.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })) },
   ]).replace(/</g, '\\u003c');
-  // Demo video (English pages only): a play button; nothing is requested from YouTube until it is clicked (src/app.js).
-  const video = p.video && !l ? `<section><h2>${esc(p.video.h2)}</h2><div class="video"><button type="button" class="video-play" data-yt="${esc(p.video.id)}" data-title="${esc(p.video.title)}"><span class="video-icon" aria-hidden="true">▶</span><span>${esc(p.video.label)}</span></button></div><p class="small muted">Playing the video loads it from YouTube. <a href="https://youtu.be/${esc(p.video.id)}" rel="noopener">Watch it on YouTube instead</a></p></section>` : '';
+  // Demo video (English pages only). VIDEO_EMBED false: a link that opens the video on YouTube in a new tab.
+  // VIDEO_EMBED true: a play button that loads the YouTube player inside the page when clicked (src/app.js).
+  // It is false since 2026-12-12: on the live site the embedded player showed "Video unavailable" in the cloud
+  // browser used for checking. Set it to true only after the player has been seen working on openolder.com in an ordinary browser.
+  const vInner = p.video ? `<span class="video-icon" aria-hidden="true">▶</span><span>${esc(p.video.label)}</span>` : '';
+  const video = !p.video || l ? '' : VIDEO_EMBED
+    ? `<section><h2>${esc(p.video.h2)}</h2><div class="video"><button type="button" class="video-play" data-yt="${esc(p.video.id)}" data-title="${esc(p.video.title)}">${vInner}</button></div><p class="small muted">Playing the video loads it from YouTube. <a href="https://youtu.be/${esc(p.video.id)}" rel="noopener">Watch it on YouTube instead</a></p></section>`
+    : `<section><h2>${esc(p.video.h2)}</h2><div class="video"><a class="video-play" data-ytlink href="https://youtu.be/${esc(p.video.id)}" target="_blank" rel="noopener" title="${esc(p.video.title)}">${vInner}</a></div><p class="small muted">The video opens on YouTube in a new tab.</p></section>`;
   const alts = alternates(p.slug);
   const altLinks = alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${u}">`).join('');
   const cur = l ? l.hreflang : 'en';
