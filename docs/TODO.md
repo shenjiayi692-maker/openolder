@@ -288,6 +288,7 @@
   - 手机宽度：390 像素下看了首页、27→2026、日语首页，首屏四个勾、使用数字、视频按钮都排得下，没有横向溢出（本地构建，和线上同一提交）。日语页“フォルダーを選択”最后一个字折行，不影响。
   - 没在线上点“打开了”：代码路径和“没打开”相同，本地测试已覆盖，避免再往统计里加测试数。
   - 仍待 Jiayi：第 6 项真实 Premiere 打开同名批量的结果；真手机看一眼（本次是模拟手机宽度）。
+- 12-13 自愿付费：Jiayi 定价 4.9 美元，请 Claude 在 Creem 里建。已建新店铺 OpenOlder（和 Home Alone AI 分开，付款页显示 OpenOlder），商品 Support OpenOlder：一次性 $4.90、含税、关闭弃单邮件、付款后回到 https://openolder.com/。付款链接 https://www.creem.io/product/prod_2Rrz6nAkbLCOfOZvigBZ0C 。Creem 要求新店铺先填经营者信息并验证身份，批准后才能收款，所以 TIP_URL 暂时没填。等 Jiayi 完成验证、Creem 批准后，把这个链接填进 scripts/build.mjs 的 TIP_URL，跑测试再上线（Ableton 页不受影响）。
 - 日期：2026-12-12 记录
 
 ## 最近完成
