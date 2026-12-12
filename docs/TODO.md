@@ -272,7 +272,8 @@
 - 日期：2026-12-08 记录
 
 ### 11. 12-12 评审后续：留给 Jiayi 的几项
-- 来源：12-12 的《OpenOlder 评审》（Claude 文档）。Jiayi 当天说“能改的全部执行，不能做的列个 list”，代码能改的已上线（见“最近完成”12-12 一条），剩下这些要她本人决定或用她的账号：
+- 来源：12-12 的《OpenOlder 评审》（Claude 文档）。Jiayi 当天说“能改的全部执行，不能做的列个 list”，代码能改的已提交到分支 `review-fixes-2026-12-12`（见“最近完成”12-12 一条；写这条时还没合到 `demo-v0.1`，线上没变），剩下这些要她本人决定或用她的账号：
+  0. **上线这批改动**：云端会话推不了正式分支（自动安全模式拦下了对 `demo-v0.1` 和 `main` 的推送），也没有分支预览地址（Cloudflare Pages 只部署 `demo-v0.1`）。上线前在本机跑 `npm test`、`npm run build && node scripts/smoke-browser.cjs`，通过后把这个分支合进 `demo-v0.1` 和 `main` 并推送；上线后在浏览器里核对：两页新标题、成功后的“打开了吗”按钮和复制链接、视频能播放、/premiere-2027-to-2026/ 会跳转、乱输一个网址显示 Page not found、D1 里路径不再出现新的怪路径。
   1. **自愿付费入口**：页面代码已留好位置（转换成功后的那一块，默认不显示）。在 Creem 建一个一次性付款链接（评审建议 3～5 美元），把链接填进 `scripts/build.mjs` 的 `TIP_URL`，构建后成功提示下方就会出现 “Leave a tip”，点击记 `tip_click`。Ableton 页不用模板，不会出现。是否做、金额多少，和 12-15 的 conv_nth 决定一起定。
   2. **推广类**（公开发帖、联系别人，要她的账号）：新的 2027 报错帖下回复、学校外联、跟进 AlternativeTo 和 VideoHelp 的审核。草稿在 `docs/promotion/`。
   3. **第二条演示视频**：2026→2025 还没有视频。录好后在 `src/pages.json` 的 `premiere-2026-to-2025` 里加一段 `video`（照 27→2026 那页的写法，换视频 id 和文字）。
@@ -291,7 +292,7 @@
   - 演示视频：首页和 27→2026 页（仅英文页）加了 42 秒演示（youtu.be/QFufWWuYIzQ）。先显示一个播放按钮，点了才从 youtube-nocookie.com 加载，不点不会向 YouTube 发请求；点击记 `video_play`。About 的隐私说明已补上这几项。
   - Bug：批量转换和导出 XML 时，不同文件夹里的同名项目不再互相覆盖，第二个存成 名字_2（`src/lib/names.js`，按不区分大小写比较，5 条测试）；重新选同一个文件现在有反应（选完清空选择框）；只放一个 .prodset 会提示要放整个 Production 文件夹（记 `analyze_fail` 的 `prodset_only`）；“尚未测试”的提示不再写死 Premiere 27，跟着 `newest` 走；不存在的网址显示真正的 “Page not found” 页（`src/404.html`，noindex，把缺失的路径记在 /404/ 这一页的 view 里）；计数接口只接受真实存在的页面路径（`functions/api/e.js` 的 `OPENOLDER_PAGES`，新测试 `test/counter-pages.test.mjs` 保证它和实际页面一致，新增页面时要一起加）。
   - 竞品表：`docs/research/competitors-2026-12.md` 加了 12-12 补记（表已过时，下次回看时核实）。
-  - 验证：npm test 47/47，npm run build 通过；用 Node 直接跑构建后的转换程序，核对了同名批量、单独 .prodset、Production、单文件四种情况。smoke-browser 这次没跑：云端会话没有浏览器程序。页面上的交互改为推送后在预览地址和线上用浏览器逐项核对，结果见本条下面的补记。
+  - 验证：npm test 47/47，npm run build 通过；用 Node 直接跑构建后的转换程序，核对了同名批量、单独 .prodset、Production、单文件四种情况。smoke-browser 这次没跑：云端会话没有浏览器程序。页面上的交互只用 Node 加载构建后的 app.js 对着一个手写的替身页面核对过（不是真浏览器，英文和日文各跑一遍，全部通过），计数接口用 Node 直接调用核对了 11 种路径。**没有做的**：真浏览器核对、线上核对（当时还没上线，见待办 11 第 0 项）；演示视频能否嵌入播放没核实。
 - 2026-12-11 识别时间线文件：12-09、12-10 首页各有 1 次 `error:fcpxml:xml`（把 Final Cut 的 .fcpxml 拖进了 Premiere 转换器），12-10 在 27→2026 页有 1 次 `not-premiere:prproj:xml`（扩展名是 .prproj、内容是未压缩 XML，推测是 XML 导出改了名）。现在：内容是 `<fcpxml` 的说明这是 Final Cut 文件，指向本站 /fcpxml-to-xml/；内容是 `<xmeml`（FCP7/Premiere XML）的说明任何 Premiere 版本都能直接 File > Import。这两类不附反馈链接，统计记 `fcpxml` / `xmeml`。smoke-browser 加了这两个用例；npm test 通过，smoke-browser failures: 0。同日全站查错：6 个网站都能打开、最近部署全部成功；.prp 失败 12-08 修好后没再出现；另有 1 次 worker 崩溃（12-10，多半是项目太大）和 1 次 zip 内无项目（12-11，>50 MB），暂不处理。
 - 2026-12-08 按内容识别项目：12-04 至 12-08 首页有 5 次 `error:prp:gzip:lt1mb`（扩展名是 .prp、内容是 gzip，查不到 .prp 是 Premiere 的扩展名，推测是扩展名被改短的项目）。现在不只看扩展名：解压开头几 KB 是 `<PremiereData` 就当项目处理（识别、转换、导出 XML 三处都改），输出一律用 .prproj；内容不是项目的照常拒绝。另外 12-07 有 2 次传了 After Effects 的 .aep，现在说明这是 AE 项目、AE 自己能另存为上一版本，不再附反馈链接，统计记 `aep`。浏览器实测：改名 .prp 的真实项目能转、非项目 .prp 和 .aep 正确拒绝；npm test 41/41，smoke-browser、smoke-ableton failures: 0。
 - 2026-12-01 Ableton 12→11：Jiayi 在真 Live 11 里测过转换件，结果 OK（她的原话“真软件测试已经测完了，是 OK 的”）。去掉页面、About、llms.txt 的 beta 字样，CLAUDE.md 状态同步；原第 3 项（真软件验证）关闭。页面仍须免费、无广告（live_set 非商业许可）。
