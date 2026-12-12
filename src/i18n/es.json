@@ -17,8 +17,8 @@
     "openIn": "Abrir en",
     "convert": "Convertir y descargar",
     "trust1": "Los archivos no salen de tu equipo",
-    "trust2": "Sin registro",
-    "trust3": "Gratis",
+    "trust2": "Gratis, sin registro",
+    "trust3": "Varios proyectos y Producciones enteras",
     "howTo": "Cómo usarlo",
     "comparison": "Comparación",
     "whyH2": "Por qué los proyectos de 2026 necesitan algo más que cambiar la versión",
@@ -33,7 +33,16 @@
     "batchHint": "¿Tienes que revisar muchos proyectos? Suéltalos todos a la vez para ver con qué versión de Premiere se guardó cada uno, sin convertir nada.",
     "csv": "Descargar esta lista en CSV",
     "reportPre": "¿Un proyecto que no se abre o no se convierte?",
-    "reportLink": "Avísanos"
+    "reportLink": "Avísanos",
+    "trust4": "A cualquier versión desde CS4",
+    "proof": "Más de {n} conversiones desde noviembre de 2026 · Probado en Premiere Pro real (27 → 2026, 2026 → 2025)",
+    "afterQ": "Cuando lo hayas probado: ¿se abrió en Premiere el proyecto convertido?",
+    "afterYes": "Sí, se abrió",
+    "afterNo": "No",
+    "afterShare": "Guarda esta página en favoritos para el próximo proyecto, o envíasela a un editor que la necesite:",
+    "copyLink": "Copiar enlace",
+    "tipText": "OpenOlder es gratis. Si te salvó el proyecto, puedes apoyarlo:",
+    "tipLink": "Dejar una propina"
   },
   "app": {
     "readingOne": "Leyendo {name}…",
@@ -53,11 +62,15 @@
       "This file is damaged and could not be decompressed.": "Este archivo está dañado y no se ha podido descomprimir.",
       "Could not find the project version in this file.": "No se ha encontrado la versión del proyecto en este archivo.",
       "No Premiere Pro project (.prproj) found.": "No se ha encontrado ningún proyecto de Premiere Pro (.prproj).",
-      "These files contain more than one .prodset. Convert one Production at a time.": "Estos archivos contienen más de un .prodset. Convierte una sola Producción cada vez."
+      "These files contain more than one .prodset. Convert one Production at a time.": "Estos archivos contienen más de un .prodset. Convierte una sola Producción cada vez.",
+      "This is only the Production's .prodset file, which holds no projects. Drop the whole Production folder (or a .zip of it) so its projects can be converted.": "Este es solo el archivo .prodset de la Producción, que no contiene proyectos. Suelta la carpeta completa de la Producción (o un .zip de ella) para poder convertir sus proyectos."
     },
-    "untested": "Este proyecto se guardó con una versión de Premiere posterior a Premiere 27. Su conversión aún no se ha probado, así que el resultado podría no abrirse. Conserva el original. Si falla, escribe a hello@openolder.com: estamos añadiendo compatibilidad con la nueva versión.",
+    "untested": "Este proyecto se guardó con una versión de Premiere posterior a Premiere {newest}. Su conversión aún no se ha probado, así que el resultado podría no abrirse. Conserva el original. Si falla, escribe a hello@openolder.com: estamos añadiendo compatibilidad con la nueva versión.",
     "sendFile": "Envíanos el archivo",
-    "crashed": "El conversor se detuvo, probablemente porque este proyecto es demasiado grande para la memoria disponible en esta pestaña. Cierra otras pestañas y vuelve a soltar el archivo; convertir a 2026 es lo que menos memoria necesita."
+    "crashed": "El conversor se detuvo, probablemente porque este proyecto es demasiado grande para la memoria disponible en esta pestaña. Cierra otras pestañas y vuelve a soltar el archivo; convertir a 2026 es lo que menos memoria necesita.",
+    "thanksYes": "¡Gracias! Es bueno saber que funciona.",
+    "thanksNo": "Lo sentimos. Envíanos el proyecto por correo (solo contiene el montaje, no los medios) y lo revisaremos:",
+    "copied": "Enlace copiado"
   },
   "pages": {
     "": {

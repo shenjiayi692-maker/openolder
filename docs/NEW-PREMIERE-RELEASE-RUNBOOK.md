@@ -46,6 +46,8 @@ Let `N` be the confirmed number.
 
 - `src/lib/prproj.js`: append `[N, '2027']` to `RELEASES` (the name prem-down uses; if Adobe/prem-down call it `27`, use that and keep the display consistent).
 - `src/app.js`: append `[N, '2027']` to `RELEASES` (the short list shown in the target dropdown).
+- `src/app.js`: once the new release is verified in real Premiere, raise `const newest` in `handle()`. The "not tested yet" warning takes the release name from it (since 2026-12-12 the text is no longer fixed to "Premiere 27"), so the wording follows by itself.
+- `functions/api/e.js`: a new page needs its path in `OPENOLDER_PAGES`, otherwise its usage is not counted (`npm test` fails until it is added).
 - `LAST_DENSE`: change only if prem-down changes `lastDenseSerialisationProjectVersion`.
 - `src/pages.json`: the `project-saved-in-newer-version` FAQ "Which version do I have?" lists 25.x/24.x/26.x; add "27.x is 2027". Check the home page, `premiere-2026-to-*` pages and `project-saved-in-newer-version` for wording such as "the newest version".
 - If a Production (`.prodset`) from 27.0 has a different `mProjectVersion`, check `src/lib/prproj.js` Production code paths too.

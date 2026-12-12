@@ -1,10 +1,17 @@
 [
   {
     "slug": "",
-    "title": "Premiere Pro Project Downgrader: Open Newer Projects in Older Versions | OpenOlder",
-    "description": "Downgrade a Premiere Pro project (.prproj) or Production so an older version can open it, including Premiere Pro 2026 projects. Free, runs in your browser, nothing uploaded.",
+    "updated": "2026-12-12",
+    "video": {
+      "id": "QFufWWuYIzQ",
+      "h2": "See it work (42 seconds)",
+      "label": "Play the demo: a Premiere 27 project opens in Premiere Pro 2026",
+      "title": "OpenOlder demo: open a Premiere 27 project in Premiere Pro 2026"
+    },
+    "title": "Premiere Pro Project Downgrader: Open in Older Versions",
+    "description": "Downgrade a Premiere Pro project (.prproj) or Production so an older version can open it, including 2026 and 2027 (27) projects. Free, in your browser, nothing uploaded.",
     "h1": "Premiere Pro Project Downgrader",
-    "subtitle": "Open a project from a newer Premiere Pro in an older one, including 2026 projects. Your files stay on your computer.",
+    "subtitle": "Open a project from a newer Premiere Pro in an older one, including 2026 and 2027 (27) projects. Your files stay on your computer.",
     "defaultTarget": null,
     "lead": "Premiere Pro refuses to open a project saved by a newer version. This tool lets you convert a Premiere Pro project to an older version: it rewrites a copy of the project so the version you pick can open it. It works on single projects, several projects at once, and whole Productions.",
     "steps": [
@@ -41,10 +48,16 @@
   },
   {
     "slug": "premiere-27-to-2026",
-    "title": "Open Premiere 27 Projects in Premiere Pro 2026 (Free Converter) | OpenOlder",
-    "description": "Premiere Pro 2026 says your project was saved in a newer version? Convert a Premiere 27 (27.x) .prproj in your browser so 2026 or older can open it. Free, nothing uploaded.",
-    "h1": "Open a Premiere 27 Project in Premiere Pro 2026",
-    "subtitle": "Convert a Premiere 27.x project so Premiere Pro 2026 (or an older version) can open it.",
+    "video": {
+      "id": "QFufWWuYIzQ",
+      "h2": "See it work (42 seconds)",
+      "label": "Play the demo: a Premiere 27 project opens in Premiere Pro 2026",
+      "title": "OpenOlder demo: open a Premiere 27 project in Premiere Pro 2026"
+    },
+    "title": "Open Premiere Pro 2027 (27) Projects in Premiere Pro 2026",
+    "description": "Premiere Pro 2026 says your project was saved in a newer version? Convert a Premiere Pro 2027 (27.x) .prproj in your browser so 2026 or older can open it. Free, nothing uploaded.",
+    "h1": "Open a Premiere Pro 2027 (27) Project in Premiere Pro 2026",
+    "subtitle": "Convert a Premiere 27.x (Premiere Pro 2027) project so Premiere Pro 2026 (or an older version) can open it.",
     "defaultTarget": 45,
     "lead": "Premiere 27.0 (often called Premiere Pro 2027), released in November 2026, saves projects with a newer version number, so Premiere Pro 2026 refuses them with \"This project was saved in a newer version of Adobe Premiere Pro and cannot be opened in this version.\" This tool rewrites a copy of the project for the version you have, so going from 27 to 26 takes one step. Tested in real Premiere: a 27 project converted here opens in Premiere Pro 2026 with its clips, transitions and titles.",
     "steps": [
@@ -94,7 +107,7 @@
         ]
       }
     ],
-    "updated": "2026-12-08"
+    "updated": "2026-12-12"
   },
   {
     "slug": "premiere-2026-to-2025",
@@ -545,8 +558,8 @@
   },
   {
     "slug": "prproj-to-xml",
-    "updated": "2026-12-06",
-    "title": "PRPROJ to XML: Extract the XML from a Premiere Pro Project (Free, Online)",
+    "updated": "2026-12-12",
+    "title": "PRPROJ to XML Online: Extract Premiere Project XML (Free)",
     "h1": "PRPROJ to XML",
     "description": "Extract the XML inside a Premiere Pro .prproj file in your browser, nothing uploaded. Plus how to get Final Cut Pro XML when your Premiere is too old to open the project.",
     "subtitle": "Drop a .prproj to download the XML inside it. Need Final Cut Pro XML instead? See below.",

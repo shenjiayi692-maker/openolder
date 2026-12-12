@@ -21,6 +21,16 @@ const rich = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 // a sitemap whose lastmod changes on every deploy gets ignored by search engines.
 const CONTENT_UPDATED = '2026-11-13';
 const ROBOTS = NOINDEX ? '<meta name="robots" content="noindex, nofollow">' : '';
+// Last real content change of the hand-written pages that have no entry in TOOLS (for the sitemap).
+const STATIC_UPDATED = { 'ableton-12-to-11': '2026-12-06', about: '2026-12-12', changelog: '2026-12-12' };
+// Usage proof shown under the converter ("1,500+ conversions since November 2026").
+// Source: D1 database "site-events", sum of convert_ok for openolder.com = 1,632 on 2026-12-12 (counting
+// started 2026-11-21). Rounded down on purpose. Raise it only after checking the real total again.
+const CONVERSIONS_SHOWN = 1500;
+// Voluntary payment link shown after a successful Premiere conversion ("Leave a tip"). Empty = nothing is
+// shown. Paste the payment link here (https://...) to switch it on. Never shown on the Ableton page,
+// which does not use this template and must stay free of payments.
+const TIP_URL = '';
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.cpSync(src, dist, { recursive: true, filter: (p) => !/(template\.html|pages\.json|[\\/]i18n)$/.test(p) });
@@ -48,7 +58,12 @@ const EN_UI = {
   dropHint: 'or drop .prproj files, a Production folder or a .zip here ·', pickFolder: 'choose a folder',
   dropMeta: 'Your originals are not changed. New copies are downloaded.', thFile: 'File', thSaved: 'Saved with', openIn: 'Open in',
   batchHint: 'Checking many projects? Drop them all at once to see which Premiere version saved each one, without converting anything.', csv: 'Download this list as CSV',
-  convert: 'Convert & download', reportPre: "A project that won't open or convert?", reportLink: 'Tell us', trust1: 'Files stay on your device', trust2: 'No sign-up', trust3: 'Free', howTo: 'How to use it',
+  convert: 'Convert & download', reportPre: "A project that won't open or convert?", reportLink: 'Tell us', trust1: 'Files stay on your device', trust2: 'Free, no sign-up', trust3: 'Batch & whole Productions', trust4: 'Back to any version since CS4',
+  proof: '{n}+ conversions since November 2026 · Tested in real Premiere Pro (27 → 2026, 2026 → 2025)',
+  afterQ: 'Once you have tried it: did the converted project open in Premiere?', afterYes: 'Yes, it opened', afterNo: 'No',
+  afterShare: 'Bookmark this page for the next project, or send it to an editor who needs it:', copyLink: 'Copy link',
+  tipText: 'OpenOlder is free. If it saved your project, you can support it:', tipLink: 'Leave a tip',
+  howTo: 'How to use it',
   comparison: 'Comparison', whyH2: 'Why 2026 projects need more than a version change',
   whyP: 'The old trick was to unzip the .prproj, lower the version number and zip it again. Premiere Pro 2026 saves projects in a more compact form that leaves out fields older versions require, so that trick now gives a "project is damaged" error. This tool adds those fields back and then sets the version.',
   faq: 'FAQ', otherPages: 'Other pages', about: 'About', oss: 'Open-source licenses',
@@ -99,6 +114,8 @@ function render(p, l) {
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     { '@context': 'https://schema.org', '@type': 'HowTo', name: p.h1, step: p.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, text: s })) },
   ]).replace(/</g, '\\u003c');
+  // Demo video (English pages only): a play button; nothing is requested from YouTube until it is clicked (src/app.js).
+  const video = p.video && !l ? `<section><h2>${esc(p.video.h2)}</h2><div class="video"><button type="button" class="video-play" data-yt="${esc(p.video.id)}" data-title="${esc(p.video.title)}"><span class="video-icon" aria-hidden="true">▶</span><span>${esc(p.video.label)}</span></button></div><p class="small muted">Playing the video loads it from YouTube. <a href="https://youtu.be/${esc(p.video.id)}" rel="noopener">Watch it on YouTube instead</a></p></section>` : '';
   const alts = alternates(p.slug);
   const altLinks = alts.map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${u}">`).join('');
   const cur = l ? l.hreflang : 'en';
@@ -110,9 +127,10 @@ function render(p, l) {
     .replace('{{alternates}}', altLinks)
     .replace('{{langs}}', langs)
     .replaceAll('{{home}}', home)
-    .replace(/\{\{t\.(\w+)\}\}/g, (_, k) => (k === 'dropAria' ? esc(ui[k]) : escText(ui[k])))
+    .replace(/\{\{t\.(\w+)\}\}/g, (_, k) => (k === 'dropAria' ? esc(ui[k]) : escText(ui[k]).replace('{n}', CONVERSIONS_SHOWN.toLocaleString(l ? l.lang : 'en'))))
     .replaceAll('{{title}}', esc(fitTitle(p.title)))
     .replace('{{body}}', body)
+    .replace('{{video}}', video)
     .replaceAll('{{description}}', esc(p.description))
     .replace('{{canonical}}', url(slug))
     .replace('{{jsonld}}', jsonld)
@@ -124,7 +142,7 @@ function render(p, l) {
     .replace('{{faq}}', faq)
     .replace('{{related}}', related)
     .replace('{{moretools}}', l ? '' : `<p class="moretools" id="more-tools">More free tools: ${[...TOOLS.map((t) => [`/${t.slug}/`, t.name]), ['/ableton-12-to-11/', 'Ableton Live 12 to 11']].map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join(' · ')}</p>`)
-    .replace('{{config}}', JSON.stringify({ defaultTarget: p.defaultTarget, ...(p.xmlExtract ? { xmlExtract: true } : {}) }))
+    .replace('{{config}}', JSON.stringify({ defaultTarget: p.defaultTarget, ...(p.xmlExtract ? { xmlExtract: true } : {}), ...(TIP_URL ? { tipUrl: TIP_URL } : {}) }))
     .replace('{{i18nscript}}', l ? `<script>window.OPENOLDER_I18N = ${JSON.stringify(l.app).replace(/</g, '\\u003c')};</script>` : '');
 }
 
@@ -153,11 +171,11 @@ for (const slug of STATIC) {
 }
 
 const slugs = [...pages.map((p) => p.slug), ...TOOLS.map((t) => t.slug), 'ableton-12-to-11', 'about', 'changelog'];
-const updated = Object.fromEntries([...pages.map((p) => [p.slug, p.updated]), ...translated.map((t) => [t.slug, t.updated]), ...TOOLS.map((t) => [t.slug, t.updated])]);
+const updated = Object.fromEntries([...pages.map((p) => [p.slug, p.updated]), ...translated.map((t) => [t.slug, t.updated]), ...TOOLS.map((t) => [t.slug, t.updated]), ...Object.entries(STATIC_UPDATED)]);
 const xalt = (slug) => alternates(slug).map(([h, u]) => `<xhtml:link rel="alternate" hreflang="${h}" href="${u}"/>`).join('');
 const smEntries = [...slugs.map((s) => [s, s]), ...translated.map((t) => [t.slug, t.en])];
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${smEntries.map(([s, en]) => `  <url><loc>${url(s)}</loc><lastmod>${updated[s] || CONTENT_UPDATED}</lastmod>${pages.some((p) => p.slug === en) ? xalt(en) : ''}</url>`).join('\n')}\n</urlset>\n`);
 fs.writeFileSync(path.join(dist, 'robots.txt'), NOINDEX ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 fs.writeFileSync(path.join(dist, 'llms.txt'), `# OpenOlder\n\n> Free browser tools that let older software open newer project files. Files are processed in the browser and never uploaded.\n\n## Premiere Pro\n${pages.map((p) => `- [${p.h1.replace(/"/g, '')}](${url(p.slug)}): ${p.description}`).join('\n')}\n\n## More video project tools\n${TOOLS.map((t) => `- [${t.name}](${url(t.slug)}): ${t.about}`).join('\n')}\n\n## Ableton Live\n- [Ableton Live 12 to 11](${url('ableton-12-to-11')}): inspect a Live set and convert a Live 12 set for Live 11.\n\n## About\n- [About OpenOlder](${url('about')}): who makes it, how it works, contact\n`);
-fs.writeFileSync(path.join(dist, '404.html'), fs.readFileSync(path.join(dist, 'index.html'), 'utf8'));
+// dist/404.html comes from src/404.html (a real "page not found" page, copied with the rest of src above).
 console.log(`Built ${pages.length + translated.length + STATIC.length} pages into dist/ for ${SITE}${NOINDEX ? ' (noindex preview)' : ''}`);

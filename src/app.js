@@ -10,7 +10,8 @@
     doneFiles: 'Done. Open the downloaded files in Premiere Pro {version}. Features that only exist in newer versions will not appear.',
     partial: ' {n} file(s) could not be converted: {names}.', errors: {}, sendFile: 'Email us the file',
     crashed: 'The converter stopped, most likely because this project is too large for the memory available to this browser tab. Close other tabs and drop the file again; converting to 2026 needs the least memory.',
-    untested: 'This project was saved by a Premiere release newer than Premiere 27. Converting it has not been tested yet, so the result may not open. Keep the original. If it fails, email hello@openolder.com: support for the new release is being added.',
+    untested: 'This project was saved by a Premiere release newer than Premiere {newest}. Converting it has not been tested yet, so the result may not open. Keep the original. If it fails, email hello@openolder.com: support for the new release is being added.',
+    thanksYes: 'Thanks! Good to know it works.', thanksNo: 'Sorry about that. Email us the project (it holds only the edit, no media) and we will look into it:', copied: 'Link copied',
   }, window.OPENOLDER_I18N || {});
   const t = (k, v) => MSG[k].replace(/\{(\w+)\}/g, (_, n) => v[n]);
   const tErr = (m) => MSG.errors[m] || m;
@@ -41,12 +42,12 @@
   const call = (type, payload) => new Promise((resolve, reject) => { const id = ++reqId; pending.set(id, { resolve, reject }); getWorker().postMessage({ id, type, payload }); });
   const setStatus = (m, k) => { status.textContent = m; status.className = 'status ' + (k || ''); };
   // After an error, a mail link with a fixed subject tag so real reports stand out from sales email.
-  const addReportLink = (detail) => {
+  const addReportLink = (detail, where) => {
     const a = document.createElement('a');
     const body = `Hi,\n\nThis project did not work in OpenOlder (${location.pathname}).\nWhat it said: ${detail}\nPremiere version that saved it (if known):\nVersion I need to open it in:\n\nI have attached the .prproj (it contains no media, only the edit), or: I can't share it.\n\n`;
     a.href = `mailto:hello@openolder.com?subject=${encodeURIComponent('[OpenOlder feedback] Project that does not convert')}&body=${encodeURIComponent(body)}`;
     a.textContent = MSG.sendFile;
-    status.append(' ', a);
+    (where || status).append(' ', a);
   };
   // Anonymous usage count (see functions/api/e.js): event name and a short category only.
   const track = (e, d) => { try { navigator.sendBeacon('/api/e', JSON.stringify({ e, d: d || '', p: location.pathname })); } catch (_) { /* ignore */ } };
@@ -54,6 +55,39 @@
   try { const q = new URLSearchParams(location.search).get('utm_source'); let src = q ? 'utm:' + q : ''; if (!src) { const r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; src = !r ? 'direct' : (r === location.hostname.replace(/^www\./, '') ? 'internal' : r); } track('view', src); } catch (_) { /* ignore */ }
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const relName = (v) => (RELEASES_ALL.find(([n]) => n === v) || [, t('version', { v })])[1];
+
+  // After a successful conversion: ask whether the project opened (one anonymous yes/no count) and offer the
+  // page link to keep or pass on. A tip link shows only when the build sets one (scripts/build.mjs TIP_URL).
+  const after = $('#after'), afterQ = $('#after-q'), afterMsg = $('#after-msg');
+  let lastDone = '';
+  const showAfter = (mode, target) => {
+    if (!after) return;
+    lastDone = `${mode}:${relName(target)}`;
+    afterQ.hidden = false; afterMsg.hidden = true; afterMsg.textContent = '';
+    if (CFG.tipUrl) { $('#tip-link').href = CFG.tipUrl; $('#tip').hidden = false; }
+    after.hidden = false;
+  };
+  if (after) {
+    after.querySelectorAll('[data-opened]').forEach((b) => b.addEventListener('click', () => {
+      const yes = b.dataset.opened === 'yes';
+      track('opened', `${yes ? 'yes' : 'no'}:${lastDone}`);
+      afterQ.hidden = true; afterMsg.textContent = yes ? MSG.thanksYes : MSG.thanksNo; afterMsg.hidden = false;
+      if (!yes) addReportLink(`converted to ${lastDone}, but the result did not open`, afterMsg);
+    }));
+    $('#copy-link').addEventListener('click', async (e) => {
+      const link = location.origin + location.pathname;
+      try { await navigator.clipboard.writeText(link); e.target.textContent = MSG.copied; } catch (_) { e.target.textContent = link; } // no clipboard access: show the link to copy by hand
+      track('share_copy', lastDone);
+    });
+    $('#tip-link').addEventListener('click', () => track('tip_click', lastDone));
+  }
+  // Demo video: nothing is requested from YouTube until the visitor clicks play.
+  document.querySelectorAll('[data-yt]').forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0`;
+    f.title = b.dataset.title || 'Demo video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    b.replaceWith(f); track('video_play', '');
+  }));
 
   function download(name, bytes) {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes])); a.download = name;
@@ -111,7 +145,7 @@
 
   async function handle(items) {
     if (!items.length) return;
-    panel.hidden = true; setStatus(items.length === 1 ? t('readingOne', { name: items[0].path }) : t('readingMany', { n: items.length }), 'busy');
+    panel.hidden = true; if (after) after.hidden = true; setStatus(items.length === 1 ? t('readingOne', { name: items[0].path }) : t('readingMany', { n: items.length }), 'busy');
     try {
       analysis = await call('analyse', { items });
       if (analysis.mode === 'production') {
@@ -138,20 +172,20 @@
       // A release newer than the newest one we know (e.g. Premiere 27): may have changed the format again.
       const newest = 46; // newest release verified in real Premiere (27, verified 2026-11-22)
       const maxSeen = analysis.mode === 'production' ? analysis.version : Math.max(...analysis.items.filter((it) => !it.error).map((it) => it.version));
-      setStatus(maxSeen > newest ? MSG.untested : '', maxSeen > newest ? 'error' : '');
+      setStatus(maxSeen > newest ? t('untested', { newest: relName(newest) }) : '', maxSeen > newest ? 'error' : '');
       if (maxSeen > newest) addReportLink(`project version ${maxSeen}`);
     } catch (err) {
-      const kind = ['zip_unpack', 'zip_no_project', 'aep', 'fcpxml', 'xmeml'].includes(err.code) ? err.code : 'error';
+      const kind = ['zip_unpack', 'zip_no_project', 'aep', 'fcpxml', 'xmeml', 'prodset_only'].includes(err.code) ? err.code : 'error';
       const input = items.find(item => item.path === err.path) || items[0];
       track('analyze_fail', `${kind}:${await describe(input)}`);
       setStatus(tErr(err.message), 'error');
-      if (!['aep', 'fcpxml', 'xmeml'].includes(kind)) addReportLink(err.message); // an After Effects or timeline file is not a bug
+      if (!['aep', 'fcpxml', 'xmeml', 'prodset_only'].includes(kind)) addReportLink(err.message); // an After Effects or timeline file, or a .prodset on its own, is not a bug
     }
   }
 
   async function convert() {
     if (!analysis) return;
-    btn.disabled = true; setStatus(MSG.converting, 'busy');
+    btn.disabled = true; if (after) after.hidden = true; setStatus(MSG.converting, 'busy');
     try {
       const target = parseInt(targetEl.value, 10);
       const r = await call('convert', { target });
@@ -173,6 +207,7 @@
       if (r.errors?.length) track('convert_fail', 'partial');
       setStatus(msg, r.errors?.length ? 'error' : 'ok');
       if (r.errors?.length) addReportLink(r.errors.map((e) => tErr(e.error || '')).join('; '));
+      showAfter(mode, target);
     } catch (err) {
       const kind = /too large/i.test(err.message) ? 'too_large' : err.message === MSG.crashed ? 'crash' : /damaged|decompress/i.test(err.message) ? 'damaged' : 'error';
       track('convert_fail', kind);
@@ -184,8 +219,9 @@
   drop.addEventListener('click', (e) => { if (e.target.id !== 'pick-folder') input.click(); });
   drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
   $('#pick-folder').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); folderInput.click(); });
-  input.addEventListener('change', () => handle([...input.files].map((f) => ({ path: f.name, file: f }))));
-  folderInput.addEventListener('change', () => handle([...folderInput.files].map((f) => ({ path: f.webkitRelativePath || f.name, file: f }))));
+  // Take the list and then empty the input: otherwise choosing the same file again fires no "change" event and nothing happens.
+  input.addEventListener('change', () => { const fs = [...input.files].map((f) => ({ path: f.name, file: f })); input.value = ''; handle(fs); });
+  folderInput.addEventListener('change', () => { const fs = [...folderInput.files].map((f) => ({ path: f.webkitRelativePath || f.name, file: f })); folderInput.value = ''; handle(fs); });
   ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
   drop.addEventListener('drop', async (e) => {

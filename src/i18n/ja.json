@@ -17,8 +17,8 @@
     "openIn": "開くバージョン",
     "convert": "変換してダウンロード",
     "trust1": "ファイルは端末の外に出ません",
-    "trust2": "登録不要",
-    "trust3": "無料",
+    "trust2": "無料・登録不要",
+    "trust3": "複数プロジェクトやプロダクション全体に対応",
     "howTo": "使い方",
     "comparison": "比較",
     "whyH2": "2026 のプロジェクトはバージョンの書き換えだけでは開けない理由",
@@ -33,7 +33,16 @@
     "batchHint": "たくさんのプロジェクトを確認したいときは、まとめてドロップすると、変換せずにそれぞれの保存バージョンを一覧できます。",
     "csv": "この一覧を CSV でダウンロード",
     "reportPre": "開けない・変換できないプロジェクトがありますか？",
-    "reportLink": "お知らせください"
+    "reportLink": "お知らせください",
+    "trust4": "CS4 以降のどのバージョンにも変換",
+    "proof": "2026年11月から{n}件以上を変換 · 実際の Premiere Pro で確認済み（27 → 2026、2026 → 2025）",
+    "afterQ": "試したあとで教えてください：変換したプロジェクトは Premiere で開けましたか？",
+    "afterYes": "はい、開けました",
+    "afterNo": "いいえ",
+    "afterShare": "次のプロジェクトのためにこのページをブックマークするか、必要としている編集者に共有してください：",
+    "copyLink": "リンクをコピー",
+    "tipText": "OpenOlder は無料です。お役に立てたなら、ご支援いただけます：",
+    "tipLink": "チップを送る"
   },
   "app": {
     "readingOne": "{name} を読み込み中…",
@@ -53,11 +62,15 @@
       "This file is damaged and could not be decompressed.": "このファイルは破損しているため、展開できませんでした。",
       "Could not find the project version in this file.": "このファイルにプロジェクトのバージョンが見つかりませんでした。",
       "No Premiere Pro project (.prproj) found.": "Premiere Pro のプロジェクト（.prproj）が見つかりません。",
-      "These files contain more than one .prodset. Convert one Production at a time.": ".prodset が複数含まれています。プロダクションは 1 つずつ変換してください。"
+      "These files contain more than one .prodset. Convert one Production at a time.": ".prodset が複数含まれています。プロダクションは 1 つずつ変換してください。",
+      "This is only the Production's .prodset file, which holds no projects. Drop the whole Production folder (or a .zip of it) so its projects can be converted.": "これはプロダクションの .prodset ファイルだけで、プロジェクトは含まれていません。プロダクションのフォルダ全体（またはその .zip）をドロップすると、中のプロジェクトを変換できます。"
     },
-    "untested": "このプロジェクトは Premiere 27 より新しいバージョンの Premiereで保存されています。この変換はまだ検証されていないため、変換後のファイルが開けない可能性があります。元のファイルは必ず残してください。うまくいかない場合は hello@openolder.com までご連絡ください。新バージョンへの対応を進めています。",
+    "untested": "このプロジェクトは Premiere {newest} より新しいバージョンの Premiereで保存されています。この変換はまだ検証されていないため、変換後のファイルが開けない可能性があります。元のファイルは必ず残してください。うまくいかない場合は hello@openolder.com までご連絡ください。新バージョンへの対応を進めています。",
     "sendFile": "ファイルを送る",
-    "crashed": "変換が停止しました。このタブで使えるメモリに対してプロジェクトが大きすぎる可能性があります。ほかのタブを閉じて、もう一度ファイルをドロップしてください。2026 への変換がいちばん少ないメモリで済みます。"
+    "crashed": "変換が停止しました。このタブで使えるメモリに対してプロジェクトが大きすぎる可能性があります。ほかのタブを閉じて、もう一度ファイルをドロップしてください。2026 への変換がいちばん少ないメモリで済みます。",
+    "thanksYes": "ありがとうございます。動作を確認できて助かります。",
+    "thanksNo": "申し訳ありません。プロジェクトをメールでお送りください（編集データのみで、メディアは含まれません）。調査します：",
+    "copied": "リンクをコピーしました"
   },
   "pages": {
     "": {

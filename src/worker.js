@@ -1,6 +1,7 @@
 // Premiere conversion worker. Files never leave the browser.
 import { inspect, downgrade, projectXmlBytes, downgradeProduction, prodsetVersion, releaseName, FIRST_PRODUCTION_VERSION, projectHead } from './lib/prproj.js';
 import { unzipSync, zipSync } from './vendor/fflate.js';
+import { uniqueNames } from './lib/names.js';
 
 const isProj = (p) => /\.prproj$/i.test(p);
 const isProdset = (p) => /\.prodset$/i.test(p);
@@ -47,6 +48,8 @@ async function load(items) {
 function analyse(files, items = []) {
   const prodset = files.filter((f) => isProdset(f.path));
   if (prodset.length === 1) {
+    // A .prodset on its own holds no edits: without this the page showed "0 projects" with Convert enabled and no hint.
+    if (!files.some((f) => f.proj)) throw Object.assign(new Error("This is only the Production's .prodset file, which holds no projects. Drop the whole Production folder (or a .zip of it) so its projects can be converted."), { code: 'prodset_only' });
     const v = prodsetVersion(prodset[0].bytes);
     return { mode: 'production', name: prodset[0].path.split('/')[0], version: v, projects: files.filter((f) => f.proj).length, other: files.filter((f) => !f.proj && !isProdset(f.path)).length };
   }
@@ -87,9 +90,8 @@ self.onmessage = async (e) => {
       if (out.length === 1) {
         self.postMessage({ id, ok: true, result: { name: out[0].name, bytes: out[0].bytes, errors, count: 1 } }, [out[0].bytes.buffer]);
       } else {
-        const seen = {}; const entries = {};
-        for (const f of out) { let n = f.name; if (seen[n]) n = n.replace(/\.xml$/, `_${++seen[f.name]}.xml`); else seen[n] = 1; entries[n] = f.bytes; }
-        const zip = zipSync(entries);
+        const names = uniqueNames(out.map((f) => f.name)); // same-named projects from different folders must not replace each other
+        const zip = zipSync(Object.fromEntries(out.map((f, i) => [names[i], f.bytes])));
         self.postMessage({ id, ok: true, result: { name: 'premiere_project_xml.zip', bytes: zip, errors, count: out.length } }, [zip.buffer]);
       }
     } else if (type === 'convert') {
@@ -113,8 +115,10 @@ self.onmessage = async (e) => {
       if (out.length === 1) {
         self.postMessage({ id, ok: true, result: { name: out[0].name, bytes: out[0].bytes, errors } }, [out[0].bytes.buffer]);
       } else {
-        const zip = zipSync(Object.fromEntries(out.map((f) => [f.name, [f.bytes, { level: 0 }]])));
-        self.postMessage({ id, ok: true, result: { name: `Premiere${releaseName(target)}_projects.zip`, bytes: zip, errors } }, [zip.buffer]);
+        // Same-named projects from different folders must not replace each other inside the zip.
+        const names = uniqueNames(out.map((f) => f.name));
+        const zip = zipSync(Object.fromEntries(out.map((f, i) => [names[i], [f.bytes, { level: 0 }]])));
+        self.postMessage({ id, ok: true, result: { name: `Premiere${releaseName(target)}_projects.zip`, bytes: zip, errors, count: out.length } }, [zip.buffer]);
       }
     }
   } catch (err) {
