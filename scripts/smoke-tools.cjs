@@ -46,6 +46,20 @@ fs.writeFileSync(fcpx, src.match(/const FCPX = `([\s\S]*?)`;/)[1]);
   const [dl2] = await Promise.all([p.waitForEvent('download'), p.click('#dl')]);
   const x2 = fs.readFileSync(await dl2.path(), 'utf8');
   console.log('back:', dl2.suggestedFilename(), /<fcpxml version="1\.8">/.test(x2)); if (!/<fcpxml version="1\.8">/.test(x2)) fail++;
+  // a dragged .fcpxmld bundle (a folder holding Info.fcpxml)
+  await p.goto(BASE + '/fcpxml-to-xml/');
+  const fx = fs.readFileSync(fcpx, 'utf8');
+  await p.evaluate((text) => {
+    const file = { isFile: true, isDirectory: false, name: 'Info.fcpxml', file: (ok) => ok(new File([text], 'Info.fcpxml')) };
+    let done = false;
+    const dir = { isFile: false, isDirectory: true, name: 'My Edit.fcpxmld', createReader: () => ({ readEntries: (ok) => { ok(done ? [] : [file]); done = true; } }) };
+    const ev = new Event('drop', { bubbles: true, cancelable: true });
+    Object.defineProperty(ev, 'dataTransfer', { value: { items: [{ webkitGetAsEntry: () => dir }], files: [] } });
+    document.querySelector('#drop').dispatchEvent(ev);
+  }, fx);
+  await p.waitForSelector('#result:not([hidden])', { timeout: 30000 });
+  const rb = (await p.textContent('#report')).replace(/\s+/g, ' ');
+  console.log('bundle drop:', rb.slice(0, 120)); if (!/Edit & Cut/.test(rb) || !/My Edit_premiere\.xml/.test(rb)) fail++;
   // reverse-direction page
   await p.goto(BASE + '/xml-to-fcpxml/');
   await p.setInputFiles('#file', out);

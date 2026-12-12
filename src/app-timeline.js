@@ -20,7 +20,7 @@
   }
   async function handle(file) {
     if (!file) return;
-    if (/\.fcpxmld$/i.test(file.name) || (!file.size && !file.type)) return track('tl_fail', 'bundle'), setStatus('This looks like an .fcpxmld bundle. On a Mac, right-click it, choose Show Package Contents, and drop the Info.fcpxml file inside.', 'error');
+    if (/\.fcpxmld$/i.test(file.name) || (!file.size && !file.type)) return track('tl_fail', 'bundle'), setStatus('This looks like an .fcpxmld bundle. Drag the bundle itself onto this box, or on a Mac right-click it, choose Show Package Contents, and choose the Info.fcpxml file inside.', 'error');
     if (!/\.(fcpxml|xml)$/i.test(file.name)) return track('tl_fail', 'ext'), setStatus('Please choose an .fcpxml or .xml file.', 'error');
     panel.hidden = true; setStatus(`Converting ${file.name}…`, 'busy');
     try {
@@ -46,5 +46,23 @@
   input.addEventListener('change', () => handle(input.files[0]));
   ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
-  drop.addEventListener('drop', (e) => handle(e.dataTransfer.files[0]));
+  // A dragged .fcpxmld bundle arrives as a folder (seen in the stats, 2026-12: 7 of ~50 tries): read the Info.fcpxml inside.
+  const fileOf = (entry) => new Promise((res, rej) => entry.file(res, rej));
+  async function fromBundle(dir) {
+    const reader = dir.createReader(); let all = [], batch;
+    do { batch = await new Promise((res, rej) => reader.readEntries(res, rej)); all = all.concat(batch); } while (batch.length);
+    const f = all.find((x) => x.isFile && /^info\.fcpxml$/i.test(x.name)) || all.find((x) => x.isFile && /\.fcpxml$/i.test(x.name));
+    if (!f) return null;
+    return new File([await fileOf(f)], dir.name.replace(/\.fcpxmld$/i, '') + '.fcpxml', { type: 'application/xml' });
+  }
+  drop.addEventListener('drop', async (e) => {
+    const it = e.dataTransfer.items && e.dataTransfer.items[0];
+    const entry = it && it.webkitGetAsEntry ? it.webkitGetAsEntry() : null; // must be read before any await
+    if (entry && entry.isDirectory) {
+      let f = null; try { f = await fromBundle(entry); } catch (_) { /* unreadable folder */ }
+      if (f) return handle(f);
+      return track('tl_fail', 'bundle_empty'), setStatus('No .fcpxml file was found inside this folder. Drop the .fcpxml file itself.', 'error');
+    }
+    handle(e.dataTransfer.files[0]);
+  });
 })();
