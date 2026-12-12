@@ -263,7 +263,7 @@
 - 收费（12-08 晚）：Jiayi 有 Creem 账号，问现在开不开。D1 数据：11-21 以来单个项目成功转换 1208 次，每天约 45～120 次，其中约 40% 是 27→2026（27→2026 页 269 次、首页转 2026 223 次）；批量 4 次，Production 0 次。只对批量和 Production 收费基本收不到钱。Jiayi 选“先测一周再定”。
   - 已加匿名计数 conv_nth：同一个浏览器当天第几次转换（1、2、3-5、6plus），以及是否在更早的日子也转过（ret/new），再加上模式。只存在用户自己浏览器的 localStorage 里（日期和两个数字），发出去的只有区间；About 页已写明。Ableton 页不计。
   - **12-15 看数据**：查 `SELECT detail, sum(n) FROM counts WHERE event='conv_nth' GROUP BY 1`。再决定是“每天免费 N 次、超出买通行证（Creem 一次性付款）”，还是“成功后可选付费”。Ableton 页无论怎样都免费。
-- 外联（12-08 晚）：3 封邮件已在 Gmail 存为草稿（爱默生、UT Austin、DVC）；Adobe 社区 2 帖、Creative COW 2 帖已填好回复，停在发送前。Ableton 论坛没有登录，等 Jiayi 登录或注册后再填。Adobe 1548595 帖里的 Fearless_Marvel1beb 已核实是 Jiayi 本人（同一个用户编号 4586276）。
+- 外联（12-08 晚）：3 封邮件已在 Gmail 存为草稿（爱默生、UT Austin、DVC）；Adobe 社区 2 帖、Creative COW 2 帖已填好回复，停在发送前。Ableton 论坛 12-12 放弃（价值小、注册麻烦）。Adobe 1548595 帖里的 Fearless_Marvel1beb 已核实是 Jiayi 本人（同一个用户编号 4586276）。
 - 第 2 周（12-09 定时任务）：
   - 高校邮件 3 封存进 Gmail 草稿（UW–Madison IMC、Carleton CAMS、ACC RTF），给 DVC 的感谢回信也存了草稿；
   - DVC 回信说已在支持页加了我们的链接，UT Austin 回信致谢；
