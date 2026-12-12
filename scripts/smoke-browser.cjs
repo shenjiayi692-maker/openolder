@@ -78,6 +78,61 @@ fs.writeFileSync(prodZip, Buffer.from(zipSync({
     const fz = unzipSync(new Uint8Array(fs.readFileSync(r.out)));
     check('production folder', Object.keys(fz).includes('MyProd_downgraded/MyProd_downgraded.prodset'), Object.keys(fz).length + ' files');
   } catch (e) { check('production folder', false, e.message.split('\n')[0]); }
+  // 5b. (12-12 review) two same-named projects from different folders: the zip keeps both, the second as _2
+  try {
+    const dup = path.join(tmp, 'Clients'); fs.mkdirSync(path.join(dup, 'a'), { recursive: true }); fs.mkdirSync(path.join(dup, 'b'), { recursive: true });
+    fs.copyFileSync(p26, path.join(dup, 'a', 'edit.prproj')); fs.copyFileSync(p26, path.join(dup, 'b', 'edit.prproj'));
+    r = await run('/', dup, 'Premiere Pro 2025', true);
+    const dz = Object.keys(unzipSync(new Uint8Array(fs.readFileSync(r.out))));
+    check('batch same names', dz.length === 2 && new Set(dz).size === 2 && dz.some((k) => /_2\.prproj$/.test(k)), dz.join(', '));
+  } catch (e) { check('batch same names', false, e.message.split('\n')[0]); }
+  // 5c. (12-12 review) after a conversion: did-it-open yes/no each send one "opened" count; copy link
+  {
+    const ctx3 = await b.newContext({ acceptDownloads: true, permissions: ['clipboard-read', 'clipboard-write'] }); const p3 = await ctx3.newPage();
+    p3.on('pageerror', (e) => { fail++; console.log('pageerror', e.message); });
+    await p3.goto(BASE + '/premiere-27-to-2026/');
+    await p3.setInputFiles('#file', path.join(FX, 'fixture_ppro27.prproj'));
+    await p3.waitForSelector('#result:not([hidden])', { timeout: 60000 });
+    const opened = [];
+    p3.on('request', (req) => { if (req.url().endsWith('/api/e') && /"opened"/.test(req.postData() || '')) opened.push(JSON.parse(req.postData()).d); });
+    for (const ans of ['yes', 'no']) {
+      await Promise.all([p3.waitForEvent('download', { timeout: 60000 }), p3.click('#convert')]);
+      await p3.waitForSelector('#after:not([hidden])');
+      await p3.click(`[data-opened="${ans}"]`); await p3.waitForTimeout(300);
+    }
+    const noMsg = await p3.textContent('#after-msg');
+    await p3.click('#copy-link'); await p3.waitForTimeout(300);
+    const copyTxt = await p3.textContent('#copy-link');
+    check('after: opened yes/no counted', opened.length === 2 && /^yes:/.test(opened[0]) && /^no:/.test(opened[1]) && /Email us/i.test(noMsg), opened.join(' | '));
+    check('after: copy link', copyTxt === 'Link copied', copyTxt);
+    // 5d. the same file chosen twice in a row is read again
+    await p3.goto(BASE + '/');
+    await p3.setInputFiles('#file', p26); await p3.waitForSelector('#result:not([hidden])', { timeout: 60000 });
+    await p3.evaluate(() => { document.querySelector('#result').hidden = true; document.querySelector('#items').innerHTML = ''; });
+    await p3.setInputFiles('#file', p26);
+    let again = true; try { await p3.waitForSelector('#result:not([hidden])', { timeout: 20000 }); } catch (_) { again = false; }
+    check('same file twice', again && /2026/.test(await p3.textContent('#items')));
+    await ctx3.close();
+  }
+  // 5e. (12-12 review) a .prodset on its own: clear hint, no report link
+  {
+    const ctx4 = await b.newContext(); const p4 = await ctx4.newPage();
+    await p4.goto(BASE + '/premiere-production-downgrade/');
+    await p4.setInputFiles('#file', path.join(FX, 'fixture_prproduction.prodset')); await p4.waitForTimeout(2000);
+    const ps = await p4.textContent('#status');
+    check('prodset alone', /whole Production folder/.test(ps) && !(await p4.$('#status a[href^="mailto:"]')), ps.slice(0, 100));
+    // 5f. demo video: a YouTube link (no in-page player) on the English home and 27->2026 pages only
+    // (VIDEO_EMBED true since 12-12: a play button; nothing loads from YouTube until it is clicked)
+    const vid = async (u) => { await p4.goto(BASE + u); return { btn: !!(await p4.$('.video [data-yt]')), any: !!(await p4.$('.video')), yt: (await p4.$$('iframe')).length }; };
+    const [vh, v27, ves, vx] = [await vid('/'), await vid('/premiere-27-to-2026/'), await vid('/es/'), await vid('/prproj-to-xml/')];
+    check('demo video blocks', vh.btn && v27.btn && !vh.yt && !v27.yt && !ves.any && !vx.any, JSON.stringify({ vh, v27, ves, vx }));
+    await p4.goto(BASE + '/'); await p4.click('.video [data-yt]');
+    const fr = await p4.$eval('.video iframe', (f) => f.src.startsWith('https://www.youtube-nocookie.com/embed/') && f.referrerPolicy === 'strict-origin-when-cross-origin').catch(() => false);
+    check('demo video player on click', fr);
+    // 5g. 404 page
+    if (!process.env.BASE_URL) { await p4.goto(BASE + '/404.html'); check('404 page', /Page not found/i.test(await p4.title()), await p4.title()); }
+    await ctx4.close();
+  }
   // 6. bad file
   const ctx = await b.newContext(); const p = await ctx.newPage(); await p.goto(BASE + '/');
   const bad = path.join(tmp, 'not_a_project.prproj'); fs.writeFileSync(bad, 'hello');

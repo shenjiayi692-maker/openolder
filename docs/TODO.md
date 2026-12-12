@@ -282,6 +282,12 @@
   6. **真实 Premiere 和真手机**：这次的改动没有碰转换逻辑（只改了打包时的文件名），但没有在真实 Premiere 里再开一次，也没看真手机宽度。
   7. **本地浏览器测试**：`scripts/smoke-browser.cjs` 需要加用例（批量同名、单独 .prodset、重选同一文件、反馈按钮、404 页），并在她电脑上跑一次 smoke-browser / smoke-tools / smoke-ableton。12-12 的云端会话没有浏览器程序，跑不了这三个脚本。
 - 首屏使用数字：`scripts/build.mjs` 的 `CONVERSIONS_SHOWN = 1500`（D1 里 openolder.com 的 convert_ok 合计 12-12 是 1,632，向下取整）。数字明显涨了再改。
+- 12-12 晚（云端会话，接交接说明）：
+  - 第 0 项剩下的浏览器测试和第 7 项完成：smoke-browser 加了 7 个用例（批量同名得到 _2、单独 .prodset 提示且无反馈链接、同一文件连选两次、转换后“打开了/没打开”各计一次 opened、复制链接、视频区块只在英文首页和 27→2026 页、404 页标题），外加点播放后才出现 YouTube 播放器。npm test 47/47；smoke-browser、smoke-tools、smoke-ableton 都是 failures: 0。（云端会话有 Playwright 浏览器，可以跑。）
+  - 视频页内播放：在 Jiayi 的真 Chrome 里，在线上 27→2026 页放同样的 youtube-nocookie 播放器，能正常播放（播到 0:03）。之前“Video unavailable”是核对用的云端浏览器的问题。直接打开嵌入地址会报 Error 153（没有来源网站信息），所以播放器显式加了 referrerPolicy = strict-origin-when-cross-origin。VIDEO_EMBED 改为 true 已上线；“Watch it on YouTube instead”链接保留作后备。这次核对没有计数（播放器是手动放的），只有 27→2026 页多 1 次浏览。
+  - 手机宽度：390 像素下看了首页、27→2026、日语首页，首屏四个勾、使用数字、视频按钮都排得下，没有横向溢出（本地构建，和线上同一提交）。日语页“フォルダーを選択”最后一个字折行，不影响。
+  - 没在线上点“打开了”：代码路径和“没打开”相同，本地测试已覆盖，避免再往统计里加测试数。
+  - 仍待 Jiayi：第 6 项真实 Premiere 打开同名批量的结果；真手机看一眼（本次是模拟手机宽度）。
 - 日期：2026-12-12 记录
 
 ## 最近完成

@@ -30,7 +30,7 @@ const CONVERSIONS_SHOWN = 1500;
 // Voluntary payment link shown after a successful Premiere conversion ("Leave a tip"). Empty = nothing is
 // shown. Paste the payment link here (https://...) to switch it on. Never shown on the Ableton page,
 // which does not use this template and must stay free of payments.
-const VIDEO_EMBED = false; // see the demo video note in render()
+const VIDEO_EMBED = true; // see the demo video note in render()
 const TIP_URL = '';
 
 fs.rmSync(dist, { recursive: true, force: true });

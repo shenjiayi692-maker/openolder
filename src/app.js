@@ -85,6 +85,7 @@
   document.querySelectorAll('[data-yt]').forEach((b) => b.addEventListener('click', () => {
     const f = document.createElement('iframe');
     f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(b.dataset.yt)}?autoplay=1&rel=0`;
+    f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube refuses to play (error 153) without the embedding site's origin
     f.title = b.dataset.title || 'Demo video'; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
     b.replaceWith(f); track('video_play', '');
   }));
