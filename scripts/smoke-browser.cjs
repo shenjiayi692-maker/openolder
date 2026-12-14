@@ -100,6 +100,8 @@ fs.writeFileSync(prodZip, Buffer.from(zipSync({
       await p3.waitForSelector('#after:not([hidden])');
       await p3.click(`[data-opened="${ans}"]`); await p3.waitForTimeout(300);
     }
+    const tip = await p3.$eval('#tip', (e) => !e.hidden && e.querySelector('a').href);
+    check('tip link after conversion', tip === 'https://ko-fi.com/jiayi0607', String(tip));
     const noMsg = await p3.textContent('#after-msg');
     await p3.click('#copy-link'); await p3.waitForTimeout(300);
     const copyTxt = await p3.textContent('#copy-link');
@@ -129,6 +131,9 @@ fs.writeFileSync(prodZip, Buffer.from(zipSync({
     await p4.goto(BASE + '/'); await p4.click('.video [data-yt]');
     const fr = await p4.$eval('.video iframe', (f) => f.src.startsWith('https://www.youtube-nocookie.com/embed/') && f.referrerPolicy === 'strict-origin-when-cross-origin').catch(() => false);
     check('demo video player on click', fr);
+    // Ableton page stays free of payment links (licence)
+    await p4.goto(BASE + '/ableton-12-to-11/');
+    check('no payment link on Ableton page', !(await p4.content()).includes('ko-fi.com'));
     // 5g. 404 page
     if (!process.env.BASE_URL) { await p4.goto(BASE + '/404.html'); check('404 page', /Page not found/i.test(await p4.title()), await p4.title()); }
     await ctx4.close();

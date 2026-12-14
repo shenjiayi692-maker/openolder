@@ -290,6 +290,7 @@
   - 仍待 Jiayi：第 6 项真实 Premiere 打开同名批量的结果；真手机看一眼（本次是模拟手机宽度）。
 - 12-13 自愿付费：Jiayi 定价 4.9 美元，请 Claude 在 Creem 里建。已建新店铺 OpenOlder（和 Home Alone AI 分开，付款页显示 OpenOlder），商品 Support OpenOlder：一次性 $4.90、含税、关闭弃单邮件、付款后回到 https://openolder.com/。付款链接 https://www.creem.io/product/prod_2Rrz6nAkbLCOfOZvigBZ0C 。Creem 要求新店铺先填经营者信息并验证身份，批准后才能收款，所以 TIP_URL 暂时没填。等 Jiayi 完成验证、Creem 批准后，把这个链接填进 scripts/build.mjs 的 TIP_URL，跑测试再上线（Ableton 页不受影响）。
 - 12-13 晚更正：Creem 禁售清单写明不收"没有实际产品的捐赠"，纯打赏商品违规（店铺可能被审查，同账号的 Home Alone AI 也可能受牵连）。已把 Support OpenOlder 归档（付款链接失效），OpenOlder 店铺不做身份验证。Jiayi 选改用打赏平台：推荐 Ko-fi（免费版纯打赏不收平台费；新页面默认是 5% 的 Standard 模式，要在 Settings → Payment 里切换）。等 Jiayi 注册好、给出 ko-fi.com/<名字> 链接后，填进 TIP_URL；按钮文字可改成 Buy me a coffee。
+- 12-14 上线 Ko-fi：TIP_URL = https://ko-fi.com/jiayi0607（Jiayi 给的）。按钮文字改为 Buy me a coffee on Ko-fi（es/ja/pt 同步），新标签页打开；关于页隐私说明加一句（OpenOlder 不向 Ko-fi 发任何数据，只计点击 tip_click）。smoke-browser 加了两项：转换成功后出现 Ko-fi 链接、Ableton 页没有付款链接。npm test 47/47，三个 smoke 都是 failures: 0。12-28 看 tip_click 次数和 Ko-fi 后台收入。
 - 日期：2026-12-12 记录
 
 ## 最近完成

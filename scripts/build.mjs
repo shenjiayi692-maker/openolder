@@ -31,7 +31,7 @@ const CONVERSIONS_SHOWN = 1500;
 // shown. Paste the payment link here (https://...) to switch it on. Never shown on the Ableton page,
 // which does not use this template and must stay free of payments.
 const VIDEO_EMBED = true; // see the demo video note in render()
-const TIP_URL = '';
+const TIP_URL = 'https://ko-fi.com/jiayi0607'; // Jiayi's Ko-fi page (12-14). Creem was dropped: it does not allow donations.
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.cpSync(src, dist, { recursive: true, filter: (p) => !/(template\.html|pages\.json|[\\/]i18n)$/.test(p) });
@@ -63,7 +63,7 @@ const EN_UI = {
   proof: '{n}+ conversions since November 2026 · Tested in real Premiere Pro (27 → 2026, 2026 → 2025)',
   afterQ: 'Once you have tried it: did the converted project open in Premiere?', afterYes: 'Yes, it opened', afterNo: 'No',
   afterShare: 'Bookmark this page for the next project, or send it to an editor who needs it:', copyLink: 'Copy link',
-  tipText: 'OpenOlder is free. If it saved your project, you can support it:', tipLink: 'Leave a tip',
+  tipText: 'OpenOlder is free. If it saved your project, you can support it:', tipLink: 'Buy me a coffee on Ko-fi',
   howTo: 'How to use it',
   comparison: 'Comparison', whyH2: 'Why 2026 projects need more than a version change',
   whyP: 'The old trick was to unzip the .prproj, lower the version number and zip it again. Premiere Pro 2026 saves projects in a more compact form that leaves out fields older versions require, so that trick now gives a "project is damaged" error. This tool adds those fields back and then sets the version.',
