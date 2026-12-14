@@ -334,3 +334,8 @@
 - 2026-11-24 决定（Jiayi）：暂不加 Google Analytics / Clarity（会用 Cookie，要改隐私页并征得欧盟用户同意）。访问量继续看 Cloudflare Web Analytics，工具使用看 D1。以后要加，连同隐私页和同意提示一起改。
 - 2026-11-24 工具下方新增“项目打不开或转换不了？告诉我们”，失败时也附“Email us the file”链接，主题带 `[OpenOlder feedback]`，4 种语言（2d80c4d）。
 - 2026-11-23 分析失败时记录扩展名、文件头和大小；“工程可能已损坏”页加 Auto-Save 恢复步骤（da7a28c）。
+
+### 12. 加页候选（来自 12-14《给 OpenOlder 的加页建议》，待 Jiayi 定）
+- 候选：LightBurn 2.2 多页转 1.7、Prism 新格式取数据、Camtasia 新转旧、Ableton Live 13 转 12、Premiere 转 Resolve 免费报告。
+- 12-14 查 GSC（近 90 天）：含 resolve / davinci 的搜索词 0 次展示；含 ableton 的 8 次（ableton 12 to 11 converter 6 次）。
+- Claude 建议：Ableton 13→12 最贴合（同一批访客，已有 Ableton 页），先准备、Live 13 正式版那周上线；解析要自己写，不用 live_set 的非商业代码；卡在缺一个真实的 Live 13 工程文件。Premiere→Resolve 报告访客对口，但站内 0 搜索、已有付费同款，排第二，一周封顶，12-21 之后再说。LightBurn 是激光切割用户、Prism 是实验室用户，和 OpenOlder 的视频剪辑访客不是一批人（手册：同一人群的功能放同站）；LightBurn 更适合转给 CadHop，Prism 暂不放任何站。Camtasia 不做。12-21 前页面冻结，不加页。
