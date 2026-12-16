@@ -14,7 +14,7 @@ const OPENOLDER_PAGES = [
   'project-saved-in-newer-version', 'project-could-not-be-loaded-damaged', 'open-premiere-project-in-older-version',
   'premiere-xml-vs-project-downgrade', 'premiere-production-downgrade', 'prproj-to-xml',
   'es', 'es/premiere-2026-to-2025', 'ja', 'ja/premiere-2026-to-2025', 'pt', 'pt/premiere-2026-to-2025',
-  'prproj-viewer', 'fcpxml-to-xml', 'xml-to-fcpxml', 'ableton-12-to-11', 'about', 'changelog', 'licenses', '404',
+  'prproj-viewer', 'fcpxml-to-xml', 'xml-to-fcpxml', 'ableton-12-to-11', 'ableton-13-to-12', 'about', 'changelog', 'licenses', '404',
 ];
 const clean = (s, max) => String(s || '').toLowerCase().replace(/[^a-z0-9_.:/-]+/g, '').slice(0, max);
 

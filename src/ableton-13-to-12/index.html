@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--ROBOTS-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open an Ableton Live 13 Set in Live 12 (Free) | OpenOlder</title>
+<meta name="description" content="Convert an Ableton Live 13 set so Live 12 can open it. Free, runs in your browser, nothing uploaded.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="22" height="22">OpenOlder</a>
+  <nav class="topnav"><a href="/">Premiere Pro</a><a href="/#more-tools">More tools</a><a href="/ableton-12-to-11/">Ableton Live</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>Ableton Live 13 to 12</h1>
+  <p class="subtitle">Convert a set saved in Live 13 so Live 12 can open it. Free, and your set stays on your computer.</p>
+  <div class="tool">
+    <div class="convert-row"><span class="pill">Live 13 .als</span><span class="arrow" aria-hidden="true">→</span><span class="pill">Live 12</span></div>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose an .als file">
+      <span class="btn-choose">Choose set</span>
+      <span class="drop-hint">or drop an .als file here</span>
+      <span class="drop-meta">Your original set is not changed. Samples are not needed.</span>
+      <input id="file" type="file" accept=".als" hidden>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="result" hidden>
+      <div id="report" class="table-wrap"></div>
+      <div class="actions"><button id="convert" type="button" class="btn-primary">Convert to Live 12 &amp; download</button></div>
+    </div>
+  </div>
+  <ul class="trust"><li>Files stay on your device</li><li>No sign-up</li><li>Free</li></ul>
+</div></section>
+
+<main class="wrap content">
+  <!-- DRAFT 2026-12-16: written before a real Live 13 set was available. Rewrite "What Live 12 does not get" and
+       the FAQ from the real test (which devices are new, what the copy loses) before this page is published. -->
+  <section>
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li>In Live 13, save the set. If it uses devices that are new in Live 13, freeze and flatten those tracks first.</li>
+      <li>Drop the .als file above, or click Choose set. A short report shows what is in the set.</li>
+      <li>Click <strong>Convert to Live 12 &amp; download</strong>. You get a new file ending in <code>_Live12.als</code>; the original is not changed.</li>
+      <li>Put the new file in the same project folder as the original, so the sample paths still match, and open it in Live 12.</li>
+      <li>Play it through and check each track before you carry on working in Live 12.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>Why Live 12 won't open a Live 13 set</h2>
+    <p>Live has no "save for an older version" command. A set is a compressed XML file stamped with the version of Live that saved it, and an older Live refuses a set from a newer major version. This tool reads the set in your browser and writes a copy stamped for Live 12. The tracks, clips, notes and third-party plug-ins are left as they are.</p>
+  </section>
+  <section>
+    <h2>What Live 12 does not get</h2>
+    <p>Devices and features that are new in Live 13 cannot be played by Live 12. To keep their sound, freeze and flatten those tracks in Live 13 before you convert.</p>
+  </section>
+  <section>
+    <h2>Got a Live 12 set for Live 11?</h2>
+    <p>Use the <a href="/ableton-12-to-11/">Ableton Live 12 to 11 converter</a>. You can convert a Live 13 set here first and then convert the result again there.</p>
+  </section>
+  <section>
+    <h2>FAQ</h2>
+    <details><summary>Is my set uploaded?</summary><p>No. The file is read and converted by your browser on your computer and never leaves it.</p></details>
+    <details><summary>Is my original set changed?</summary><p>No. You download a new copy ending in _Live12.als. Keep the original in case you go back to Live 13.</p></details>
+    <details><summary>Do I need to include the samples?</summary><p>No. Only the .als file is converted. The samples stay where they are.</p></details>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap footer-in">
+  <div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="20" height="20">OpenOlder</a></div>
+  <div class="footer-links"><a href="/about/">About</a><a href="/licenses/">Open-source licenses</a></div>
+</div><div class="wrap"><p class="small muted legal">OpenOlder is an independent tool, not affiliated with or endorsed by Ableton. Ableton and Live are trademarks of Ableton AG.</p></div></footer>
+<script src="/app-als13.js" defer></script>
+</body>
+</html>

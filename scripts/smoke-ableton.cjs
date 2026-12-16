@@ -29,5 +29,20 @@ const setFile = path.join(os.tmpdir(), 'synthetic_live12.als'); fs.writeFileSync
   const x = zlib.gunzipSync(fs.readFileSync(out)).toString();
   const ok = x.includes('MinorVersion="11.0_11300"') && x.includes('<MasterTrack>') && !x.includes('<Roar');
   console.log('download:', dl.suggestedFilename(), 'converted ok:', ok); if (!ok) fail++;
+  // Live 13 -> 12 page (prepared on branch live13-prep; synthetic Live 13 set = the Live 12 set with a Live 13 stamp)
+  const xml13 = xml.replace(/MinorVersion="12\.[^"]*"/, 'MinorVersion="13.0_13010"').replace(/Creator="[^"]*"/, 'Creator="Ableton Live 13.0b1"');
+  const set13 = path.join(os.tmpdir(), 'synthetic_live13.als'); fs.writeFileSync(set13, zlib.gzipSync(xml13));
+  await p.goto(BASE + '/ableton-13-to-12/');
+  await p.setInputFiles('#file', set13);
+  await p.waitForSelector('#result:not([hidden])', { timeout: 30000 });
+  const r13 = (await p.textContent('#report')).replace(/\s+/g, ' ');
+  const [dl13] = await Promise.all([p.waitForEvent('download'), p.click('#convert')]);
+  const out13 = path.join(os.tmpdir(), 'oo_live12.als'); await dl13.saveAs(out13);
+  const x13 = zlib.gunzipSync(fs.readFileSync(out13)).toString();
+  const ok13 = /Serum/.test(r13) && /MinorVersion="12\./.test(x13) && dl13.suggestedFilename().endsWith('_Live12.als');
+  console.log('live13 page:', dl13.suggestedFilename(), 'converted ok:', ok13); if (!ok13) fail++;
+  // a Live 12 set on the 13 page points to the 12 -> 11 converter
+  await p.goto(BASE + '/ableton-13-to-12/'); await p.setInputFiles('#file', setFile); await p.waitForSelector('#result:not([hidden])');
+  const st = await p.textContent('#status'); if (!/ableton-12-to-11/.test(st)) { fail++; console.log('live12 on 13 page:', st); }
   await b.close(); server.close(); console.log('failures:', fail); process.exit(fail ? 1 : 0);
 })();
