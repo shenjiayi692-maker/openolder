@@ -271,7 +271,7 @@
   - 详见 `docs/promotion/outreach-2026-12-08.md` 的 D、E 两节。
 - 日期：2026-12-08 记录
 
-- 12-15 收费一周测试到期（D1 conv_nth，12-08～12-15）：当天第 1 次转换 467 次（新访客 414、回访 52、批量 1）；当天第 2 次 123 次（约 26% 的人当天转 2 次）；第 3～5 次合计 58 次；第 6 次以上 2 次。隔天回来再用的约 11%。同期 convert_ok 705 次、opened 7 次、video_play 10 次、tip_click 0 次（Ko-fi 12-14 才上线）。结论：每天免费 3 次，一周只拦到十几个人；免费 2 次也就每天四五个人。按几个百分点的付费率算，一周不到一单，反而伤口碑和排名。建议不设限额、不卖通行证，保留 Ko-fi 自愿打赏，12-28 月底复盘看 tip_click 和 Ko-fi 收入。待 Jiayi 确认。
+- 12-15 收费一周测试到期（D1 conv_nth，12-08～12-15）：当天第 1 次转换 467 次（新访客 414、回访 52、批量 1）；当天第 2 次 123 次（约 26% 的人当天转 2 次）；第 3～5 次合计 58 次；第 6 次以上 2 次。隔天回来再用的约 11%。同期 convert_ok 705 次、opened 7 次、video_play 10 次、tip_click 0 次（Ko-fi 12-14 才上线）。结论：每天免费 3 次，一周只拦到十几个人；免费 2 次也就每天四五个人。按几个百分点的付费率算，一周不到一单，反而伤口碑和排名。建议不设限额、不卖通行证，保留 Ko-fi 自愿打赏，12-28 月底复盘看 tip_click 和 Ko-fi 收入。12-16 Jiayi 同意：不设限额、不卖通行证。
 
 ### 11. 12-12 评审后续：留给 Jiayi 的几项
 - 来源：12-12 的《OpenOlder 评审》（Claude 文档）。Jiayi 当天说“能改的全部执行，不能做的列个 list”，代码能改的已提交到分支 `review-fixes-2026-12-12`（见“最近完成”12-12 一条；写这条时还没合到 `demo-v0.1`，线上没变），剩下这些要她本人决定或用她的账号：
@@ -341,3 +341,4 @@
 - 候选：LightBurn 2.2 多页转 1.7、Prism 新格式取数据、Camtasia 新转旧、Ableton Live 13 转 12、Premiere 转 Resolve 免费报告。
 - 12-14 查 GSC（近 90 天）：含 resolve / davinci 的搜索词 0 次展示；含 ableton 的 8 次（ableton 12 to 11 converter 6 次）。
 - Claude 建议：Ableton 13→12 最贴合（同一批访客，已有 Ableton 页），先准备、Live 13 正式版那周上线；解析要自己写，不用 live_set 的非商业代码；卡在缺一个真实的 Live 13 工程文件。Premiere→Resolve 报告访客对口，但站内 0 搜索、已有付费同款，排第二，一周封顶，12-21 之后再说。LightBurn 是激光切割用户、Prism 是实验室用户，和 OpenOlder 的视频剪辑访客不是一批人（手册：同一人群的功能放同站）；LightBurn 更适合转给 CadHop，Prism 暂不放任何站。Camtasia 不做。12-21 前页面冻结，不加页。
+- 12-16 Jiayi 同意这个排序。她没有 Live 13，让 Claude 先把页面做好，等有文件再验证。已在分支 live13-prep 做好（没合进 main，不上线）：src/lib/als13.js（自己写的代码，没用 live_set）、/ableton-13-to-12/ 草稿页、app-als13.js / worker-als13.js、test/als13.test.mjs、smoke-ableton 加了 13→12 用例；npm test 50/50，三个 smoke 都是 failures: 0。现在只改版本号：Live 12 的版本号（LIVE12_HEADER）是占位值，没核对过；Live 13 新设备列表是空的。上线前要做：(1) 拿一个 Live 13 存的工程和一个最新 Live 12 存的工程，核对版本号、对比差异，补 Live 13 新设备的处理；(2) Jiayi 在真实 Live 12 里打开转换结果；(3) 按实测重写页面里“Live 12 不支持什么”和 FAQ；(4) 合并时加内链（Ableton 12→11 页、首页 More tools、llms.txt）。和 12→11 页一样保持免费、不放打赏链接。
