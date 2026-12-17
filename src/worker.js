@@ -126,3 +126,6 @@ self.onmessage = async (e) => {
     self.postMessage({ id, ok: false, error: msg, code: err.code, path: err.path });
   }
 };
+
+// Tell the page this worker loaded (an old browser that cannot load it never sends this).
+self.postMessage({ ready: true });

@@ -9,6 +9,7 @@
     converting: 'Converting…', doneProject: 'Done. Open the downloaded project in Premiere Pro {version}. Features that only exist in newer versions will not appear.',
     doneFiles: 'Done. Open the downloaded files in Premiere Pro {version}. Features that only exist in newer versions will not appear.',
     partial: ' {n} file(s) could not be converted: {names}.', errors: {}, sendFile: 'Email us the file',
+    noStart: 'The converter could not start in this browser. Please update your browser (Chrome, Edge, Firefox or Safari) or try another one, then drop the file again.',
     crashed: 'The converter stopped, most likely because this project is too large for the memory available to this browser tab. Close other tabs and drop the file again; converting to 2026 needs the least memory.',
     untested: 'This project was saved by a Premiere release newer than Premiere {newest}. Converting it has not been tested yet, so the result may not open. Keep the original. If it fails, email hello@openolder.com: support for the new release is being added.',
     thanksYes: 'Thanks! Good to know it works.', thanksNo: 'Sorry about that. Email us the project (it holds only the edit, no media) and we will look into it:', copied: 'Link copied',
@@ -24,24 +25,33 @@
   let reqId = 0; const pending = new Map(); let analysis = null;
   // The worker can crash on a huge project (out of memory). Fail the waiting request so the page
   // does not hang, and start a fresh worker next time (the files have to be dropped again).
-  let worker = null;
+  // A worker that never said "ready" did not load at all (e.g. an old browser without module workers),
+  // which is a different problem from running out of memory (seen as 6 crashes on 1-10 MB files, 2026-12-14).
+  let worker = null; let workerReady = false;
   const getWorker = () => {
     if (worker) return worker;
+    workerReady = false;
     worker = new Worker('/worker.js', { type: 'module' });
-    worker.onmessage = (e) => { const p = pending.get(e.data.id); if (!p) return; pending.delete(e.data.id); e.data.ok ? p.resolve(e.data.result) : p.reject(Object.assign(new Error(e.data.error), { code: e.data.code, path: e.data.path })); };
+    worker.onmessage = (e) => { if (e.data && e.data.ready) { workerReady = true; return; } const p = pending.get(e.data.id); if (!p) return; pending.delete(e.data.id); e.data.ok ? p.resolve(e.data.result) : p.reject(Object.assign(new Error(e.data.error), { code: e.data.code, path: e.data.path })); };
     worker.onerror = (e) => {
       if (e && e.preventDefault) e.preventDefault();
       try { worker.terminate(); } catch (_) { /* ignore */ }
       worker = null; analysis = null;
       const waiting = [...pending.values()]; pending.clear();
-      waiting.forEach((p) => p.reject(new Error(MSG.crashed)));
-      track('crash', 'worker');
+      const started = workerReady;
+      waiting.forEach((p) => p.reject(new Error(started ? MSG.crashed : MSG.noStart)));
+      track('crash', started ? 'worker' : 'start');
     };
     return worker;
   };
   const call = (type, payload) => new Promise((resolve, reject) => { const id = ++reqId; pending.set(id, { resolve, reject }); getWorker().postMessage({ id, type, payload }); });
   const setStatus = (m, k) => { status.textContent = m; status.className = 'status ' + (k || ''); };
   // After an error, a mail link with a fixed subject tag so real reports stand out from sales email.
+  // A Final Cut file dropped here: a direct link to the timeline converter (9 such drops on 2026-12-17).
+  const addFcpxmlLink = () => {
+    const a = document.createElement('a'); a.href = '/fcpxml-to-xml/'; a.textContent = 'FCPXML to Premiere XML →';
+    status.append(' ', a);
+  };
   const addReportLink = (detail, where) => {
     const a = document.createElement('a');
     const body = `Hi,\n\nThis project did not work in OpenOlder (${location.pathname}).\nWhat it said: ${detail}\nPremiere version that saved it (if known):\nVersion I need to open it in:\n\nI have attached the .prproj (it contains no media, only the edit), or: I can't share it.\n\n`;
@@ -153,7 +163,7 @@
       analysis = await call('analyse', { items });
       if (analysis.mode === 'production') {
         list.innerHTML = `<tr><td class="lname">${esc(analysis.name)} <span class="muted">(${esc(MSG.production)})</span></td><td>Premiere Pro ${esc(relName(analysis.version))}</td><td class="num">${esc(t('prodCounts', { projects: analysis.projects, other: analysis.other }))}</td></tr>`;
-        if (!fillTargets(analysis.version, analysis.firstProduction)) return track('analyze_fail', 'no_older'), setStatus(MSG.noOlderProduction, 'error');
+        if (!fillTargets(analysis.version, analysis.firstProduction)) return track('analyze_fail', `no_older:prod:${analysis.version}`), setStatus(MSG.noOlderProduction, 'error');
       } else {
         list.innerHTML = analysis.items.map((it) => `<tr><td class="lname">${esc(it.path.split('/').pop())}</td><td>${it.error ? `<span class="err">${esc(tErr(it.error))}</span>` : 'Premiere Pro ' + esc(it.release || relName(it.version))}</td><td></td></tr>`).join('');
         const ok = analysis.items.filter((it) => !it.error);
@@ -163,9 +173,10 @@
           track('analyze_fail', `${code}:${await describe(failedItem(items, analysis))}`);
           const message = analysis.items.length === 1 ? tErr(first.error) : MSG.notProjects;
           setStatus(message, 'error');
-          return code === 'fcpxml' || code === 'xmeml' ? undefined : addReportLink(message); // a timeline file is not a bug
+          if (code === 'fcpxml') return addFcpxmlLink();
+          return code === 'xmeml' ? undefined : addReportLink(message); // a timeline file is not a bug
         }
-        if (!fillTargets(Math.min(...ok.map((it) => it.version)))) return track('analyze_fail', 'no_older'), setStatus(MSG.alreadyOldest, 'error');
+        if (!fillTargets(Math.min(...ok.map((it) => it.version)))) return track('analyze_fail', `no_older:proj:${Math.min(...ok.map((it) => it.version))}`), setStatus(MSG.alreadyOldest, 'error');
       }
       const mode = analysis.mode === 'production' ? 'production' : items.length > 1 ? 'batch' : 'single';
       const from = analysis.mode === 'production' ? analysis.version : Math.min(...analysis.items.filter((it) => !it.error).map((it) => it.version));
@@ -178,11 +189,13 @@
       setStatus(maxSeen > newest ? t('untested', { newest: relName(newest) }) : '', maxSeen > newest ? 'error' : '');
       if (maxSeen > newest) addReportLink(`project version ${maxSeen}`);
     } catch (err) {
-      const kind = ['zip_unpack', 'zip_no_project', 'aep', 'fcpxml', 'xmeml', 'prodset_only'].includes(err.code) ? err.code : 'error';
+      const kind = ['zip_unpack', 'zip_no_project', 'aep', 'fcpxml', 'xmeml', 'prodset_only'].includes(err.code) ? err.code
+        : err.message === MSG.crashed ? 'crash' : err.message === MSG.noStart ? 'nostart' : 'error';
       const input = items.find(item => item.path === err.path) || items[0];
       track('analyze_fail', `${kind}:${await describe(input)}`);
       setStatus(tErr(err.message), 'error');
-      if (!['aep', 'fcpxml', 'xmeml', 'prodset_only'].includes(kind)) addReportLink(err.message); // an After Effects or timeline file, or a .prodset on its own, is not a bug
+      if (kind === 'fcpxml') addFcpxmlLink();
+      if (!['aep', 'fcpxml', 'xmeml', 'prodset_only', 'nostart'].includes(kind)) addReportLink(err.message); // an After Effects or timeline file, or a .prodset on its own, is not a bug
     }
   }
 

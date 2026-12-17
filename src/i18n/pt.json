@@ -67,6 +67,7 @@
     },
     "untested": "Este projeto foi salvo por uma versão do Premiere mais nova que o Premiere {newest}. A conversão ainda não foi testada, então o resultado pode não abrir. Guarde o original. Se der errado, escreva para hello@openolder.com: o suporte à nova versão está sendo adicionado.",
     "sendFile": "Envie-nos o arquivo",
+    "noStart": "O conversor não conseguiu iniciar neste navegador. Atualize o navegador (Chrome, Edge, Firefox ou Safari) ou tente outro e solte o arquivo de novo.",
     "crashed": "O conversor parou, provavelmente porque este projeto é grande demais para a memória disponível nesta aba. Feche outras abas e solte o arquivo de novo; converter para 2026 é o que usa menos memória.",
     "thanksYes": "Obrigado! É bom saber que funciona.",
     "thanksNo": "Que pena. Envie o projeto por e-mail (ele contém só a edição, sem mídia) e vamos analisar:",

@@ -173,7 +173,20 @@ fs.writeFileSync(prodZip, Buffer.from(zipSync({
       const event = p.waitForRequest(req => req.url().endsWith('/api/e') && req.postData()?.includes('analyze_fail'));
       await p.setInputFiles('#file', { name, mimeType: 'application/octet-stream', buffer: Buffer.from(text) });
       const detail = JSON.parse((await event).postData()).d;
-      check('timeline file ' + name, (await p.textContent('#status')).includes(message) && detail === want, detail);
+      const link = await p.$eval('#status', (el) => el.querySelector('a') ? el.querySelector('a').getAttribute('href') : '');
+      check('timeline file ' + name, (await p.textContent('#status')).includes(message) && detail === want && link === (name.endsWith('.fcpxml') ? '/fcpxml-to-xml/' : ''), detail + ' ' + link);
+    }
+    // a converter that cannot load (old browser) says so instead of blaming the file size
+    {
+      const c3 = await b.newContext(); const p3 = await c3.newPage();
+      await p3.route(/\/worker\.js/, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: 'this is not javascript (' }));
+      await p3.goto(BASE + '/');
+      const ev = p3.waitForRequest(req => req.url().endsWith('/api/e') && req.postData()?.includes('"crash"'));
+      await p3.setInputFiles('#file', p26);
+      const detail = JSON.parse((await ev).postData()).d;
+      await p3.waitForFunction(() => /could not start/.test(document.querySelector('#status').textContent), null, { timeout: 10000 }).catch(() => {});
+      check('worker start failure', detail === 'start' && /could not start/.test(await p3.textContent('#status')), detail);
+      await c3.close();
     }
   }
   // 6b. PRPROJ to XML page: download the project's own XML
