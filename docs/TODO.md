@@ -91,6 +91,34 @@
   - 看真人数据用 Web Analytics；Cloudflare 首页的 Unique Visitors 含爬虫和扫描器，偏高约 3 倍。
 - 今后上新页节奏：每批最多 5 个（全站规模小，比哥飞的 10 个更保守）；上一批在 GSC 有收录和展示后（约 2～3 周）再上下一批；每页必须是独立能用的工具或独立功能，一个页面对应一个关键词；不再做版本组合页（Premiere 出新版时只加一页“新版→上一版”），不再加语言，除非 GSC 出现该语言的真实查询。
 - 日期：2026-12-02 记录
+- **12-18 复盘（Jiayi 12-18 同意复盘直接做第一步）**
+  - GSC 最近 28 天（到 12-17 左右）：全站 317 点击 / 3.06k 展示，CTR 10.3%，平均排名 15.5（12-02 时是 81 / 1030）。收录报告（更新到 12-14）：已编入 24，未编入 4 = 3 个跳转 + 1 个 404（和 12-02 相同，无“已发现/已抓取-尚未编入”）。
+  - 查询：品牌词 openolder / open older 69 点击；“how to open premiere project in older version”类长尾排第 1；“premiere pro downgrader / downgrade premiere”排 50 左右；“prproj to xml”一族约 30 个变体、每个 6～10 展示、排 26～50、0 点击（含法语“prproj en xml”）；“ableton 12 to 11 converter”排 6。
+  - D1（11-20 起，含少量测试）各页成功/失败：首页 convert_ok 1005 / analyze_fail 46 / crash 8；27→2026 632 / 18 / convert_fail 3；2026→2025 396 / 5；2026→2023 114 / 2；2026→2024 31 / 0；ableton als_convert_ok 39 / als_fail 1；fcpxml-to-xml tl_ok 50 / tl_fail 17；xml-to-fcpxml 18 / 4；prproj-viewer view_ok 7 / view_fail 2；prproj-to-xml convert 11 + xml_extract_ok 5；ja 首页 46、pt 首页 33（另 /pt 无斜杠 5）、es 首页 21；damaged 10 / analyze_fail 5；saved-in-newer 14；open-in-older 5；production 2；xml-vs 0（3 次访问）。
+  - 每页结论（点击/展示 · D1 转换）：
+    | 页面 | 28 天 GSC | D1 | 结论 |
+    |---|---|---|---|
+    | 首页 | 130/535 | 1005 | 保留 |
+    | 2026→2025 | 59/601，位 6.6 | 396 | 保留 |
+    | 27→2026 | 55/573，位 5.7 | 632 | 保留 |
+    | ableton-12-to-11 | 26/330 | 39 | 保留 |
+    | about | 12/153 | — | 保留 |
+    | 2026→2023 | 5/204，位 21 | 114 | 保留 |
+    | 2026→2024 | 3/126，位 15 | 31 | 先保留：有点击、有转换，不比 2023 页差；01-04 再看，若仍只有个位数点击再并入 2023 页 |
+    | prproj-to-xml | 4/249，位 35 | 11 + 提取 5 | 改写（下一步）：标题和开头对准“prproj to xml converter”一族查询，说清楚页面能提取什么、不能做什么 |
+    | project-saved-in-newer-version | 0/116，位 15 | 14 | 改写（之后）：标题/描述，有展示无点击 |
+    | project-could-not-be-loaded-damaged | 0/48，位 8.4 | 10 | 改写（之后）：排第 8 仍 0 点击，改标题 |
+    | open-premiere-project-in-older-version | 1/149，位 24 | 5 | 保留，已吸收 xml-vs 页内容 |
+    | premiere-xml-vs-project-downgrade | 0/51，位 30 | 0 | **合并（已做）** → 301 到 open-premiere-project-in-older-version |
+    | premiere-production-downgrade | 0/209，位 36 | 2 | 保留观察（独立功能） |
+    | prproj-viewer | 0/29 | 7 | 保留（上线不满 3 周） |
+    | fcpxml-to-xml | 1/32 | 50 | 保留 |
+    | xml-to-fcpxml | 2/37，位 39 | 18 | 保留：有展示有点击，01-12 的“0 展示就合并”条件已不成立 |
+    | es / ja / pt 首页 | 10/51、7/17、3/34 | 21、46、33 | 保留：有点击有转换（比 12-02 证据强） |
+    | es / ja / pt 2026→2025 | 2/52、0/27、0/7 | 4、10、1 | 01-04 按原计划判断（pt 最弱） |
+    | changelog / licenses | 0/33、0/26 | — | 保留（站点页） |
+  - 12-18 已做（一次只动一处）：premiere-xml-vs-project-downgrade 并入 open-premiere-project-in-older-version。对比表补了 4 行（项目设置、效果和关键帧、字幕图形、能否给其他剪辑软件用），3 条 FAQ 搬过去；旧网址在 public/_redirects 301 到合并页；从 pages.json、站点地图、计数白名单里去掉。全站可收录页 24 → 23。npm test 47/47，三个 smoke 都 failures: 0。
+  - 下一步（每次一处，等上一步在 GSC 稳定约 2 周，或下次复盘时 Jiayi 点头）：① prproj-to-xml 改标题和开头；② saved-in-newer / damaged 两个报错页改标题；③ 01-04 多语言 + 2024 页一起看。
 
 ### 9. 按哥飞 19 条 SEO 技巧评估（2026-12-06，只评估未改代码）
 - 依据：哥飞 2026-12-03《我在深圳讲的19个SEO实战技巧》第 10、11、16～19 条，加 12-05 外部体检。

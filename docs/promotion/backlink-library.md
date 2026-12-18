@@ -17,7 +17,7 @@
 | 开源代码 | fcpxml-premiere-xml（MIT）；prproj 代码移植自 prem-down | GitHub awesome 列表、FCP Cafe、开发者论坛 | 已在做（FCP Cafe、awesome.video） |
 | 版本对照表（项目版本号 ↔ Premiere 版本） | 数据在 RELEASES 里，页面上没有成表 | 教程作者、Reddit/论坛回答者 | vakago 靠这张表被引用；可以在 2026→2023 页现有一节里放表，不新增页面（第 10 项待确认） |
 | 样例文件 | 测试用的 prproj 样例只在仓库里 | 开发者 | 价值低，暂不做 |
-| 对比表（XML 导出 vs 直接降版本） | /premiere-xml-vs-project-downgrade/ | 高校帮助页（它们现在只推 XML 方法） | 可以在写给高校的邮件里附上 |
+| 对比表（XML 导出 vs 直接降版本） | /open-premiere-project-in-older-version/（12-18 起旧 xml-vs 网址 301 到这里） | 高校帮助页（它们现在只推 XML 方法） | 可以在写给高校的邮件里附上 |
 
 ## 2. 资源库
 
@@ -27,7 +27,7 @@
 
 | 来源 | 主题 | 提交方式 | 成本 | 真实访问 | 落地页 | 页面日期 | 状态 |
 |---|---|---|---|---|---|---|---|
-| support.emerson.edu …/48214856551067（爱默生学院） | 新版项目怎么在机房旧版打开；已为 2026 更新，只推 XML 方法，提到“机房版本” | 给 Technology & Media 帮助台写信 | 0 | Google "open premiere project in older version" 美国第 4 | / 或 /premiere-xml-vs-project-downgrade/ | 2026 已更新 | 待写信 |
+| support.emerson.edu …/48214856551067（爱默生学院） | 新版项目怎么在机房旧版打开；已为 2026 更新，只推 XML 方法，提到“机房版本” | 给 Technology & Media 帮助台写信 | 0 | Google "open premiere project in older version" 美国第 4 | / 或 /open-premiere-project-in-older-version/ | 2026 已更新 | 待写信 |
 | cloud.wikis.utexas.edu …How to Revert Project Version（UT Austin 传播学院） | 教人改版本号（2026 已失效） | 找维基页面的维护人 | 0 | 同一词美国第 7，也排在 "check premiere pro project version" | / | 未查 | 待写信 |
 | sussex.ac.uk 媒体与电影系 links 页 | 实用链接里有 josh 的转换器 | 系技术服务团队 | 0 | 学生 | / | 未查 | 已在 PLAN 第 2 周 |
 | dvctraining.co.uk 支持页 | 培训公司的“旧版本打开项目”说明 | 联系表单 | 0 | 学员 | / | 未查 | 待核实 |

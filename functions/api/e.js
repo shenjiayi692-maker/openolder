@@ -12,7 +12,7 @@ const SITES = {
 const OPENOLDER_PAGES = [
   '', 'premiere-27-to-2026', 'premiere-2026-to-2025', 'premiere-2026-to-2024', 'premiere-2026-to-2023',
   'project-saved-in-newer-version', 'project-could-not-be-loaded-damaged', 'open-premiere-project-in-older-version',
-  'premiere-xml-vs-project-downgrade', 'premiere-production-downgrade', 'prproj-to-xml',
+  'premiere-production-downgrade', 'prproj-to-xml',
   'es', 'es/premiere-2026-to-2025', 'ja', 'ja/premiere-2026-to-2025', 'pt', 'pt/premiere-2026-to-2025',
   'prproj-viewer', 'fcpxml-to-xml', 'xml-to-fcpxml', 'ableton-12-to-11', 'about', 'changelog', 'licenses', '404',
 ];
