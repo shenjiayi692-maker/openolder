@@ -118,7 +118,12 @@
     | es / ja / pt 2026→2025 | 2/52、0/27、0/7 | 4、10、1 | 01-04 按原计划判断（pt 最弱） |
     | changelog / licenses | 0/33、0/26 | — | 保留（站点页） |
   - 12-18 已做（一次只动一处）：premiere-xml-vs-project-downgrade 并入 open-premiere-project-in-older-version。对比表补了 4 行（项目设置、效果和关键帧、字幕图形、能否给其他剪辑软件用），3 条 FAQ 搬过去；旧网址在 public/_redirects 301 到合并页；从 pages.json、站点地图、计数白名单里去掉。全站可收录页 24 → 23。npm test 47/47，三个 smoke 都 failures: 0。
-  - 下一步（每次一处，等上一步在 GSC 稳定约 2 周，或下次复盘时 Jiayi 点头）：① prproj-to-xml 改标题和开头；② saved-in-newer / damaged 两个报错页改标题；③ 01-04 多语言 + 2024 页一起看。
+  - 12-18 Jiayi：“都做，开并行 agent 做”。①② 当天一起做了（所以这三页的效果和 xml-vs 合并分不开，看 GSC 时按页面分别看）：
+    - prproj-to-xml：标题 → “PRPROJ to XML Online: Free Premiere Project Converter”；描述、副标题、开头一上来说清楚下载的是 Premiere 自己的项目 XML，不是 Final Cut Pro XML，怎么拿 FCP XML。顺手改掉两处原有错误：第 4 步说 Final Cut / Avid 能导入 FCP XML（Final Cut 只认 .fcpxml，改为指向本站 XML→FCPXML 工具，删 Avid）；FAQ 说“只有 Premiere 能写 FCP XML”（付费服务 PR2XML 已能从上传的项目重建，改为不点名的说法）。新增一条 FAQ 指向 PRPROJ 查看器。能力描述已逐条对照代码（xmlExtract 只做解压，不转格式）。
+    - project-saved-in-newer-version：标题 → “Saved in a Newer Version of Premiere Pro? Open It in Yours”；开头补“Premiere 没有另存为旧版本”。
+    - project-could-not-be-loaded-damaged：标题 → “"The Project Could Not Be Loaded, It May Be Damaged": 3 Fixes”（三种办法页面原本就有）；副标题和开头写明两种原因，并说明工具修不了真正损坏的文件。
+    - npm test 47/47，三个 smoke 都 failures: 0。
+  - 剩下：③ 01-04 多语言 + 2024 页一起看（要满 6 周数据，不提前做）。01-04 复查时也看这三页的点击有没有起来（基线：prproj-to-xml 4/249，saved-in-newer 0/116，damaged 0/48）。
 
 ### 9. 按哥飞 19 条 SEO 技巧评估（2026-12-06，只评估未改代码）
 - 依据：哥飞 2026-12-03《我在深圳讲的19个SEO实战技巧》第 10、11、16～19 条，加 12-05 外部体检。

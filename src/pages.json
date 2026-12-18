@@ -248,12 +248,12 @@
   },
   {
     "slug": "project-saved-in-newer-version",
-    "title": "\"This Project Was Saved in a Newer Version of Premiere Pro\": Fix | OpenOlder",
-    "description": "Getting \"This project was saved in a newer version of Adobe Premiere Pro and cannot be opened\"? Convert the project so your version opens it.",
+    "title": "Saved in a Newer Version of Premiere Pro? Open It in Yours",
+    "description": "Premiere Pro won't open a project from a newer version? Convert a copy for the version you have. No update needed. Free, in your browser, nothing uploaded.",
     "h1": "\"This project was saved in a newer version\"",
-    "subtitle": "Fix the error by converting the project to your Premiere Pro version.",
+    "subtitle": "Convert the project so the Premiere Pro you already have can open it. No update, no newer Premiere Pro needed.",
     "defaultTarget": null,
-    "lead": "Premiere Pro shows this message when the project comes from a newer release than the one you have. You have three options: update Premiere Pro, ask the sender to export an XML, or convert the project here.",
+    "lead": "Premiere Pro shows this message when the project was last saved by a newer release than the one you are running. Premiere Pro has no Save As Older Version command, so you have three options: update Premiere Pro, ask someone with the newer version to export an XML, or convert the project here so your version opens it, without needing the newer Premiere Pro.",
     "steps": [
       "Drop the project that shows the error.",
       "Pick the Premiere Pro version you have installed (Help > About Premiere Pro shows it).",
@@ -301,16 +301,16 @@
         ]
       }
     ],
-    "updated": "2026-11-21"
+    "updated": "2026-12-18"
   },
   {
     "slug": "project-could-not-be-loaded-damaged",
-    "title": "Premiere \"Project Could Not Be Loaded, May Be Damaged\": Fix | OpenOlder",
-    "description": "\"Project could not be loaded, it may be damaged\" after editing a 2026 project's version? Convert the original file instead. Free, in your browser.",
+    "title": "\"The Project Could Not Be Loaded, It May Be Damaged\": 3 Fixes",
+    "description": "Premiere Pro can't load the project? Try an Auto-Save copy, import its sequences into a new project, or convert a 2026 project whose version was edited.",
     "h1": "\"The project could not be loaded, it may be damaged\"",
-    "subtitle": "Fix the error that follows the old version-edit trick on Premiere Pro 2026 projects.",
+    "subtitle": "Two common causes: a damaged file, or a Premiere Pro 2026 project whose version number was lowered. Here is what to do for each.",
     "defaultTarget": 43,
-    "lead": "Premiere Pro shows \"The project could not be loaded, it may be damaged or contain outdated elements\" when it cannot read a project. If you got it after lowering the version number of a Premiere Pro 2026 project by hand, the file is usually fine: it is missing fields that older versions need. Convert the original 2026 project here and those fields are added back.",
+    "lead": "Premiere Pro shows \"The project could not be loaded, it may be damaged or contain outdated elements\" when it cannot read a project file. If you lowered the version number of a Premiere Pro 2026 or 27 project by hand or with a script, the file is usually fine: it is missing fields that older versions need, and converting the original project here adds them back. If the project was never edited and fails in the same version that saved it, the file itself is damaged. This tool cannot repair that; start with an Auto-Save copy (steps further down).",
     "steps": [
       "Find the original project saved by Premiere Pro 2026, not the copy you edited by hand.",
       "Drop it here and pick the Premiere Pro version you have installed.",
@@ -362,7 +362,7 @@
         ]
       }
     ],
-    "updated": "2026-11-23"
+    "updated": "2026-12-18"
   },
   {
     "slug": "open-premiere-project-in-older-version",
@@ -522,23 +522,23 @@
   },
   {
     "slug": "prproj-to-xml",
-    "updated": "2026-12-12",
-    "title": "PRPROJ to XML Online: Extract Premiere Project XML (Free)",
+    "updated": "2026-12-18",
+    "title": "PRPROJ to XML Online: Free Premiere Project Converter",
     "h1": "PRPROJ to XML",
-    "description": "Extract the XML inside a Premiere Pro .prproj file in your browser, nothing uploaded. Plus how to get Final Cut Pro XML when your Premiere is too old to open the project.",
-    "subtitle": "Drop a .prproj to download the XML inside it. Need Final Cut Pro XML instead? See below.",
+    "description": "Convert a Premiere Pro .prproj to XML in your browser, free, nothing uploaded. You get Premiere's own project XML, not Final Cut Pro XML: see how to get that.",
+    "subtitle": "Drop a .prproj and download the XML inside it, free and without uploading. It is Premiere's own project XML, not Final Cut Pro XML for Resolve or Final Cut.",
     "defaultTarget": null,
-    "lead": "This page converts a .prproj to XML in your browser: drop the project and click Download the project XML. A .prproj is Premiere Pro's own project data, gzip-compressed, and the tool unpacks it to a readable .xml file. That is not Final Cut Pro XML: other editors can't import it as an edit. For Final Cut Pro XML, open the project in Premiere Pro and export it; if your Premiere is too old to open the project, convert it to your version with the same tool first.",
+    "lead": "A .prproj file is Premiere Pro's project data stored as gzip-compressed XML. Drop one or more projects above (a Production folder or .zip works too) and click Download the project XML: the tool unpacks them in your browser into readable .xml files. That is not Final Cut Pro XML, so DaVinci Resolve and Final Cut Pro can't import it as an edit, and OpenOlder can't build Final Cut Pro XML from a .prproj. Premiere Pro writes it: open the project and choose File > Export > Final Cut Pro XML. If your Premiere Pro is too old to open the project, convert it to your version with the same tool first.",
     "steps": [
       "To get the raw XML: drop one or more .prproj files above and click Download the project XML. Several projects come back as one .zip.",
       "To get Final Cut Pro XML: if your Premiere Pro can't open the project because it is newer, convert it with the tool above first.",
       "Open the project in Premiere Pro, select the sequence, and choose File > Export > Final Cut Pro XML.",
-      "Import that .xml into DaVinci Resolve, Final Cut Pro, Avid or another Premiere Pro with File > Import."
+      "Import that .xml into DaVinci Resolve or another Premiere Pro with File > Import. Final Cut Pro only imports .fcpxml: convert the .xml first with the Premiere XML to FCPXML tool on this site."
     ],
     "faq": [
       [
         "Is there an online prproj to XML converter?",
-        "Yes for the project's own XML: this page extracts it in your browser, without uploading the file. No for Final Cut Pro XML: that format can only be written by Premiere Pro itself, because it requires interpreting the whole project."
+        "Yes for the project's own XML: this page extracts it in your browser, without uploading the file. Not for Final Cut Pro XML: OpenOlder can't build that from a .prproj. Premiere Pro exports it with File > Export > Final Cut Pro XML, and some paid online services rebuild it from an uploaded project file."
       ],
       [
         "Can I just rename .prproj to .xml?",
@@ -551,6 +551,10 @@
       [
         "Does XML keep everything?",
         "Final Cut Pro XML carries cuts, clips, basic transforms and some effects, but many Premiere effects, titles and project settings are lost. To move a project to an older Premiere Pro, converting the project keeps more."
+      ],
+      [
+        "Can I see what is in a .prproj without Premiere Pro?",
+        "Yes. The PRPROJ File Viewer on this site shows which Premiere Pro version saved the project, its sequences and bins, and the media files it links to, in your browser. It does not play or export the edit."
       ]
     ],
     "body": [
