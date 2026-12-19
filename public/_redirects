@@ -6,3 +6,10 @@
 # 2026-12-18 review: the XML-vs-downgrade comparison (0 clicks in 28 days) was merged into the "3 ways" guide.
 /premiere-xml-vs-project-downgrade /open-premiere-project-in-older-version/ 301
 /premiere-xml-vs-project-downgrade/* /open-premiere-project-in-older-version/ 301
+# 2026-12-19: crawlers asked for these two addresses (404 in Cloudflare's records). The site has no pricing page
+# (it is free) and no separate list of converters; the home page says it is free and lists every converter.
+# 302 (temporary) on purpose: if a real page is ever added at one of these addresses, delete its two lines.
+/pricing / 302
+/pricing/ / 302
+/converters / 302
+/converters/ / 302
