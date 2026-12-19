@@ -429,7 +429,7 @@
       [
         "Works for other editing apps",
         "No, Premiere only",
-        "Yes (Final Cut, Resolve, Avid)",
+        "Yes (e.g. DaVinci Resolve)",
         "No, Premiere only"
       ]
     ],
@@ -465,7 +465,7 @@
           "You only have the project file: convert it with the tool above. It needs nothing installed and keeps the project as Premiere saved it.",
           "You have the newer Premiere Pro and only need one sequence: export it as Final Cut Pro XML and import that in the older version. Some effects and settings are lost.",
           "You convert projects every day on your own computer: a desktop tool such as prem-down adds a right-click menu.",
-          "The project must go to another editing app (Resolve, Final Cut, Avid): XML is the only portable option."
+          "The project must go to another editing app (such as DaVinci Resolve): XML is the only portable option."
         ]
       },
       {

@@ -123,6 +123,7 @@
     - project-saved-in-newer-version：标题 → “Saved in a Newer Version of Premiere Pro? Open It in Yours”；开头补“Premiere 没有另存为旧版本”。
     - project-could-not-be-loaded-damaged：标题 → “"The Project Could Not Be Loaded, It May Be Damaged": 3 Fixes”（三种办法页面原本就有）；副标题和开头写明两种原因，并说明工具修不了真正损坏的文件。
     - npm test 47/47，三个 smoke 都 failures: 0。
+  - 12-19 Jiayi：真 Premiere 打开同名批量（_2 后缀）两个都能打开 ✔；真手机看“有点挤”。当天修手机排版（只在 560px 以下生效）：对比表改成一行一张卡片（之前 4 列挤成 5 行一格），4 条 ✓ 卖点排成一列，More free tools 工具名不再从中间断行；并把合并页里“XML 也能给 Avid 用”改成“例如 DaVinci Resolve”（与 prproj-to-xml 页一致，没有 Avid 能导入的依据）。关于页“based in Canada”：Jiayi 之前已定“都写加拿大”，不再待办。
   - 剩下：③ 01-04 多语言 + 2024 页一起看（要满 6 周数据，不提前做）。01-04 复查时也看这三页的点击有没有起来（基线：prproj-to-xml 4/249，saved-in-newer 0/116，damaged 0/48）。
 
 ### 9. 按哥飞 19 条 SEO 技巧评估（2026-12-06，只评估未改代码）

@@ -155,3 +155,14 @@ html:lang(ja) .topnav a:last-child { white-space: nowrap; }
 .video-icon { display: flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, .16); font-size: 1.3rem; padding-left: 4px; }
 .video-play:hover .video-icon { background: rgba(255, 255, 255, .3); }
 a.video-play { text-decoration: none; box-sizing: border-box; }
+/* phone: comparison rows become small cards, trust list one tidy column, tool names never split (2026-12-19) */
+@media (max-width: 560px) {
+  .compare thead { display: none; }
+  .compare, .compare tbody, .compare tr, .compare th, .compare td { display: block; width: auto; }
+  .compare tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .compare tbody th { border: 0; padding: 0 0 4px; color: var(--fg); font-weight: 600; width: auto; }
+  .compare td { border: 0; padding: 2px 0; display: flex; gap: 10px; }
+  .compare td::before { content: attr(data-label); color: var(--muted); flex: 0 0 42%; }
+  .trust { display: grid; justify-content: center; text-align: left; gap: 6px; }
+  .moretools a { white-space: nowrap; }
+}
