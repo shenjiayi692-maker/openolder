@@ -331,12 +331,13 @@
 - 12-14 Ko-fi 后台（Jiayi 登录后 Claude 改）：About 改为 "Developer & builder. I make OpenOlder (openolder.com), a free tool for opening newer Premiere Pro projects in older versions."；一次性打赏从 Standard（5%）改为 0% 模式；Stripe 已连接；ko-fi.com/jiayi0607 链接不变。后台提示 "Please confirm your location to continue accepting payments"，12-14 Jiayi 已确认，提示消失，Stripe 显示 Connected，可以收款。
 - 日期：2026-12-12 记录
 
-### 13. Cloudflare 记录里的 404 小修（等 Jiayi 说可以再上线）
+### 13. Cloudflare 记录里的 404 小修（12-19 已上线）
 - 问题：站点根目录没有 favicon.ico（页面只声明了 favicon.svg）；/pricing 和 /converters 两个地址不存在。
 - 证据：Cloudflare 的 AI Crawl Control，12-12 至 12-19：/favicon.ico 1 次、/pricing 1 次、/converters 1 次，都是 404。站内没有任何链接指向这两个地址，是爬虫自己猜的。
-- 状态：12-19 在分支 `fix-404-2026-12-19` 改好。加了 `public/favicon.ico`（16、32、48 像素，由 favicon.svg 生成）；`_redirects` 里 /pricing 和 /converters（带不带末尾斜杠）都临时跳转（302）到首页。用 302 是因为以后如果真的做了定价页或工具列表页，删掉对应两行就行。页面本身没有改。
-- 下一步：Jiayi 说可以后合并到 `demo-v0.1`（上线）和 `main`，上线后打开这三个地址确认。跳到哪一页由 Jiayi 定，默认是首页。
-- 日期：2026-12-19 记录
+- 状态：12-19 改好，Jiayi 当天说「上线」，已合并到 `demo-v0.1` 和 `main`（b65d06e）。加了 `public/favicon.ico`（16、32、48 像素，由 favicon.svg 生成）；`_redirects` 里 /pricing 和 /converters（带不带末尾斜杠）都临时跳转（302）到首页。用 302 是因为以后如果真的做了定价页或工具列表页，删掉对应两行就行。页面本身没有改。
+- 已查（12-19，正式站）：openolder.com/favicon.ico 显示图标；/pricing 和 /converters 都跳到首页。
+- 下一步：没有。跳到哪一页 Jiayi 可以再改，现在是首页。下次看 Cloudflare 记录时确认这三个地址不再是 404。可以移到“最近完成”。
+- 日期：2026-12-19 上线并确认
 
 ## 最近完成
 - 2026-12-17 查错后的两处改进：① 12-14 首页 1 个人连续 5 次读取失败（1–10 MB 的 .prproj）、同时记了 6 次 `crash`。这么小的文件不该内存不够，更像是浏览器根本没能启动转换程序（例如老版本浏览器不支持），但旧提示一律说“项目太大”。现在转换程序启动时先报“就绪”，没就绪就崩的记 `crash:start`，提示“这个浏览器启动不了转换器，请更新或换一个浏览器”（四种语言），读取失败记 `nostart`，不附反馈链接；启动后才崩的照旧记 `crash:worker`。② `no_older` 12-11 至 12-17 共 12 次，按代码只有 CS4 以前的工程或 2020.1 的 Production 才会这样，和“目标版本或更旧”的旧结论对不上，现在记下版本号（`no_older:proj:<版本>` / `no_older:prod:<版本>`），下次查错再判断。另外 12-17 首页有 9 次拖进 Final Cut 文件（4 个 .fcpxml、5 个 zip），提示后面加了直接跳到 /fcpxml-to-xml/ 的链接。smoke-browser 加了“转换器启动失败”和链接用例；npm test 47/47，smoke-browser、smoke-ableton、smoke-tools 都 failures: 0。
