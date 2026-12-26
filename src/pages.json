@@ -1,7 +1,7 @@
 [
   {
     "slug": "",
-    "updated": "2026-12-12",
+    "updated": "2026-12-26",
     "video": {
       "id": "QFufWWuYIzQ",
       "h2": "See it work (42 seconds)",
@@ -11,7 +11,7 @@
     "title": "Premiere Pro Project Downgrader: Open in Older Versions",
     "description": "Downgrade a Premiere Pro project (.prproj) or Production so an older version can open it, including 2026 and 2027 (27) projects. Free, in your browser, nothing uploaded.",
     "h1": "Premiere Pro Project Downgrader",
-    "subtitle": "Open a project from a newer Premiere Pro in an older one, including 2026 and 2027 (27) projects. Your files stay on your computer.",
+    "subtitle": "Open a project from a newer Premiere Pro in an older one, back to CS4, including 2026 and 2027 (27) projects. Your files stay on your computer.",
     "defaultTarget": null,
     "lead": "Premiere Pro refuses to open a project saved by a newer version. This tool lets you convert a Premiere Pro project to an older version: it rewrites a copy of the project so the version you pick can open it. It works on single projects, several projects at once, and whole Productions.",
     "steps": [
@@ -35,6 +35,10 @@
       [
         "Do I need my media files?",
         "No. Only the project file is converted. When you open it, point Premiere to your media as usual if it asks."
+      ],
+      [
+        "How large a project can it convert?",
+        "Projects of several hundred MB work when only the version changes, for example Premiere 27 to 2026. Going from 2026 or 27 back to 2025 or older rewrites more of the file, so a very large project can be too big for the browser; the tool tells you when that happens."
       ]
     ],
     "body": [
@@ -114,7 +118,7 @@
     "title": "Open Premiere Pro 2026 Projects in 2025: Free Converter | OpenOlder",
     "description": "Premiere Pro 2025 says your project was saved in a newer version? Convert the 2026 .prproj in your browser and open it in 2025. Free, no install, nothing uploaded.",
     "h1": "Open a Premiere Pro 2026 Project in 2025",
-    "subtitle": "Convert a 2026 project so Premiere Pro 2025 can open it.",
+    "subtitle": "Convert a 2026 project so Premiere Pro 2025 can open it. Free, in your browser, nothing uploaded.",
     "defaultTarget": 43,
     "lead": "Going from Premiere Pro 2026 to 2025 takes more than a version change. 2026 saves projects in a more compact form, and older versions need fields that 2026 leaves out, so simply changing the version number gives a \"project is damaged\" error. This tool adds those fields back, then sets the version to 2025.",
     "steps": [
@@ -156,14 +160,14 @@
         ]
       }
     ],
-    "updated": "2026-12-06"
+    "updated": "2026-12-26"
   },
   {
     "slug": "premiere-2026-to-2024",
     "title": "Open Premiere Pro 2026 Projects in 2024: Free Converter | OpenOlder",
     "description": "Need a Premiere Pro 2026 project in Premiere Pro 2024? Convert the .prproj in your browser so 2024 opens it. Free, no install, nothing uploaded.",
     "h1": "Open a Premiere Pro 2026 Project in 2024",
-    "subtitle": "Convert a 2026 project so Premiere Pro 2024 can open it.",
+    "subtitle": "Convert a 2026 project so Premiere Pro 2024 can open it. Free, in your browser, nothing uploaded.",
     "defaultTarget": 42,
     "lead": "Going two versions back works the same way: the fields 2026 leaves out are added back and the project is marked as a 2024 project. The further back you go, the more newer features will be missing.",
     "steps": [
@@ -195,14 +199,14 @@
         ]
       }
     ],
-    "updated": "2026-11-21"
+    "updated": "2026-12-26"
   },
   {
     "slug": "premiere-2026-to-2023",
     "title": "Downgrade Premiere Pro 2026 Projects to 2023, 2022 or Older | OpenOlder",
     "description": "Convert a Premiere Pro 2026 project to open in Premiere Pro 2023, 2022, 2021 or older versions. Free and private.",
     "h1": "Downgrade Premiere Pro 2026 to 2023 or Older",
-    "subtitle": "Pick any older Premiere Pro version, back to CS4.",
+    "subtitle": "Convert a Premiere Pro 2026 project so 2023, 2022 or any older version back to CS4 can open it. Free, in your browser, nothing uploaded.",
     "defaultTarget": 41,
     "lead": "Every Premiere Pro release has its own project version number. The tool knows all of them, from CS4 to 2026, and lets you pick the one you need. Very old versions lack many features, so check the result carefully.",
     "steps": [
@@ -244,7 +248,7 @@
         ]
       }
     ],
-    "updated": "2026-12-08"
+    "updated": "2026-12-26"
   },
   {
     "slug": "project-saved-in-newer-version",
@@ -369,7 +373,7 @@
     "title": "Open a Premiere Pro Project in an Older Version: 3 Ways | OpenOlder",
     "description": "Premiere Pro has no 'save as older version'. Three ways to open a newer project in an older Premiere: convert the .prproj in your browser, export XML, or use a desktop tool, with what each keeps.",
     "h1": "Open a Premiere Pro Project in an Older Version",
-    "subtitle": "Three ways, and when to use each.",
+    "subtitle": "Premiere Pro has no 'save as older version'. Convert the .prproj in your browser, export XML, or use a desktop tool: here is what each keeps.",
     "defaultTarget": null,
     "lead": "If you still have the newer Premiere Pro, exporting a Final Cut Pro XML works but can lose effects and settings. If you only have the project file, convert it directly with the tool above.",
     "steps": [
@@ -475,14 +479,14 @@
         ]
       }
     ],
-    "updated": "2026-12-18"
+    "updated": "2026-12-26"
   },
   {
     "slug": "premiere-production-downgrade",
     "title": "Downgrade a Premiere Pro Production to an Older Version | OpenOlder",
     "description": "Convert a whole Premiere Pro Production (.prodset plus every project inside) so an older Premiere Pro can open it. Drop the folder or a zip; runs in your browser.",
     "h1": "Downgrade a Premiere Pro Production",
-    "subtitle": "Convert a whole Production folder in one go.",
+    "subtitle": "Convert a whole Premiere Pro Production (.prodset and every project inside) so an older Premiere Pro can open it. In your browser, nothing uploaded.",
     "defaultTarget": null,
     "lead": "A Production is a folder with one .prodset settings file and many projects. The tool converts every project inside, updates the settings file, and gives you the whole folder back as a .zip, renamed with _downgraded.",
     "steps": [
@@ -518,7 +522,7 @@
         ]
       }
     ],
-    "updated": "2026-11-21"
+    "updated": "2026-12-26"
   },
   {
     "slug": "prproj-to-xml",
