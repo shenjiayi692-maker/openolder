@@ -389,3 +389,37 @@
 - 12-14 查 GSC（近 90 天）：含 resolve / davinci 的搜索词 0 次展示；含 ableton 的 8 次（ableton 12 to 11 converter 6 次）。
 - Claude 建议：Ableton 13→12 最贴合（同一批访客，已有 Ableton 页），先准备、Live 13 正式版那周上线；解析要自己写，不用 live_set 的非商业代码；卡在缺一个真实的 Live 13 工程文件。Premiere→Resolve 报告访客对口，但站内 0 搜索、已有付费同款，排第二，一周封顶，12-21 之后再说。LightBurn 是激光切割用户、Prism 是实验室用户，和 OpenOlder 的视频剪辑访客不是一批人（手册：同一人群的功能放同站）；LightBurn 更适合转给 CadHop，Prism 暂不放任何站。Camtasia 不做。12-21 前页面冻结，不加页。
 - 12-16 Jiayi 同意这个排序。她没有 Live 13，让 Claude 先把页面做好，等有文件再验证。已在分支 live13-prep 做好（没合进 main，不上线）：src/lib/als13.js（自己写的代码，没用 live_set）、/ableton-13-to-12/ 草稿页、app-als13.js / worker-als13.js、test/als13.test.mjs、smoke-ableton 加了 13→12 用例；npm test 50/50，三个 smoke 都是 failures: 0。现在只改版本号：Live 12 的版本号（LIVE12_HEADER）是占位值，没核对过；Live 13 新设备列表是空的。上线前要做：(1) 拿一个 Live 13 存的工程和一个最新 Live 12 存的工程，核对版本号、对比差异，补 Live 13 新设备的处理；(2) Jiayi 在真实 Live 12 里打开转换结果；(3) 按实测重写页面里“Live 12 不支持什么”和 FAQ；(4) 合并时加内链（Ableton 12→11 页、首页 More tools、llms.txt）。和 12→11 页一样保持免费、不放打赏链接。
+
+### 14. GEO 自查（2026-12-26，只评估未改代码；等 Jiayi 确认）
+依据：哥飞知识库 2026-12-24 大罗 GEO 分享（嘉宾经验，前提是基础 SEO 已做好；通过 geo-ai-citation-check 技能里的整理版执行，未直接打开 Jiayi 电脑上的 kb 原文）。写法类改动一律排到 01-04 复查之后（12-18/19 改的 4 处还在观察期），且一次只动一处。不为 GEO 新增页面。
+
+| # | 检查项 | 结果 | 证据 | 建议动作 | 要 Jiayi 操作 |
+|---|---|---|---|---|---|
+| 1 | AI 爬虫能不能进 | 过（Cloudflare 后台开关未知） | 12-26 线上 robots.txt 只有 `User-agent: * / Allow: / / Sitemap`，没有点名屏蔽任何爬虫；代码（functions、_headers、_redirects）里没有按 UA 拦截的逻辑；有 /llms.txt。旁证：12-05 起 ChatGPT 带来 1587 次访问，说明 ChatGPT 进得来 | 无 | 要：登录 Cloudflare → openolder.com → Security（或 AI Crawl Control）看“Block AI bots / AI 训练”开关是否关闭（我打开时是未登录） |
+| 2 | 正文在 HTML 里 | 过 | 站点是构建时生成的静态 HTML。23 页逐页不执行 JS 检查：H1、H1 下一句、正文、FAQ（原生 details 标签，文字在 HTML 里）都在；es/ja/pt 同样 | 小项：/ableton-12-to-11/ 没有 FAQPage 结构化数据（其他页都有），可补 | 否 |
+| 3 | 第一句说清做什么、支持什么 | 多数过，5 页可改 | 过：首页、27→2026、Ableton（“Check what's inside a Live set, and convert a Live 12 set so Live 11 can open it. Free, and your set stays on your computer.”，全页约 790 词，不是 205）、prproj-to-xml、viewer、两个时间线页、两个报错页。不够直接：见下方改写建议 | 01-04 后逐页改副标题 | 确认即可 |
+| 4 | 没数字的形容词 | 基本过 | 全站只找到 “a quick way”（Ableton 报告段）和 FAQ 标题 “most reliable”；没有 fast/best/secure 这类空话。已有的数字：CS4～27 版本范围、42 秒演示、Live 11.3 | 可补的真实数字见下方 | 确认即可 |
+| 5 | 关键事实只在图片/折叠/异步里 | 过 | 正文 0 张图片；FAQ 用原生 details（文字在 HTML 里）；视频只是演示，事实在正文里重复；没有滑块和异步模块 | 无 | 否 |
+| 6 | 结论旁边有出处 | 不过 | 工具页正文外链基本为 0（首页和 27→2026 只有 YouTube，Ableton 只有 live_set）。无出处的结论例子：“Premiere 27.0 released in November 2026”“Premiere Pro has no Save As Older Version”“Final Cut Pro X 只导入 .fcpxml”“Roar and Meld only exist in Live 12” | 每个关键结论补 1 个官方出处链接（Adobe / Apple / Ableton 帮助页），加之前逐个打开核实，不凭记忆写网址 | 确认即可 |
+| 7 | 自夸榜单 / alternative 页 | 过 | 没有“最佳 / 十大 / alternative”页。唯一的对比是 /open-premiere-project-in-older-version/ 的三种方法表：没有总排名，写了自己的短板（“Works for other editing apps: No, Premiere only”），FAQ 里有“什么时候 XML 更合适” | 无 | 否 |
+| 8 | 真实用户问题 + AI 来源 | 已取 | 见下方 | 第 6 步验证时用这 5 个问题 | 要（验证那一步） |
+
+**第 3 项改写建议（H1 下面那一句；都是现有事实，不新增说法）**
+- /open-premiere-project-in-older-version/：现 “Three ways, and when to use each.” → “Premiere Pro has no 'save as older version'. Convert the .prproj in your browser, export XML, or use a desktop tool: here is what each keeps.”
+- /premiere-2026-to-2023/：现 “Pick any older Premiere Pro version, back to CS4.” → “Convert a Premiere Pro 2026 project so 2023, 2022 or any older version back to CS4 can open it. Free, in your browser, nothing uploaded.”
+- /premiere-production-downgrade/：现 “Convert a whole Production folder in one go.” → “Convert a whole Premiere Pro Production (.prodset and every project inside) so an older Premiere Pro can open it. In your browser, nothing uploaded.”
+- /premiere-2026-to-2025/、/premiere-2026-to-2024/：句尾补 “Free, in your browser, nothing uploaded.”
+- /ableton-12-to-11/：第一句已过关。可选：副标题里把 “Live 11” 写成 “Live 11.3 or later”（正文已有这个事实）。
+
+**第 4 项可补的真实数字（都有记录可查）**
+- “在真 Premiere 里验证过”：2026→2025 于 2026-11-04 验证；27→2026 页已写 “Tested in real Premiere”；Ableton 于 2026-12-01 在真 Live 11 验证 → Ableton 页可加一句带日期的 “Tested in Live 11”。
+- 文件大小：changelog 写了 “projects of several hundred MB work”，工具页没有 → 可搬到首页 FAQ。没有实测过的上限和耗时，不写具体数字。
+- 版本范围 CS4～27：首页副标题只写了 2026 和 2027，可加 “back to CS4”。
+
+**第 8 项**
+- GSC 最近 28 天真实问句（展示 / 排名）：how to open premiere project in older version（9 / 1.0，4 点击）；how to open new premiere project in older version（16 / 4.3）；how to open premiere pro 2026 project in 2025（6 / 7.5）；how to convert prproj to xml（6 / 24.7）；how to save a premiere pro project in an older version（3 / 35.3）。共 27 条问句，几乎全是 “how to open/convert/save …”。
+- AI 来源（D1，12-05 起）：ChatGPT 1587 次，落在首页 627、27→2026 526、2026→2025 222、2026→2023 54、fcpxml-to-xml 32、saved-in-newer 25、xml-to-fcpxml 19、Ableton 19、ja 首页 18、2026→2024 16、pt 首页 12；Gemini 5 次（首页 3、2026→2025 2）；Perplexity、Claude 为 0。
+- 判断：ChatGPT 已经在大量引用本站，GEO 对本站是“保住并补出处”，不是从零开始。
+
+**建议顺序（等 Jiayi 确认；都在 01-04 之后）**：① Jiayi 看 Cloudflare 开关；② 第 6 项补出处（先首页和 27→2026 这两个 ChatGPT 落地最多的页）；③ 第 3 项副标题逐页改；④ 第 4 项补数字；⑤ 改完隔一周，由 Jiayi 在无痕窗口用上面 5 个问题各问几次 ChatGPT / Perplexity / Claude / 谷歌，记出现次数。可选：只对 AI 来源访客问一句“你当时怎么问 AI 的”（要改站，另议）。
+
