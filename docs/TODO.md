@@ -422,4 +422,11 @@
 - 判断：ChatGPT 已经在大量引用本站，GEO 对本站是“保住并补出处”，不是从零开始。
 
 **建议顺序（等 Jiayi 确认；都在 01-04 之后）**：① Jiayi 看 Cloudflare 开关；② 第 6 项补出处（先首页和 27→2026 这两个 ChatGPT 落地最多的页）；③ 第 3 项副标题逐页改；④ 第 4 项补数字；⑤ 改完隔一周，由 Jiayi 在无痕窗口用上面 5 个问题各问几次 ChatGPT / Perplexity / Claude / 谷歌，记出现次数。可选：只对 AI 来源访客问一句“你当时怎么问 AI 的”（要改站，另议）。
+- **12-26 Jiayi 确认方案，让并行做。** 分支 `geo-prep`（未合并、未上线；01-04 复查后一次一处合并）已备好，npm test 48/48、三个 smoke failures: 0：
+  - 第 3、4 项：5 页副标题改直接；首页副标题加 “back to CS4”，新增 FAQ “How large a project can it convert?”（内容来自 changelog）；Ableton 副标题写 “Live 11 (11.3 or later)”，补 FAQPage 结构化数据。
+  - 第 6 项出处（两个 agent 查到、逐个取回过页面；清单在会话里的 proposals/sources-*.json，未入库）：pages.json 新增可选字段 `sources`（只在英文页渲染成页尾 “Sources” 小节）：27→2026（Adobe 发布说明 “November 2026 (version 27.0)”、Adobe 员工 FAQ）、首页和三种方法页（Adobe 员工 FAQ、Adobe 帮助“导出 Final Cut Pro XML”）、saved-in-newer、damaged（Adobe 帮助“崩溃后恢复项目”、社区帖）、prproj-to-xml。Ableton 页和两个时间线页在句子旁加了官方链接（Ableton Help / 发布说明、Apple 使用手册、Adobe Learn）。
+  - 没用的弱出处：Productions 的 .prodset（只有挂在 editorsguild.com 的 Adobe PDF 写了）、DaVinci Resolve（只搜到非官方手册镜像）。Adobe “导出 XML” 帮助页只搜到 /sg/ 地区版网址，合并前再核实。
+  - **查出处时发现并在分支上改掉的事实问题**：① Ableton 页两处和转换报告里的 “freeze and flatten”：Live 12.2 起这个命令改名 Bounce Track in Place，改成两种说法都写；② “MIDI take lanes” 写在“Live 11 没有的东西”下面，但 Live 11 本来就有 take lanes，是本工具不带过去，已改写；③ xml-to-fcpxml FAQ “Final Cut Pro 10.4.1 and later” 找不到出处，去掉版本号；④ 三种方法页 “XML is the only portable option” 去掉 only（Resolve 也能导入 AAF、EDL）；⑤ 27→2026 FAQ “From version 27.0 Adobe calls the app just Premiere” 改成 “Adobe now calls…”（26.5 的发布说明已经只叫 Premiere）。
+  - 未改、待核实：damaged 页 “Users on Adobe Community report it after crashes, after moving or renaming the project folder”（agent 看的帖子里只见到 CC Libraries 和素材移动）；Productions “2020.1”（Adobe 博客只确认 2020-04-14，没写版本号）；Resolve 菜单写法 “File > Import > Timeline” 各版本不同。
+  - 待 Jiayi：Cloudflare 的 AI 爬虫开关（Chrome 里未登录）；Ableton “Tested in Live 11” 一句要她当时用的 Live 11 小版本号；①② 两处事实错误是否不等 01-04 先上线。
 

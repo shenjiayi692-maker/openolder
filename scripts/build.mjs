@@ -136,7 +136,7 @@ function render(p, l) {
     .replaceAll('{{home}}', home)
     .replace(/\{\{t\.(\w+)\}\}/g, (_, k) => (k === 'dropAria' ? esc(ui[k]) : escText(ui[k]).replace('{n}', CONVERSIONS_SHOWN.toLocaleString(l ? l.lang : 'en'))))
     .replaceAll('{{title}}', esc(fitTitle(p.title)))
-    .replace('{{body}}', body)
+    .replace('{{body}}', body + (p.sources && !l ? `\n  <section><h2>${esc(p.sourcesTitle || 'Sources')}</h2><ul>${p.sources.map(([claim, label, url]) => `<li>${esc(claim)}: <a href="${esc(url)}" rel="noopener">${esc(label)}</a></li>`).join('')}</ul></section>` : ''))
     .replace('{{video}}', video)
     .replaceAll('{{description}}', esc(p.description))
     .replace('{{canonical}}', url(slug))

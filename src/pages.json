@@ -48,6 +48,18 @@
           "Premiere Pro has no Save As Older Version command, and an older Premiere Pro will not open a newer project. Exporting a Final Cut Pro XML from the newer version is the usual workaround, but it needs the newer version and loses many effects and settings. This tool converts the .prproj file itself, so you only need the project file and the older Premiere Pro you want to open it in."
         ]
       }
+    ],
+    "sources": [
+      [
+        "Premiere Pro projects cannot be opened in an earlier version",
+        "Adobe Community FAQ by Adobe staff: How to open a Premiere Pro project in a previous version",
+        "https://community.adobe.com/t5/premiere-pro-discussions/faq-how-to-open-a-premiere-pro-project-in-a-previous-version/td-p/11091665"
+      ],
+      [
+        "File > Export > Final Cut Pro XML writes the Final Cut Pro 7 format",
+        "Adobe Help: Export a project as a Final Cut Pro XML file",
+        "https://helpx.adobe.com/sg/premiere/desktop/render-and-export/export-files/export-a-project-as-a-final-cut-pro-xml-file.html"
+      ]
     ]
   },
   {
@@ -72,7 +84,7 @@
     "faq": [
       [
         "Is Premiere 27 the same as Premiere Pro?",
-        "Yes. From version 27.0 Adobe calls the app just Premiere. Help > About shows the version number, for example 27.0."
+        "Yes. Adobe now calls the app just Premiere. Help > About shows the version number, for example 27.0."
       ],
       [
         "Has this been tested?",
@@ -111,7 +123,19 @@
         ]
       }
     ],
-    "updated": "2026-12-12"
+    "updated": "2026-12-12",
+    "sources": [
+      [
+        "Premiere 27.0 was released in November 2026",
+        "Adobe: Premiere release notes",
+        "https://helpx.adobe.com/premiere-pro/kb/fixed-issues.html"
+      ],
+      [
+        "Premiere Pro projects cannot be opened in an earlier version",
+        "Adobe Community FAQ by Adobe staff: How to open a Premiere Pro project in a previous version",
+        "https://community.adobe.com/t5/premiere-pro-discussions/faq-how-to-open-a-premiere-pro-project-in-a-previous-version/td-p/11091665"
+      ]
+    ]
   },
   {
     "slug": "premiere-2026-to-2025",
@@ -305,7 +329,14 @@
         ]
       }
     ],
-    "updated": "2026-12-18"
+    "updated": "2026-12-18",
+    "sources": [
+      [
+        "Premiere Pro projects cannot be opened in an earlier version",
+        "Adobe Community FAQ by Adobe staff: How to open a Premiere Pro project in a previous version",
+        "https://community.adobe.com/t5/premiere-pro-discussions/faq-how-to-open-a-premiere-pro-project-in-a-previous-version/td-p/11091665"
+      ]
+    ]
   },
   {
     "slug": "project-could-not-be-loaded-damaged",
@@ -366,7 +397,19 @@
         ]
       }
     ],
-    "updated": "2026-12-18"
+    "updated": "2026-12-18",
+    "sources": [
+      [
+        "The error message as users report it",
+        "Adobe Community thread with replies from Adobe staff",
+        "https://community.adobe.com/questions-729/project-could-not-be-loaded-it-may-be-damaged-or-contain-outdated-elements-1335089"
+      ],
+      [
+        "Where Premiere keeps Auto-Save copies",
+        "Adobe Help: Recover projects after a crash",
+        "https://helpx.adobe.com/premiere-pro-next/troubleshooting/application-crash/recover-projects-after-a-crash.html"
+      ]
+    ]
   },
   {
     "slug": "open-premiere-project-in-older-version",
@@ -469,7 +512,7 @@
           "You only have the project file: convert it with the tool above. It needs nothing installed and keeps the project as Premiere saved it.",
           "You have the newer Premiere Pro and only need one sequence: export it as Final Cut Pro XML and import that in the older version. Some effects and settings are lost.",
           "You convert projects every day on your own computer: a desktop tool such as prem-down adds a right-click menu.",
-          "The project must go to another editing app (such as DaVinci Resolve): XML is the only portable option."
+          "The project must go to another editing app (such as DaVinci Resolve): XML is the portable option."
         ]
       },
       {
@@ -479,7 +522,19 @@
         ]
       }
     ],
-    "updated": "2026-12-26"
+    "updated": "2026-12-26",
+    "sources": [
+      [
+        "Premiere Pro projects cannot be opened in an earlier version",
+        "Adobe Community FAQ by Adobe staff: How to open a Premiere Pro project in a previous version",
+        "https://community.adobe.com/t5/premiere-pro-discussions/faq-how-to-open-a-premiere-pro-project-in-a-previous-version/td-p/11091665"
+      ],
+      [
+        "File > Export > Final Cut Pro XML writes the Final Cut Pro 7 format",
+        "Adobe Help: Export a project as a Final Cut Pro XML file",
+        "https://helpx.adobe.com/sg/premiere/desktop/render-and-export/export-files/export-a-project-as-a-final-cut-pro-xml-file.html"
+      ]
+    ]
   },
   {
     "slug": "premiere-production-downgrade",
@@ -577,6 +632,13 @@
       }
     ],
     "xmlExtract": true,
-    "pill": "XML"
+    "pill": "XML",
+    "sources": [
+      [
+        "File > Export > Final Cut Pro XML writes the Final Cut Pro 7 format",
+        "Adobe Help: Export a project as a Final Cut Pro XML file",
+        "https://helpx.adobe.com/sg/premiere/desktop/render-and-export/export-files/export-a-project-as-a-final-cut-pro-xml-file.html"
+      ]
+    ]
   }
 ]
