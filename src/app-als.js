@@ -31,7 +31,7 @@
     if (r.midiTakes) lost.push(`${r.midiTakes} MIDI take lane(s)`);
     if (r.canDowngrade) {
       html += lost.length
-        ? `<p class="warnbox"><strong>Will be removed in Live 11:</strong> ${lost.map(esc).join('; ')}. Freeze and flatten those tracks in Live 12 first if you want to keep their sound.</p>`
+        ? `<p class="warnbox"><strong>Will be removed in Live 11:</strong> ${lost.map(esc).join('; ')}. Bounce those tracks to audio in Live 12 first (Bounce Track in Place, or Freeze and Flatten before Live 12.2) if you want to keep their sound.</p>`
         : '<p class="muted">No Live 12-only devices found.</p>';
     }
     $('#report').innerHTML = html;

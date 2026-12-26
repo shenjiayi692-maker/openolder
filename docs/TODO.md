@@ -429,4 +429,5 @@
   - **查出处时发现并在分支上改掉的事实问题**：① Ableton 页两处和转换报告里的 “freeze and flatten”：Live 12.2 起这个命令改名 Bounce Track in Place，改成两种说法都写；② “MIDI take lanes” 写在“Live 11 没有的东西”下面，但 Live 11 本来就有 take lanes，是本工具不带过去，已改写；③ xml-to-fcpxml FAQ “Final Cut Pro 10.4.1 and later” 找不到出处，去掉版本号；④ 三种方法页 “XML is the only portable option” 去掉 only（Resolve 也能导入 AAF、EDL）；⑤ 27→2026 FAQ “From version 27.0 Adobe calls the app just Premiere” 改成 “Adobe now calls…”（26.5 的发布说明已经只叫 Premiere）。
   - 未改、待核实：damaged 页 “Users on Adobe Community report it after crashes, after moving or renaming the project folder”（agent 看的帖子里只见到 CC Libraries 和素材移动）；Productions “2020.1”（Adobe 博客只确认 2020-04-14，没写版本号）；Resolve 菜单写法 “File > Import > Timeline” 各版本不同。
   - 待 Jiayi：Cloudflare 的 AI 爬虫开关（Chrome 里未登录）；Ableton “Tested in Live 11” 一句要她当时用的 Live 11 小版本号；①② 两处事实错误是否不等 01-04 先上线。
+- 12-26 Jiayi：Cloudflare “屏蔽 AI 爬虫”开关是关的（第 1 项全过）。同意先上线 Ableton 两处事实更正：已上线 = “freeze and flatten” 改为 Bounce Track in Place / 旧版 Freeze + Flatten（页面两处 + 转换报告一处，带 Ableton 官方两个链接），MIDI take lanes 改写为“Live 11 也有，本工具不保留多余的 take”。geo-prep 上其余改动仍等 01-04。
 
