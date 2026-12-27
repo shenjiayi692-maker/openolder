@@ -22,7 +22,7 @@ const rich = (s) => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>');
 const CONTENT_UPDATED = '2026-11-13';
 const ROBOTS = NOINDEX ? '<meta name="robots" content="noindex, nofollow">' : '';
 // Last real content change of the hand-written pages that have no entry in TOOLS (for the sitemap).
-const STATIC_UPDATED = { 'ableton-12-to-11': '2026-12-06', about: '2026-12-12', changelog: '2026-12-12' };
+const STATIC_UPDATED = { 'ableton-12-to-11': '2026-12-26', about: '2026-12-12', changelog: '2026-12-12' };
 // Usage proof shown under the converter ("1,500+ conversions since November 2026").
 // Source: D1 database "site-events", sum of convert_ok for openolder.com = 1,632 on 2026-12-12 (counting
 // started 2026-11-21). Rounded down on purpose. Raise it only after checking the real total again.
