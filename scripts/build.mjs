@@ -50,6 +50,17 @@ const TOOLS = [
   { slug: 'xml-to-fcpxml', name: 'Premiere XML to FCPXML', updated: '2026-12-01', about: 'convert a Premiere Pro XML export to .fcpxml for Final Cut Pro or DaVinci Resolve; keeps tracks, cuts and media links.' },
 ];
 
+// Groups for the footer (all English pages) and the related links at the bottom of the Premiere pages.
+const NAV = [
+  ['Premiere versions', [['premiere-27-to-2026', '27 to 2026'], ['premiere-2026-to-2025', '2026 to 2025'], ['premiere-2026-to-2024', '2026 to 2024'], ['premiere-2026-to-2023', '2026 to 2023 or older'], ['premiere-production-downgrade', 'Whole Productions']]],
+  ['Errors and guides', [['project-saved-in-newer-version', 'Saved in a newer version'], ['project-could-not-be-loaded-damaged', 'Project may be damaged'], ['open-premiere-project-in-older-version', 'Three ways to open it']]],
+  ['Other tools', [['prproj-to-xml', 'PRPROJ to XML'], ...TOOLS.map((t) => [t.slug, t.name]), ['ableton-12-to-11', 'Ableton Live 12 to 11']]],
+  ['OpenOlder', [['about', 'About'], ['changelog', 'Changelog'], ['licenses', 'Open-source licenses']]],
+];
+// tip: true adds the Ko-fi link. Never on the Ableton page (non-commercial licence).
+const footerNav = (tip) => `<div class="footer-nav">${NAV.map(([h, links]) => `<div><p class="footer-h">${esc(h)}</p>${links.map(([s, t]) => `<a href="/${s}/">${esc(t)}</a>`).join('')}${h === 'OpenOlder' && tip && TIP_URL ? `<a href="${TIP_URL}" target="_blank" rel="noopener">Support on Ko-fi</a>` : ''}</div>`).join('')}</div>`;
+const OLD_FOOTER = /<div class="footer-links">.*?<\/div>/;
+
 // Premiere pages from the template
 const pages = JSON.parse(fs.readFileSync(path.join(src, 'pages.json'), 'utf8'));
 const tpl = fs.readFileSync(path.join(src, 'template.html'), 'utf8');
@@ -98,8 +109,12 @@ function render(p, l) {
   const steps = p.steps.map((s) => `<li>${esc(s)}</li>`).join('');
   const related = (l
     ? [...Object.entries(l.pages).filter(([s]) => s !== p.slug).map(([s, o]) => [`/${locSlug(l, s)}/`, o.h1.replace(/"/g, '')]), ['/', ui.moreEnglish], ['/ableton-12-to-11/', 'Ableton Live 12 → 11']]
-    : [...pages.filter((o) => o.slug !== p.slug).map((o) => [o.slug ? `/${o.slug}/` : '/', o.h1.replace(/"/g, '')]), ...TOOLS.map((t) => [`/${t.slug}/`, t.name]), ['/ableton-12-to-11/', 'Ableton Live 12 to 11']])
-    .map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join('');
+    : []).map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join('');
+  // English pages: version pages and guides in groups; the other tools are in the strip, the home block and the footer.
+  const relatedHtml = l ? `<section><h2>${escText(ui.otherPages)}</h2><div class="linkgrid">${related}</div></section>`
+    : NAV.slice(0, 2).map(([h, links]) => `<section><h2>${esc(h)}</h2><div class="linkgrid">${[...(p.slug && h === 'Premiere versions' ? [['', 'Any version, back to CS4']] : []), ...links].filter(([x]) => x !== p.slug || !p.slug).map(([x]) => { const o = pages.find((q) => q.slug === x); return `<a href="${x ? `/${x}/` : '/'}">${esc(x ? o.h1.replace(/"/g, '') : 'Any version, back to CS4')}</a>`; }).join('')}</div></section>`).join('\n  ');
+  // Home page only: every tool with one line on what it does. The "More tools" menu item points here.
+  const toolBlock = p.slug || l ? '' : `<section id="more-tools"><h2>More free tools</h2><ul class="toolcards">${[['prproj-to-xml', 'PRPROJ to XML', "get Premiere's own project XML out of a .prproj file."], ...TOOLS.map((t) => [t.slug, t.name, t.about]), ['ableton-12-to-11', 'Ableton Live 12 to 11', 'see what is inside a Live set, and convert a Live 12 set so Live 11 can open it.']].map(([x, n, d]) => `<li><a href="/${x}/">${esc(n)}</a><span>${esc(d[0].toUpperCase() + d.slice(1))}</span></li>`).join('')}</ul></section>`;
   let compare = '';
   if (p.compare) {
     const [head, ...rows] = p.compare;
@@ -147,8 +162,10 @@ function render(p, l) {
     .replace('{{steps}}', steps)
     .replace('{{compare}}', compare)
     .replace('{{faq}}', faq)
-    .replace('{{related}}', related)
-    .replace('{{moretools}}', l ? '' : `<p class="moretools" id="more-tools">More free tools: ${[...TOOLS.map((t) => [`/${t.slug}/`, t.name]), ['/ableton-12-to-11/', 'Ableton Live 12 to 11']].map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join(' · ')}</p>`)
+    .replace('{{related}}', relatedHtml)
+    .replace('{{toolblock}}', toolBlock)
+    .replace('{{footernav}}', l ? `<div class="footer-links"><a href="/about/">${esc(ui.about)}</a><a href="/licenses/">${esc(ui.oss)}</a></div>` : footerNav(true))
+    .replace('{{moretools}}', l ? '' : `<p class="moretools">More free tools: ${[...TOOLS.map((t) => [`/${t.slug}/`, t.name]), ['/ableton-12-to-11/', 'Ableton Live 12 to 11']].map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join(' · ')}</p>`)
     .replace('{{config}}', JSON.stringify({ defaultTarget: p.defaultTarget, ...(p.xmlExtract ? { xmlExtract: true } : {}), ...(TIP_URL ? { tipUrl: TIP_URL } : {}) }))
     .replace('{{i18nscript}}', l ? `<script>window.OPENOLDER_I18N = ${JSON.stringify(l.app).replace(/</g, '\\u003c')};</script>` : '');
 }
@@ -171,6 +188,8 @@ const STATIC = ['licenses', 'ableton-12-to-11', 'about', 'changelog', ...TOOLS.m
 for (const slug of STATIC) {
   const p = path.join(dist, slug, 'index.html');
   let html = fs.readFileSync(p, 'utf8');
+  if (!OLD_FOOTER.test(html)) throw new Error(`footer links not found: ${slug}`);
+  html = html.replace(OLD_FOOTER, () => footerNav(false));
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'OpenOlder';
   const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
   const head = `${ROBOTS}<link rel="canonical" href="${url(slug)}">${og(title, desc, url(slug))}`;

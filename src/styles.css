@@ -166,3 +166,12 @@ a.video-play { text-decoration: none; box-sizing: border-box; }
   .trust { display: grid; justify-content: center; text-align: left; gap: 6px; }
   .moretools a { white-space: nowrap; }
 }
+/* grouped footer and the tool list on the home page (2026-12-27) */
+.footer-nav { display: grid; grid-template-columns: repeat(4, auto); gap: 14px 32px; font-size: .88rem; }
+.footer-nav a { display: block; color: var(--muted); padding: 3px 0; }
+.footer-h { margin: 0 0 4px; font-weight: 600; color: var(--fg); }
+.toolcards { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.toolcards li { background: var(--bg-soft); border-radius: var(--radius); padding: 12px 14px; font-size: .9rem; }
+.toolcards a { display: block; font-weight: 600; margin-bottom: 2px; }
+.toolcards span { color: var(--muted); }
+@media (max-width: 700px) { .footer-nav { grid-template-columns: 1fr 1fr; } }

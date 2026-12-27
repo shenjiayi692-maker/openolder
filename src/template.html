@@ -58,18 +58,19 @@
 <main class="wrap content">
   <section class="intro"><p>{{lead}}</p></section>
   {{video}}
+  {{toolblock}}
   {{body}}
   <section><h2>{{t.howTo}}</h2><ol class="steps">{{steps}}</ol></section>
   {{compare}}
   <section><h2>{{t.whyH2}}</h2>
     <p>{{t.whyP}}</p></section>
   <section><h2>{{t.faq}}</h2>{{faq}}</section>
-  <section><h2>{{t.otherPages}}</h2><div class="linkgrid">{{related}}</div></section>
+  {{related}}
 </main>
 
 <footer class="footer"><div class="wrap footer-in">
   <div><a class="brand" href="{{home}}"><img src="/favicon.svg" alt="" width="20" height="20">OpenOlder</a></div>
-  <div class="footer-links"><a href="/about/">{{t.about}}</a><a href="/licenses/">{{t.oss}}</a></div>
+  {{footernav}}
 </div><div class="wrap"><p class="small muted legal">{{t.legal}}</p></div></footer>
 <script>window.OPENOLDER_CONFIG = {{config}};</script>{{i18nscript}}
 <script src="/app.js" defer></script>
