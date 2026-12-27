@@ -183,3 +183,6 @@ a.video-play { text-decoration: none; box-sizing: border-box; }
 .facts dt { color: var(--muted); }
 .facts dd { margin: 0; }
 @media (max-width: 560px) { .facts dl div { grid-template-columns: 1fr; } }
+/* breadcrumb (2026-12-27) */
+.crumbs { font-size: .85rem; color: var(--muted); margin: 0 0 10px; }
+.crumbs a { color: var(--muted); }

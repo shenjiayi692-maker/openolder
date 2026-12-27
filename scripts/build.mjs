@@ -61,6 +61,11 @@ const NAV = [
 const footerNav = (tip) => `<div class="footer-nav">${NAV.map(([h, links]) => `<div><p class="footer-h">${esc(h)}</p>${links.map(([s, t]) => `<a href="/${s}/">${esc(t)}</a>`).join('')}${h === 'OpenOlder' && tip && TIP_URL ? `<a href="${TIP_URL}" target="_blank" rel="noopener">Support on Ko-fi</a>` : ''}</div>`).join('')}</div>`;
 const OLD_FOOTER = /<div class="footer-links">.*?<\/div>/;
 
+// Breadcrumb on English inner pages: Home > page, plus the matching structured data.
+const SHORT = Object.fromEntries(NAV.flatMap(([h, links]) => links.map(([s, t]) => [s, h === 'Premiere versions' && /^\d/.test(t) ? `Premiere ${t}` : t])));
+const crumbs = (slug) => `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">${esc(SHORT[slug])}</span></nav>`;
+const crumbsLd = (slug) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: url('') }, { '@type': 'ListItem', position: 2, name: SHORT[slug], item: url(slug) }] })}</script>`;
+
 // Premiere pages from the template
 const pages = JSON.parse(fs.readFileSync(path.join(src, 'pages.json'), 'utf8'));
 const tpl = fs.readFileSync(path.join(src, 'template.html'), 'utf8');
@@ -164,6 +169,8 @@ function render(p, l) {
     .replace('{{faq}}', faq)
     .replace('{{related}}', relatedHtml)
     .replace('{{toolblock}}', toolBlock)
+    .replace('{{crumbs}}', p.slug && !l ? crumbs(p.slug) : '')
+    .replace('</head>', p.slug && !l ? `${crumbsLd(p.slug)}\n</head>` : '</head>')
     .replace('{{facts}}', p.facts && !l ? `<section class="facts"><h2>At a glance</h2><dl>${p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>` : '')
     .replace('{{footernav}}', l ? `<div class="footer-links"><a href="/about/">${esc(ui.about)}</a><a href="/licenses/">${esc(ui.oss)}</a></div>` : footerNav(true))
     .replace('{{moretools}}', l ? '' : `<p class="moretools">More free tools: ${[...TOOLS.map((t) => [`/${t.slug}/`, t.name]), ['/ableton-12-to-11/', 'Ableton Live 12 to 11']].map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join(' · ')}</p>`)
@@ -190,7 +197,7 @@ for (const slug of STATIC) {
   const p = path.join(dist, slug, 'index.html');
   let html = fs.readFileSync(p, 'utf8');
   if (!OLD_FOOTER.test(html)) throw new Error(`footer links not found: ${slug}`);
-  html = html.replace(OLD_FOOTER, () => footerNav(false));
+  html = html.replace(OLD_FOOTER, () => footerNav(false)).replace('<h1', () => `${crumbs(slug)}<h1`).replace('</head>', () => `${crumbsLd(slug)}</head>`);
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'OpenOlder';
   const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
   const head = `${ROBOTS}<link rel="canonical" href="${url(slug)}">${og(title, desc, url(slug))}`;
