@@ -52,7 +52,7 @@
 
 | 来源 | 主题 | 状态 |
 |---|---|---|
-| 7 个日语教程（vook.vc、tourboxtech.com/jp、jpc-ltd、note.com/kokoshiridouga、studio-bouzu、eguweb、yamatomizu） | 日语降版本教程 | 已在 backlink-research 第 2 节 |
+| 7 个日语教程（vook.vc、tourboxtech.com/jp、jpc-ltd、note.com/kokoshiridouga、studio-bouzu、eguweb、yamatomizu） | 日语降版本教程 | 已在 backlink-research 第 2 节 ；12-28 逐个核实：studio-bouzu、yamatomizu 表单已填好；tourboxtech 页面无联系方式，不做；jpc-ltd 表单是客户询价用、必填电话，不做；note/kokoshiridouga（2023）只能登录 note 发私信，暂不做；eguweb 打不开；vook 有通用表单，但没看到工具链接，暂不做 |
 | note.com/fit_minnow1060/n/n8a6729707c61 | 日语「2026 降到 2025」，"premiere pro 2026 to 2025" 美国第 7 | 12-28 排除：同行，只推自己的转换器（fascomlife.com），没有留言区 |
 | bbuning.fr/ressources、theavcoach.com/premiere-tips | 法语资源页、英语技巧页 | 已在 backlink-research |
 | musicelectronic.co.uk “Loading projects into an older version of Ableton Live” | Ableton 旧版本打开 | 新增，给作者写信 |
