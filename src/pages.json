@@ -135,6 +135,24 @@
         "Adobe Community FAQ by Adobe staff: How to open a Premiere Pro project in a previous version",
         "https://community.adobe.com/t5/premiere-pro-discussions/faq-how-to-open-a-premiere-pro-project-in-a-previous-version/td-p/11091665"
       ]
+    ],
+    "facts": [
+      [
+        "Project version",
+        "46 (Premiere 27) to 45 (Premiere Pro 2026)"
+      ],
+      [
+        "What the tool changes",
+        "The version number only. Both releases write the same compact format."
+      ],
+      [
+        "What you can lose",
+        "Features that only exist in 27.x"
+      ],
+      [
+        "Tested",
+        "November 22, 2026, in real Premiere: 27 to 2026"
+      ]
     ]
   },
   {
@@ -184,7 +202,25 @@
         ]
       }
     ],
-    "updated": "2026-12-26"
+    "updated": "2026-12-26",
+    "facts": [
+      [
+        "Project version",
+        "45 (Premiere Pro 2026) to 43 (Premiere Pro 2025)"
+      ],
+      [
+        "What the tool changes",
+        "The version number, and it puts back the fields 2026 leaves out. Without them 2025 says the project is damaged."
+      ],
+      [
+        "What you can lose",
+        "Features that only exist in 2026"
+      ],
+      [
+        "Tested",
+        "November 4, 2026, in real Premiere: 2026 to 2025"
+      ]
+    ]
   },
   {
     "slug": "premiere-2026-to-2024",

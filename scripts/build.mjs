@@ -164,6 +164,7 @@ function render(p, l) {
     .replace('{{faq}}', faq)
     .replace('{{related}}', relatedHtml)
     .replace('{{toolblock}}', toolBlock)
+    .replace('{{facts}}', p.facts && !l ? `<section class="facts"><h2>At a glance</h2><dl>${p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl></section>` : '')
     .replace('{{footernav}}', l ? `<div class="footer-links"><a href="/about/">${esc(ui.about)}</a><a href="/licenses/">${esc(ui.oss)}</a></div>` : footerNav(true))
     .replace('{{moretools}}', l ? '' : `<p class="moretools">More free tools: ${[...TOOLS.map((t) => [`/${t.slug}/`, t.name]), ['/ableton-12-to-11/', 'Ableton Live 12 to 11']].map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join(' · ')}</p>`)
     .replace('{{config}}', JSON.stringify({ defaultTarget: p.defaultTarget, ...(p.xmlExtract ? { xmlExtract: true } : {}), ...(TIP_URL ? { tipUrl: TIP_URL } : {}) }))
