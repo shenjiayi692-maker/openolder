@@ -63,8 +63,10 @@ const OLD_FOOTER = /<div class="footer-links">.*?<\/div>/;
 
 // Breadcrumb on English inner pages: Home > page, plus the matching structured data.
 const SHORT = Object.fromEntries(NAV.flatMap(([h, links]) => links.map(([s, t]) => [s, h === 'Premiere versions' && /^\d/.test(t) ? `Premiere ${t}` : t])));
-const crumbs = (slug) => `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">›</span> <span aria-current="page">${esc(SHORT[slug])}</span></nav>`;
-const crumbsLd = (slug) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: url('') }, { '@type': 'ListItem', position: 2, name: SHORT[slug], item: url(slug) }] })}</script>`;
+// The Premiere pages name the home page by what it is; other pages say Home.
+const rootName = (slug) => (pages.some((q) => q.slug === slug) ? 'Premiere Pro downgrader' : 'Home');
+const crumbs = (slug) => `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">${rootName(slug)}</a> <span aria-hidden="true">›</span> <span aria-current="page">${esc(SHORT[slug])}</span></nav>`;
+const crumbsLd = (slug) => `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: rootName(slug), item: url('') }, { '@type': 'ListItem', position: 2, name: SHORT[slug], item: url(slug) }] })}</script>`;
 
 // Premiere pages from the template
 const pages = JSON.parse(fs.readFileSync(path.join(src, 'pages.json'), 'utf8'));
@@ -117,7 +119,7 @@ function render(p, l) {
     : []).map(([href, t]) => `<a href="${href}">${esc(t)}</a>`).join('');
   // English pages: version pages and guides in groups; the other tools are in the strip, the home block and the footer.
   const relatedHtml = l ? `<section><h2>${escText(ui.otherPages)}</h2><div class="linkgrid">${related}</div></section>`
-    : NAV.slice(0, 2).map(([h, links]) => `<section><h2>${esc(h)}</h2><div class="linkgrid">${[...(p.slug && h === 'Premiere versions' ? [['', 'Any version, back to CS4']] : []), ...links].filter(([x]) => x !== p.slug || !p.slug).map(([x]) => { const o = pages.find((q) => q.slug === x); return `<a href="${x ? `/${x}/` : '/'}">${esc(x ? o.h1.replace(/"/g, '') : 'Any version, back to CS4')}</a>`; }).join('')}</div></section>`).join('\n  ');
+    : NAV.slice(0, 2).map(([h, links]) => `<section><h2>${esc(h)}</h2><div class="linkgrid">${[...(p.slug && h === 'Premiere versions' ? [['', 'Premiere Pro downgrader: any version, back to CS4']] : []), ...links].filter(([x]) => x !== p.slug || !p.slug).map(([x]) => { const o = pages.find((q) => q.slug === x); return `<a href="${x ? `/${x}/` : '/'}">${esc(x ? o.h1.replace(/"/g, '') : 'Premiere Pro downgrader: any version, back to CS4')}</a>`; }).join('')}</div></section>`).join('\n  ');
   // Home page only: every tool with one line on what it does. The "More tools" menu item points here.
   const toolBlock = p.slug || l ? '' : `<section id="more-tools"><h2>More free tools</h2><ul class="toolcards">${[['prproj-to-xml', 'PRPROJ to XML', "get Premiere's own project XML out of a .prproj file."], ...TOOLS.map((t) => [t.slug, t.name, t.about]), ['ableton-12-to-11', 'Ableton Live 12 to 11', 'see what is inside a Live set, and convert a Live 12 set so Live 11 can open it.']].map(([x, n, d]) => `<li><a href="/${x}/">${esc(n)}</a><span>${esc(d[0].toUpperCase() + d.slice(1))}</span></li>`).join('')}</ul></section>`;
   let compare = '';
