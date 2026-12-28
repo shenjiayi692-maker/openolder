@@ -2,6 +2,7 @@
 // SITE_URL sets canonical links and the sitemap (default https://openolder.pages.dev).
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { RELEASES } from '../src/lib/prproj.js';
 
@@ -165,6 +166,21 @@ for (const p of pages) {
     fs.writeFileSync(path.join(dist, s, 'index.html'), render({ ...p, ...l.pages[p.slug] }, l));
     translated.push({ slug: s, en: p.slug, updated: l.pages[p.slug].updated });
   }
+}
+
+// The Resolve test page changes often and browsers keep .js files for hours, so its scripts carry a content hash:
+// page -> app-drp.js?v= -> worker-drp.js?v= -> lib/drp.js?v=. One hash covers all of them.
+{
+  const files = ['app-drp.js', 'worker-drp.js', 'lib/drp.js'].map((f) => path.join(dist, f));
+  const v = createHash('sha256').update(files.map((f) => fs.readFileSync(f, 'utf8')).join('')).digest('hex').slice(0, 10);
+  const swap = (f, from) => {
+    const s = fs.readFileSync(f, 'utf8');
+    if (!s.includes(from)) throw new Error(`${from} not found in ${f}`);
+    fs.writeFileSync(f, s.replace(from, `${from}?v=${v}`));
+  };
+  swap(path.join(dist, 'davinci-resolve-downgrade/index.html'), '/app-drp.js');
+  swap(files[0], '/worker-drp.js');
+  swap(files[1], './lib/drp.js');
 }
 
 // hand-written pages: add robots, canonical and share-preview tags
