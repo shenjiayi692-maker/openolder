@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--ROBOTS-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open DaVinci Resolve 21 Projects in Resolve 20 or 19 | OpenOlder</title>
+<meta name="description" content="Convert a DaVinci Resolve 21 or 20 project (.drp) in your browser so Resolve 20 or 19 can import it, with a list of what was converted. Nothing uploaded.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+  <a class="brand" href="/"><img src="/favicon.svg" alt="" width="22" height="22">OpenOlder</a>
+  <nav class="topnav"><a href="/">Premiere Pro</a><a href="/#more-tools">More tools</a><a href="/ableton-12-to-11/">Ableton Live</a></nav>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <p class="warnbox" style="margin-bottom:28px"><strong>Test version.</strong> Converted projects have not been checked in real Resolve 20 or 19 yet. Use a test project, not real work. 测试版：转换结果还没在真的 Resolve 里验证过，请只用测试工程。</p>
+  <h1>Open a DaVinci Resolve 21 project in Resolve 20 or 19</h1>
+  <p class="subtitle">Resolve says a newer version is needed to import this project? Convert the exported .drp here and import the copy.</p>
+  <div class="tool">
+    <div class="convert-row"><span class="pill">.drp from 21 or 20</span><span class="arrow" aria-hidden="true">→</span><span class="pill">.drp for 20 or 19</span></div>
+    <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a .drp file">
+      <span class="btn-choose">Choose project</span>
+      <span class="drop-hint">or drop a .drp file here</span>
+      <span class="drop-meta">Your original is not changed. A new copy is downloaded. Media files are not needed.</span>
+      <input id="file" type="file" accept=".drp" hidden>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite"></p>
+    <div id="result" hidden>
+      <div id="report"></div>
+      <div class="actions" id="targets"></div>
+      <div id="done"></div>
+    </div>
+  </div>
+  <ul class="trust"><li>Files stay on your device</li><li>No sign-up</li><li>Free</li></ul>
+</div></section>
+
+<main class="wrap content">
+  <section>
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li>In the newer Resolve, open the Project Manager, right-click the project and choose Export Project. You get a .drp file.</li>
+      <li>Choose or drop the .drp file here, then pick the Resolve version that has to open it.</li>
+      <li>In the older Resolve, open the Project Manager, right-click an empty area, choose Import Project and pick the converted copy. Relink the media if Resolve shows it as offline.</li>
+    </ol>
+  </section>
+  <section>
+    <h2>What is converted</h2>
+    <ul>
+      <li>The project version number that Resolve checks on import.</li>
+      <li>Timeline and clip markers, rewritten in the older layout with their colours, names and notes.</li>
+      <li>Speed changes. Constant speeds and straight ramps keep their exact values; eased ramps are rebuilt from short straight pieces.</li>
+    </ul>
+    <p>Grades, titles, subtitles and Fusion compositions are copied unchanged. Effects that only exist in the newer Resolve will not work in the older one.</p>
+  </section>
+</main>
+
+<footer class="footer"><div class="wrap footer-in">
+  <div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="20" height="20">OpenOlder</a></div>
+  <div class="footer-links"><a href="/about/">About</a><a href="/licenses/">Open-source licenses</a></div>
+</div><div class="wrap"><p class="small muted legal">OpenOlder is an independent tool, not affiliated with or endorsed by Blackmagic Design. DaVinci Resolve is a trademark of Blackmagic Design.</p></div></footer>
+<script src="/app-drp.js" defer></script>
+</body>
+</html>
