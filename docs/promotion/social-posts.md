@@ -18,7 +18,7 @@
 4. 同一篇帖子**不要同时发到多个版**（会被当成刷屏）。先发 r/premiere，隔一两周再考虑别的版。
 5. 发完后 2～3 小时内认真回复评论，被批评也礼貌回应。
 6. 最好你的 Reddit 账号平时也正常参与（回答别人的剪辑问题），不是只发推广。
-7. 所有帖子都**不要**提 Ableton，**不要**说支持 Premiere 27.0。
+7. 所有帖子都**不要**提 Ableton，可以说支持 Premiere 27（11-22 真机验证过 27 → 2026）。
 
 ---
 
@@ -53,8 +53,8 @@
 > **Limits (please read):**
 > - Anything that only exists in the newer version (Object Mask, the new type tools) won't appear in the older one.
 > - Only the project is converted, not media; relink if asked.
-> - **Premiere 27.0 projects are not supported yet.**
-> - I've tested 2026 to 2025 in real Premiere on my own projects. Other combinations are less tested, so keep your original and check the timeline.
+> - Premiere 27 projects work too: 27 to 2026 is a separate page, https://openolder.com/premiere-27-to-2026/
+> - I've tested 2026 to 2025 and 27 to 2026 in real Premiere on my own projects. Other combinations are less tested, so keep your original and check the timeline.
 >
 > FCP XML is still the official route and works for simple cuts; I wrote a comparison here: https://openolder.com/premiere-xml-vs-project-downgrade/
 >
@@ -117,3 +117,15 @@ Post from your own account; good instances/hashtags for editors: #VideoEditing #
 > Not affiliated with Adobe.
 >
 > #VideoEditing #PostProduction #PremierePro #IndieDev
+
+---
+
+## 6. r/premiere 老帖回复：Premiere 27 项目降到 2026（2026-12-28）
+
+- **帖子：** reddit.com/r/premiere/comments/1xzavf1 （仓库记录："27 to 26" 谷歌第 1）。Claude 打不开 Reddit，帖子内容、能不能回、版规都要 Jiayi 先看。
+- **先看三件事：** 帖子没锁；没有人已经贴过 openolder；版规允许贴自己的工具。有一条不满足就不发。
+- **两个老帖只回这一个。** 1rhutvi 等这条没被删、过一周以后再说。
+
+> If you still have 27 installed, the official way is to select the sequence and use File > Export > Final Cut Pro XML, then import that into 2026. Fine for cuts, but many effects and transitions can get lost.
+>
+> If you need the actual project, 27 keeps the same file layout as 2026, so lowering the project version inside the file is enough. I made a free page that does it in the browser, nothing gets uploaded: https://openolder.com/premiere-27-to-2026/ (disclosure: it's my tool). You get a new copy, so keep the original. Anything that only exists in 27 won't show up in 2026.
