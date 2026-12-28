@@ -66,7 +66,7 @@ nav-prep 建在 geo-prep 上面，要按先后上。
 
 | 日期 | 上了什么 |
 |---|---|
-| 12-28 | 测试页 /davinci-resolve-downgrade/（Resolve 21/20 → 20/19；不收录、没有入口）；许可证页加 fzstd |
+| 12-28 | 测试页 /davinci-resolve-downgrade/（Resolve 21/20 → 20/19；不收录、没有入口；带反馈框）；许可证页加 fzstd |
 | 12-26 | Ableton 页两处事实更正（Bounce Track in Place、MIDI take lanes） |
 | 12-24 | 时间线转换器：结果为空时说明原因和办法（嵌套序列、多机位、字幕） |
 | 12-19 | 手机排版；favicon.ico；/pricing 和 /converters 跳到首页 |

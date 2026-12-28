@@ -8,6 +8,15 @@
 <meta name="description" content="Convert a DaVinci Resolve 21 or 20 project (.drp) in your browser so Resolve 20 or 19 can import it, with a list of what was converted. Nothing uploaded.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
+<style>
+.fb { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; box-sizing: border-box; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--fg); padding: 22px; }
+.fb::backdrop { background: rgba(0,0,0,.5); }
+.fb h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.fb label { display: block; margin: 12px 0 0; font-size: .92rem; }
+.fb select, .fb textarea, .fb input { display: block; width: 100%; box-sizing: border-box; margin-top: 6px; padding: 9px 10px; font: inherit; font-size: 16px; color: var(--fg); background: var(--bg-soft); border: 1px solid var(--line); border-radius: 8px; }
+.fb details { margin-top: 12px; font-size: .88rem; } .fb pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
+.fb-hp { position: absolute; left: -9999px; }
+</style>
 </head>
 <body>
 <header class="topbar"><div class="wrap topbar-in">
@@ -34,6 +43,7 @@
       <div id="done"></div>
     </div>
   </div>
+  <p class="small" style="text-align:center;margin-top:14px"><button type="button" class="link" data-feedback>Something wrong? Tell us · 遇到问题？告诉我们</button></p>
   <ul class="trust"><li>Files stay on your device</li><li>No sign-up</li><li>Free</li></ul>
 </div></section>
 
@@ -61,6 +71,30 @@
   <div><a class="brand" href="/"><img src="/favicon.svg" alt="" width="20" height="20">OpenOlder</a></div>
   <div class="footer-links"><a href="/about/">About</a><a href="/licenses/">Open-source licenses</a></div>
 </div><div class="wrap"><p class="small muted legal">OpenOlder is an independent tool, not affiliated with or endorsed by Blackmagic Design. DaVinci Resolve is a trademark of Blackmagic Design.</p></div></footer>
+<dialog id="fb" class="fb" aria-labelledby="fb-h">
+  <form id="fb-form" novalidate>
+    <h2 id="fb-h">What happened? <span class="muted">遇到了什么问题？</span></h2>
+    <label>Problem 问题类型
+      <select name="kind">
+        <option value="">Choose one 请选择</option>
+        <option value="wont_open">Resolve won't import or open the converted project 旧版打不开</option>
+        <option value="crash">Resolve crashed 软件闪退</option>
+        <option value="missing">It opened, but something is missing or wrong 打开了，但少了东西或不对</option>
+        <option value="convert_error">This page showed an error 网页报错</option>
+        <option value="works">It worked 能正常打开</option>
+        <option value="other">Something else 其他</option>
+      </select></label>
+    <label>Details 具体情况
+      <textarea name="message" rows="5" maxlength="4000" placeholder="Which Resolve version did you open it in? What did it say? 用哪个版本打开的？提示了什么？"></textarea></label>
+    <label>Email, if you want a reply 邮箱（想收到回复就填）
+      <input name="email" type="email" maxlength="254" autocomplete="email"></label>
+    <div class="fb-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+    <details><summary>Also sent with your message 一起发送的信息</summary><pre id="fb-ctx"></pre></details>
+    <p class="small muted">Your project file is not sent. We keep your message and email only to fix the problem and answer you. 不会发送你的工程文件。</p>
+    <p id="fb-status" class="status" role="status" aria-live="polite"></p>
+    <div class="actions"><button type="submit" class="btn-primary">Send 发送</button><button type="button" class="link" id="fb-close">Close 关闭</button></div>
+  </form>
+</dialog>
 <script src="/app-drp.js" defer></script>
 </body>
 </html>

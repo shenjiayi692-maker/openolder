@@ -3,11 +3,12 @@
   const $ = (s) => document.querySelector(s);
   const drop = $('#drop'), input = $('#file'), status = $('#status'), panel = $('#result');
   const worker = new Worker('/worker-drp.js', { type: 'module' });
-  let reqId = 0; const pending = new Map(); let current = null;
+  let reqId = 0; const pending = new Map(); let current = null; let context = {};
   worker.onmessage = (e) => { const p = pending.get(e.data.id); if (!p) return; pending.delete(e.data.id); e.data.ok ? p.resolve(e.data.result) : p.reject(Object.assign(new Error(e.data.error), { code: e.data.code })); };
   worker.onerror = () => { for (const p of pending.values()) p.reject(new Error('This browser could not run the converter. Please try an up-to-date Chrome, Edge, Firefox or Safari.')); pending.clear(); };
   const call = (payload) => new Promise((resolve, reject) => { const id = ++reqId; pending.set(id, { resolve, reject }); worker.postMessage({ id, payload }); });
-  const setStatus = (m, k) => { status.textContent = m; status.className = 'status ' + (k || ''); };
+  const FB_BUTTON = '<button type="button" class="link" data-feedback>Report this problem · 反馈这个问题</button>';
+  const setStatus = (m, k) => { status.textContent = m; status.className = 'status ' + (k || ''); if (k === 'error') { context.error = m; status.insertAdjacentHTML('beforeend', ' ' + FB_BUTTON); } };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const table = (rows) => `<table class="spec"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
   const list = (a) => (a.length ? `<ul>${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '');
@@ -32,7 +33,7 @@
   }
 
   async function convert(target) {
-    const { file } = current;
+    const { file } = current; context.target = `Resolve ${target}`; delete context.error; delete context.report;
     $('#done').innerHTML = ''; setStatus(`Converting for Resolve ${target}…`, 'busy');
     try {
       const { bytes, report } = await call({ file, target });
@@ -40,17 +41,18 @@
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' })); a.download = name;
       document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
       setStatus(`Downloaded ${name}`, 'ok');
-      $('#done').innerHTML = `<h3>Conversion report: Resolve ${esc(report.source.release)} to ${target}</h3>${reportHtml(report)}`;
+      context.report = { ...report.contents, converted: report.converted, removed: report.removed, notConverted: report.notConverted, check: report.check };
+      $('#done').innerHTML = `<h3>Conversion report: Resolve ${esc(report.source.release)} to ${target}</h3>${reportHtml(report)}<p>Did it open in Resolve ${target}? If not, or if something is missing: ${FB_BUTTON}</p>`;
     } catch (err) { setStatus(err.message, 'error'); }
   }
 
   async function handle(file) {
     if (!file) return;
-    panel.hidden = true; $('#done').innerHTML = '';
+    panel.hidden = true; $('#done').innerHTML = ''; context = {};
     if (!/\.drp$/i.test(file.name)) return setStatus('Please choose a DaVinci Resolve project export (.drp).', 'error');
     setStatus(`Reading ${file.name}…`, 'busy');
     try {
-      const r = await call({ file }); current = { file };
+      const r = await call({ file }); current = { file }; context.savedWith = `Resolve ${r.app} (format ${r.version})`; context.size = `${Math.max(1, Math.round(file.size / 1024))} KB`;
       $('#report').innerHTML = table([['File', esc(file.name)], ['Saved with', `DaVinci Resolve ${esc(r.app)} <span class="muted">(project format ${r.version})</span>`]]);
       const targets = [[20, 15], [19, 14]].filter(([, f]) => f < r.version);
       $('#targets').innerHTML = !r.release ? '<p class="warnbox">This project was saved by a Resolve version this tool does not know yet.</p>'
@@ -66,4 +68,29 @@
   ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('over'); }));
   ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove('over'); }));
   drop.addEventListener('drop', (e) => handle(e.dataTransfer.files[0]));
+
+  // Feedback box: sends the message to /api/feedback (functions/api/feedback.js). The file name and the file are never included.
+  const fb = $('#fb'), form = $('#fb-form'), fbStatus = $('#fb-status'), send = form.querySelector('[type=submit]');
+  const say = (m, k) => { fbStatus.textContent = m; fbStatus.className = 'status ' + (k || ''); };
+  const contextText = () => [`Browser: ${navigator.userAgent}`, ...Object.entries(context).map(([k, v]) => `${k}: ${typeof v === 'string' ? v : JSON.stringify(v)}`)].join('\n');
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('[data-feedback]')) return;
+    if (context.error && !form.kind.value) form.kind.value = 'convert_error';
+    $('#fb-ctx').textContent = contextText(); say(''); send.disabled = false; fb.showModal();
+  });
+  $('#fb-close').addEventListener('click', () => fb.close());
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!form.kind.value) return say('Please choose the kind of problem. 请选择问题类型。', 'error');
+    if (!form.message.value.trim() && form.kind.value !== 'works') return say('Please write a few words about what happened. 请写几个字说明情况。', 'error');
+    if (!form.email.checkValidity()) return say('Please check the email address, or leave it empty. 请检查邮箱，或者留空。', 'error');
+    send.disabled = true; say('Sending… 正在发送…', 'busy');
+    try {
+      const r = await fetch('/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ page: location.pathname, kind: form.kind.value, message: form.message.value, email: form.email.value, website: form.website.value, context: contextText() }) });
+      if (!r.ok) throw new Error(String(r.status));
+      form.reset(); say('Sent. Thank you! 已发送，谢谢！', 'ok');
+    } catch (_) {
+      send.disabled = false; say('It could not be sent. Please try again, or email hello@openolder.com. 没有发送成功，请再试一次，或发邮件到 hello@openolder.com。', 'error');
+    }
+  });
 })();

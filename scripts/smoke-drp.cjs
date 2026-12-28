@@ -24,11 +24,23 @@ const fx = (n) => path.resolve(__dirname, '../test/fixtures', n);
       ok(inspectDrp(new Uint8Array(fs.readFileSync(await d.path()))).release === String(t), `${name}: file is in the ${t} format`);
     }
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: no sideways scroll`);
+    // feedback box (the endpoint is faked here; functions/api/feedback.js has its own tests)
+    let sent = null; let answer = 201;
+    await p.route('**/api/feedback', (r) => { sent = r.request().postDataJSON(); return r.fulfill({ status: answer, body: '' }); });
+    await p.click('#done [data-feedback]');
+    ok(/fixture_marker/.test(await p.textContent('#fb-ctx')) === false && /format 17/.test(await p.textContent('#fb-ctx')) && /Resolve 19/.test(await p.textContent('#fb-ctx')), `${name}: versions included, file name not`);
+    await p.click('#fb [type=submit]'); ok(/choose the kind/.test(await p.textContent('#fb-status')) && !sent, `${name}: kind is required`);
+    await p.selectOption('#fb select', 'crash'); await p.fill('#fb textarea', '打开就闪退');
+    if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}_fb_${name}.png` });
+    answer = 500; await p.click('#fb [type=submit]'); await p.waitForFunction(() => /could not be sent/.test(document.querySelector('#fb-status').textContent)); ok(await p.inputValue('#fb textarea') === '打开就闪退', `${name}: a failed send keeps the text`);
+    answer = 201; await p.click('#fb [type=submit]'); await p.waitForFunction(() => /Sent/.test(document.querySelector('#fb-status').textContent)); ok(sent.kind === 'crash' && sent.message === '打开就闪退' && /davinci/.test(sent.page), `${name}: feedback sent`);
+    await p.click('#fb-close'); ok(!(await p.isVisible('#fb')), `${name}: box closes`);
     if (process.env.SHOT) await p.screenshot({ path: `${process.env.SHOT}_${name}.png`, fullPage: true });
     await p.setInputFiles('#file', fx('drp/media-clip-r19.drp'));
     await p.waitForFunction(() => /already in the Resolve 19 format/.test(document.querySelector('#targets').textContent)); ok(true, `${name}: a 19 project is recognised`);
     await p.setInputFiles('#file', fx('fixture_ppro27.prproj'));
     ok(/choose a DaVinci Resolve/.test(await p.textContent('#status')), `${name}: wrong file type`);
+    await p.click('#status [data-feedback]'); ok(await p.inputValue('#fb select') === 'convert_error' && /choose a DaVinci/.test(await p.textContent('#fb-ctx')), `${name}: an error message is attached`);
   }
   await b.close(); server.close(); console.log('failures:', fail); process.exit(fail ? 1 : 0);
 })();
