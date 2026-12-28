@@ -476,6 +476,6 @@
 - 状态：12-28 原型和测试页做好；Jiayi 当天决定直接放到正式网址上找人测（不用分支预览）。已上线 https://openolder.com/davinci-resolve-downgrade/ ：noindex、不在站点地图、站内没有链接、不计入统计、页面写明测试版。原有页面除许可证页外没有变化。**真机闸门还没过**。细节见 `docs/research/drp-prototype.md`。
 - 通过标准（A 线定）：一个含标记、变速、调色、字幕的真实 21 工程，转成 20 和 19 后都能打开，丢了什么能在报告里列清。做不到就停。
 - 等测试：Jiayi 请别人在网页里实测。装了 21 的人做测试工程、在网页里转成 20 和 19，再由装了 20 和 19 的人打开核对；原 .drp 和截图发回来给 Claude 查。闸门过了再去掉 noindex、排进上线顺序；没过就撤下测试页。
-- 反馈框（12-28，Jiayi 要的）：页面上“遇到问题？告诉我们”，网页报错和转换报告旁边也有。内容存进 D1 的 `feedback` 表（functions/api/feedback.js；不含工程文件和文件名）。查看：`SELECT * FROM feedback WHERE site='openolder.com' AND status='new' ORDER BY id`；处理完把 status 改成 done。每 6 小时的网站检查会把新反馈通知给她。以后要给别的页面用，把页面名加进 feedback.js 的 PAGES。
+- 反馈框（12-28，Jiayi 要的）：页面上“遇到问题？告诉我们”，网页报错和转换报告旁边也有。内容存进 D1 的 `feedback` 表（functions/api/feedback.js；不含工程文件和文件名）。查看：`SELECT * FROM feedback WHERE site='openolder.com' AND status='new' ORDER BY id`；处理完把 status 改成 done。自动通知还没接上：要在“网站异常报警（每 6 小时）”那个定时任务里加一步查新反馈，等 Jiayi 同意。12-28 线上自测过一条（id 1，已标 done）。脚本网址带内容哈希，改了就立刻换新。以后要给别的页面用，把页面名加进 feedback.js 的 PAGES。
 - 收费：先不定。闸门过了、并看到有人用再定；Premiere 降级和 Ableton 页继续免费。
 - 日期：2026-12-28
