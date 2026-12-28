@@ -23,7 +23,7 @@
 | /premiere-27-to-2026/、/premiere-2026-to-2025/ | nav-prep 2/3 | 接在 1/3 后面 | “At a glance” 小框：工程版本号、改了什么、可能丢什么、真机测试日期 |
 | 英文内页 | nav-prep 3/3 | 接在 2/3 后面 | 面包屑和对应的结构化数据 |
 | /ableton-13-to-12/（新页） | live13-prep | 没定，缺真实的 Live 13 工程；1-29 查一次 | 转换器和草稿页。版本号是占位值，没在真 Live 12 里打开过，**不能直接上** |
-| DaVinci Resolve 工程（.drp）降级，21/20 → 20/19（测试页 /davinci-resolve-downgrade/ 已做好） | drp-prep | 没定，**真机闸门没过不上**；不占 1 月已排的上线顺序 | 改版本号、标记、直线和缓动变速、定格，附转换报告。没在真 Resolve 里打开过；片段均衡器转 19 可能崩溃，还没处理。记录在该分支 docs/research/drp-prototype.md |
+| DaVinci Resolve 工程（.drp）降级的**正式发布** | 测试页已在线上：/davinci-resolve-downgrade/ | 没定，**真机闸门没过不正式发布**；不占 1 月已排的上线顺序 | 12-28 起测试页可用，但不让搜索引擎收录、站内没有链接、页面写明是测试版。正式发布 = 去掉 noindex 和提示框、加进站点地图和内链。片段均衡器转 19 可能崩溃，还没处理。记录在 docs/research/drp-prototype.md |
 
 nav-prep 建在 geo-prep 上面，要按先后上。
 
@@ -66,6 +66,7 @@ nav-prep 建在 geo-prep 上面，要按先后上。
 
 | 日期 | 上了什么 |
 |---|---|
+| 12-28 | 测试页 /davinci-resolve-downgrade/（Resolve 21/20 → 20/19；不收录、没有入口）；许可证页加 fzstd |
 | 12-26 | Ableton 页两处事实更正（Bounce Track in Place、MIDI take lanes） |
 | 12-24 | 时间线转换器：结果为空时说明原因和办法（嵌套序列、多机位、字幕） |
 | 12-19 | 手机排版；favicon.ico；/pricing 和 /converters 跳到首页 |

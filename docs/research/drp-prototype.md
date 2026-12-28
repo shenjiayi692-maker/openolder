@@ -1,6 +1,6 @@
 # DaVinci Resolve 工程（.drp）降级：原型记录（2026-12-28）
 
-来源：A 线 12-28 转来。范围：21/20 → 20/19，只做原型，不上线。分支 `drp-prep`。
+来源：A 线 12-28 转来。范围：21/20 → 20/19。12-28 起有一个不收录、没有入口的测试页 /davinci-resolve-downgrade/，正式发布等真机闸门。
 代码：`src/lib/drp.js`（自己写的），命令行 `scripts/drp-prototype.mjs`，测试 `test/drp.test.mjs`。
 
 ## 结论
@@ -31,7 +31,7 @@
 
 ## 许可
 - 格式事实和测试样例来自 MIT 仓库（davinci-resolve-mcp、drpkit、drp-inspect），署名见 `test/fixtures/NOTICE.md`。
-- 用到 fzstd（MIT）。上线时要补进许可证页。
+- 用到 fzstd（MIT）。许可证页已补。
 - 没用的：sqsolve（AGPL）、DRP-Toolkit（GPL）、ai-agent-resolve 和 drpEditor（没有许可证）。
 
 ## 对手（12-28 网页核对）

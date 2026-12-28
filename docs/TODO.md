@@ -473,8 +473,8 @@
 - 决定：不改页面。用 01-04～10 和 01-11～17 两周对比 12-14～20（ChatGPT 609 次、转换 783 次）。Trends 回来了而 ChatGPT 仍低于约 480 次，就按被分流处理：无痕窗口问真实问题，看推荐了谁，再上 geo-prep 剩下的改动。01-12 的定时检查顺带看第一周。
 
 ### 18. DaVinci Resolve 工程降级（A 线 12-28 转来，只做原型）
-- 状态：12-28 原型做好，在分支 `drp-prep`，不上线，不影响 01-04 复查和已排的上线顺序。技术可行，**真机闸门还没过**。细节见该分支 `docs/research/drp-prototype.md`。
+- 状态：12-28 原型和测试页做好；Jiayi 当天决定直接放到正式网址上找人测（不用分支预览）。已上线 https://openolder.com/davinci-resolve-downgrade/ ：noindex、不在站点地图、站内没有链接、不计入统计、页面写明测试版。原有页面除许可证页外没有变化。**真机闸门还没过**。细节见 `docs/research/drp-prototype.md`。
 - 通过标准（A 线定）：一个含标记、变速、调色、字幕的真实 21 工程，转成 20 和 19 后都能打开，丢了什么能在报告里列清。做不到就停。
-- 等测试：Jiayi 12-28 说请别人帮测，先做、不上线。测试包（带帧号的视频、字幕、说明 PDF）已发给她。先由装了 Resolve 21 的人做工程发回 .drp，转好后再由装了 20 和 19 的人打开核对。Jiayi 12-28 希望测试人在网页里实测：测试页 /davinci-resolve-downgrade/ 已在 `drp-prep` 做好（noindex、没有任何链接指向它、不计入统计；smoke-drp 全过）。Cloudflare 的分支预览没开，等她同意后只为 `drp-prep` 打开，网址会是 https://drp-prep.openolder.pages.dev/davinci-resolve-downgrade/ 。
+- 等测试：Jiayi 请别人在网页里实测。装了 21 的人做测试工程、在网页里转成 20 和 19，再由装了 20 和 19 的人打开核对；原 .drp 和截图发回来给 Claude 查。闸门过了再去掉 noindex、排进上线顺序；没过就撤下测试页。
 - 收费：先不定。闸门过了、并看到有人用再定；Premiere 降级和 Ableton 页继续免费。
 - 日期：2026-12-28
