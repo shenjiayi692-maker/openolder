@@ -38,7 +38,7 @@
 | 来源 | 主题 | 状态 |
 |---|---|---|
 | reddit.com/r/premiere/comments/1rhutvi | Premiere 2026 怎么转成旧版本；Google 多个词排第 1～4 | 待回（Reddit 按之前的分工交给 GPT 写） |
-| reddit.com/r/premiere/comments/1xzavf1 | Premiere 2027 项目降到 2026；"27 to 26" 排第 1 | 待回，落地页 /premiere-27-to-2026/ |
+| reddit.com/r/premiere/comments/1xzavf1 | Premiere 2027 项目降到 2026；"27 to 26" 排第 1 | 12-28 Jiayi 已回，01-08 复查，落地页 /premiere-27-to-2026/ |
 | community.adobe.com feature-requests "Downgrading PR 2026 Projects to Earlier Version" | 官方社区功能请求帖；"2026 to 2025" 排第 4 | 待回 |
 | community.adobe.com "Revert back to premiere 26" | 27 降回 26 | 待回 |
 | creativecow.net "open a newer premiere pro project on a slightly older" | "downgrade premiere pro project" 排第 6 | 待回 |
