@@ -145,6 +145,8 @@
 
 ## 5. Show HN (Hacker News)
 
+> 2026-12-28：下面的标题和正文是 AI 写的，HN 不允许，**不要用**。由 Jiayi 自己写，要点见 `PLAN-2027-01.md` 第 3 节。
+
 **Rules (fetched: https://news.ycombinator.com/showhn.html):** Show HN is for "something you've made that other people can play with"; you must have built it and be around to discuss it; title must start with "Show HN"; make it easy to try without signups; "Don't ask friends to upvote or comment"; blog posts and landing pages don't qualify. OpenOlder fits (try it with no signup). HN titles are capped at 80 characters.
 
 **中文步骤：**
