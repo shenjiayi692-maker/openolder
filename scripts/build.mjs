@@ -38,9 +38,10 @@ fs.cpSync(src, dist, { recursive: true, filter: (p) => !/(template\.html|pages\.
 fs.cpSync(path.join(root, 'public'), dist, { recursive: true });
 fs.mkdirSync(path.join(dist, 'vendor'), { recursive: true });
 fs.copyFileSync(path.join(root, 'node_modules/fflate/esm/browser.js'), path.join(dist, 'vendor/fflate.js'));
-for (const f of ['lib/prproj.js', 'lib/als.js']) {
+fs.copyFileSync(path.join(root, 'node_modules/fzstd/esm/index.mjs'), path.join(dist, 'vendor/fzstd.js'));
+for (const f of ['lib/prproj.js', 'lib/als.js', 'lib/drp.js']) {
   const p = path.join(dist, f);
-  fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace("from 'fflate'", "from '../vendor/fflate.js'"));
+  fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replace("from 'fflate'", "from '../vendor/fflate.js'").replace("from 'fzstd'", "from '../vendor/fzstd.js'"));
 }
 
 // Hand-written tool pages (src/<slug>/index.html) besides the Premiere converter pages.
@@ -167,13 +168,15 @@ for (const p of pages) {
 }
 
 // hand-written pages: add robots, canonical and share-preview tags
-const STATIC = ['licenses', 'ableton-12-to-11', 'about', 'changelog', ...TOOLS.map((t) => t.slug)];
+// Test pages: built and always noindex, not linked from anywhere and not in the sitemap or llms.txt.
+const TEST_PAGES = ['davinci-resolve-downgrade'];
+const STATIC = ['licenses', 'ableton-12-to-11', 'about', 'changelog', ...TOOLS.map((t) => t.slug), ...TEST_PAGES];
 for (const slug of STATIC) {
   const p = path.join(dist, slug, 'index.html');
   let html = fs.readFileSync(p, 'utf8');
   const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'OpenOlder';
   const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1];
-  const head = `${ROBOTS}<link rel="canonical" href="${url(slug)}">${og(title, desc, url(slug))}`;
+  const head = `${TEST_PAGES.includes(slug) ? '<meta name="robots" content="noindex, nofollow">' : ROBOTS}<link rel="canonical" href="${url(slug)}">${og(title, desc, url(slug))}`;
   fs.writeFileSync(p, html.replace('<!--ROBOTS-->', head));
 }
 

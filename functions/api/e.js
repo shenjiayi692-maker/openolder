@@ -15,6 +15,7 @@ const OPENOLDER_PAGES = [
   'premiere-production-downgrade', 'prproj-to-xml',
   'es', 'es/premiere-2026-to-2025', 'ja', 'ja/premiere-2026-to-2025', 'pt', 'pt/premiere-2026-to-2025',
   'prproj-viewer', 'fcpxml-to-xml', 'xml-to-fcpxml', 'ableton-12-to-11', 'about', 'changelog', 'licenses', '404',
+  'davinci-resolve-downgrade',
 ];
 const clean = (s, max) => String(s || '').toLowerCase().replace(/[^a-z0-9_.:/-]+/g, '').slice(0, max);
 
