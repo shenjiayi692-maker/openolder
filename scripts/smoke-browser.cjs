@@ -39,6 +39,8 @@ fs.writeFileSync(prodZip, Buffer.from(zipSync({
   async function run(pagePath, setFiles, pick, useFolder) {
     const ctx = await b.newContext({ acceptDownloads: true, ignoreHTTPSErrors: true, viewport: { width: 1280, height: 1000 } });
     const p = await ctx.newPage(); p.on('pageerror', (e) => { fail++; console.log('pageerror', e.message); });
+    const events = [];
+    p.on('request', req => { if (req.method() === 'POST' && req.url().endsWith('/api/e')) events.push(JSON.parse(req.postData()).e); });
     await p.goto(BASE + pagePath);
     await p.setInputFiles(useFolder ? '#folder' : '#file', setFiles);
     await p.waitForSelector('#result:not([hidden])', { timeout: 60000 });
@@ -49,9 +51,21 @@ fs.writeFileSync(prodZip, Buffer.from(zipSync({
     if (process.env.SHOT && pagePath === '/') await p.screenshot({ path: process.env.SHOT });
     const st = await p.textContent('#status');
     await ctx.close();
-    return { out, name: dl.suggestedFilename(), sel, st };
+    return { out, name: dl.suggestedFilename(), sel, st, events };
   }
 
+  const keysPage = await b.newPage();
+  await keysPage.goto(BASE + '/');
+  for (const id of ['file', 'folder']) {
+    const [chooser] = await Promise.all([keysPage.waitForEvent('filechooser'), keysPage.press('#pick-' + id, 'Enter')]);
+    check('keyboard picks ' + id, await chooser.element().evaluate(el => el.id) === id);
+  }
+  await keysPage.close();
+  const broken = path.join(tmp, 'broken.prproj');
+  fs.writeFileSync(broken, 'broken file');
+  const mixed = await run('/', [p26, p26b, broken]);
+  check('partial batch counts only once', /2 of 3/.test(mixed.st) && /broken.prproj/.test(mixed.st) &&
+    mixed.events.filter(e => e.startsWith('convert_')).join(',') === 'convert_partial' && !mixed.events.includes('conv_nth'), mixed.st);
   // 1. single project on the 2026->2025 page (default target 2025)
   let r = await run('/premiere-2026-to-2025/', p26);
   check('single 2026->2025', r.sel === 'Premiere Pro 2025' && ver(fs.readFileSync(r.out)) === 43 && boundsOk(fs.readFileSync(r.out)), r.name);

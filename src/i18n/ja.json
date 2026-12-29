@@ -56,7 +56,7 @@
     "converting": "変換中…",
     "doneProject": "完了しました。ダウンロードしたプロジェクトを Premiere Pro {version} で開いてください。新しいバージョンにしかない機能は表示されません。",
     "doneFiles": "完了しました。ダウンロードしたファイルを Premiere Pro {version} で開いてください。新しいバージョンにしかない機能は表示されません。",
-    "partial": " {n} 個のファイルを変換できませんでした：{names}。",
+    "partial": "{total} 件中 {included} 件をダウンロードしました。変換できなかったファイル：{names}。",
     "errors": {
       "This does not look like a Premiere Pro project (.prproj).": "Premiere Pro のプロジェクト（.prproj）ではないようです。",
       "This file is damaged and could not be decompressed.": "このファイルは破損しているため、展開できませんでした。",

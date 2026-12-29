@@ -479,3 +479,8 @@
 - 反馈框（12-28，Jiayi 要的）：页面上“遇到问题？告诉我们”，网页报错和转换报告旁边也有。内容存进 D1 的 `feedback` 表（functions/api/feedback.js；不含工程文件和文件名）。查看：`SELECT * FROM feedback WHERE site='openolder.com' AND status<>'done' ORDER BY id`；处理完把 status 改成 done。自动通知 12-29 接上（Jiayi 同意）：定时任务“网站异常报警（每 6 小时）”会报新反馈，报过的 status 改成 'notified'；处理完改成 'done'，所以查未处理的要用 status<>'done'。12-28 线上自测过一条（id 1，已标 done）。脚本网址带内容哈希，改了就立刻换新。以后要给别的页面用，把页面名加进 feedback.js 的 PAGES。
 - 收费：先不定。闸门过了、并看到有人用再定；Premiere 降级和 Ableton 页继续免费。
 - 日期：2026-12-28
+
+
+## 2026-12-29 · 评审修复（第一批生产修复）
+
+分开文件与文件夹键盘入口。批量部分失败只记 convert_partial，显示包含数和失败文件名，同步四种语言与服务端允许列表。48 项单测和三个 Chrome smoke 通过，包括键盘打开目录、两好一坏的部分成功场景。历史 convert_ok 含部分失败，之后需将 convert_partial 单列。未在 Premiere 实机重开。XML 分流和其他观察项保持原排期。

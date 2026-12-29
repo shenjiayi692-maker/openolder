@@ -8,7 +8,7 @@
     notProjects: 'None of these files could be read as Premiere Pro projects.', alreadyOldest: 'These projects are already from the oldest Premiere version we know.',
     converting: 'Converting…', doneProject: 'Done. Open the downloaded project in Premiere Pro {version}. Features that only exist in newer versions will not appear.',
     doneFiles: 'Done. Open the downloaded files in Premiere Pro {version}. Features that only exist in newer versions will not appear.',
-    partial: ' {n} file(s) could not be converted: {names}.', errors: {}, sendFile: 'Email us the file',
+    partial: 'Partial download. {included} of {total} files included. Could not convert: {names}.', errors: {}, sendFile: 'Email us the file',
     noStart: 'The converter could not start in this browser. Please update your browser (Chrome, Edge, Firefox or Safari) or try another one, then drop the file again.',
     crashed: 'The converter stopped, most likely because this project is too large for the memory available to this browser tab. Close other tabs and drop the file again; converting to 2026 needs the least memory.',
     untested: 'This project was saved by a Premiere release newer than Premiere {newest}. Converting it has not been tested yet, so the result may not open. Keep the original. If it fails, email hello@openolder.com: support for the new release is being added.',
@@ -207,8 +207,17 @@
       const r = await call('convert', { target });
       download(r.name, r.bytes);
       let msg = t(/\.zip$/.test(r.name) ? 'doneFiles' : 'doneProject', { version: relName(target) });
-      if (r.errors?.length) msg += t('partial', { n: r.errors.length, names: r.errors.map((e) => e.path.split('/').pop()).join(', ') });
-      const mode = analysis.mode === 'production' ? 'production' : /\.zip$/.test(r.name) ? 'batch' : 'single';
+      if (r.errors?.length) {
+        const included = r.count ?? (r.projects != null ? r.projects + r.copied : 1);
+        msg = t('partial', { included, total: included + r.errors.length, n: r.errors.length, names: r.errors.map((e) => e.path.split('/').pop()).join(', ') });
+      }
+      const mode = analysis.mode === 'production' ? 'production' : r.errors?.length || /\.zip$/.test(r.name) ? 'batch' : 'single';
+      if (r.errors?.length) {
+        track('convert_partial', `${mode}:${relName(target)}`);
+        setStatus(msg, 'error');
+        addReportLink(r.errors.map((e) => tErr(e.error || '')).join('; '));
+        return;
+      }
       track('convert_ok', `${mode}:${relName(target)}`);
       // How often the same browser converts: today's count on this computer (1, 2, 3-5, 6+) and whether it also converted on an earlier day.
       // Kept only in this browser's localStorage (date and two small numbers); only the bucket is sent, for deciding a fair free allowance.
@@ -220,9 +229,7 @@
         localStorage.setItem('oo_use', JSON.stringify({ first: u.first || day, day, n }));
         track('conv_nth', `${n === 1 ? '1' : n === 2 ? '2' : n <= 5 ? '3-5' : '6plus'}:${ret}:${mode}`);
       } catch (_) { /* storage blocked: skip */ }
-      if (r.errors?.length) track('convert_fail', 'partial');
-      setStatus(msg, r.errors?.length ? 'error' : 'ok');
-      if (r.errors?.length) addReportLink(r.errors.map((e) => tErr(e.error || '')).join('; '));
+      setStatus(msg, 'ok');
       showAfter(mode, target);
     } catch (err) {
       const kind = /too large/i.test(err.message) ? 'too_large' : err.message === MSG.crashed ? 'crash' : /damaged|decompress/i.test(err.message) ? 'damaged' : 'error';
@@ -232,8 +239,7 @@
     } finally { btn.disabled = false; }
   }
 
-  drop.addEventListener('click', (e) => { if (e.target.id !== 'pick-folder') input.click(); });
-  drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+  drop.addEventListener('click', (e) => { if (!e.target.closest('#pick-folder, input')) input.click(); });
   $('#pick-folder').addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); folderInput.click(); });
   // Take the list and then empty the input: otherwise choosing the same file again fires no "change" event and nothing happens.
   input.addEventListener('change', () => { const fs = [...input.files].map((f) => ({ path: f.name, file: f })); input.value = ''; handle(fs); });

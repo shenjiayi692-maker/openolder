@@ -25,9 +25,9 @@
     <div class="convert-row">
       <span class="pill">.prproj</span><span class="arrow" aria-hidden="true">→</span><span class="pill">{{t.pillOlder}}</span>
     </div>
-    <div id="drop" class="drop" tabindex="0" role="button" aria-label="{{t.dropAria}}">
-      <span class="btn-choose">{{t.choose}}</span>
-      <span class="drop-hint">{{t.dropHint}} <a href="#" id="pick-folder">{{t.pickFolder}}</a></span>
+    <div id="drop" class="drop">
+      <button type="button" class="btn-choose" id="pick-file">{{t.choose}}</button>
+      <span class="drop-hint">{{t.dropHint}} <button type="button" class="link" id="pick-folder">{{t.pickFolder}}</button></span>
       <span class="drop-meta">{{t.dropMeta}}</span>
       <input id="file" type="file" accept=".prproj,.prodset,.zip" multiple hidden>
       <input id="folder" type="file" webkitdirectory hidden>

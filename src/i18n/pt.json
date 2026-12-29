@@ -56,7 +56,7 @@
     "converting": "Convertendo…",
     "doneProject": "Pronto. Abra o projeto baixado no Premiere Pro {version}. Recursos que só existem em versões mais novas não vão aparecer.",
     "doneFiles": "Pronto. Abra os arquivos baixados no Premiere Pro {version}. Recursos que só existem em versões mais novas não vão aparecer.",
-    "partial": " Não foi possível converter {n} arquivo(s): {names}.",
+    "partial": "O download contém {included} de {total} arquivos. Falha na conversão de: {names}.",
     "errors": {
       "This does not look like a Premiere Pro project (.prproj).": "Este arquivo não parece ser um projeto do Premiere Pro (.prproj).",
       "This file is damaged and could not be decompressed.": "Este arquivo está danificado e não pôde ser descompactado.",
