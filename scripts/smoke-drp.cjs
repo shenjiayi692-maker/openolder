@@ -1,4 +1,4 @@
-// E2E for the DaVinci Resolve test page. BASE_URL= to run against a deployed preview.
+// E2E for the DaVinci Resolve page. BASE_URL= to run against a deployed preview.
 const { chromium } = require('playwright');
 const http = require('http'); const fs = require('fs'); const path = require('path');
 const dist = path.resolve(__dirname, '../dist'); const PORT = +(process.env.PORT || 8815);
@@ -11,8 +11,9 @@ const fx = (n) => path.resolve(__dirname, '../test/fixtures', n);
   for (const [name, width] of [['desktop', 1280], ['phone', 390]]) {
     const p = await (await b.newContext({ acceptDownloads: true, viewport: { width, height: 900 } })).newPage();
     p.on('pageerror', (e) => ok(false, `pageerror ${e.message}`));
+    const counts = []; p.on('request', (q) => { if (q.url().endsWith('/api/e')) { const c = JSON.parse(q.postData()); counts.push(`${c.e}:${c.d}`); } });
     await p.goto(BASE + '/davinci-resolve-downgrade/');
-    ok(/noindex/.test(await p.getAttribute('meta[name=robots]', 'content')), `${name}: noindex`);
+    ok(!/Test version|[\u4e00-\u9fff]/.test(await p.textContent('body')), `${name}: no test banner, English only`);
     await p.setInputFiles('#file', fx('drp/fixture_marker_colors-01.drp'));
     await p.waitForSelector('[data-t="19"]');
     for (const t of [20, 19]) {
@@ -25,6 +26,7 @@ const fx = (n) => path.resolve(__dirname, '../test/fixtures', n);
     }
     ok(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${name}: no sideways scroll`);
     // feedback box (the endpoint is faked here; functions/api/feedback.js has its own tests)
+    ok(JSON.stringify(counts) === JSON.stringify(['view:direct', 'drp_ok:r21', 'drp_convert_ok:r21:20', 'drp_convert_ok:r21:19']), `${name}: counts ${counts.join(' ')}`);
     let sent = null; let answer = 201;
     await p.route('**/api/feedback', (r) => { sent = r.request().postDataJSON(); return r.fulfill({ status: answer, body: '' }); });
     await p.click('#done [data-feedback]');

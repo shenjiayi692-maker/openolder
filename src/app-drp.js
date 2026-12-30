@@ -1,13 +1,15 @@
-// OpenOlder UI: DaVinci Resolve project downgrade (test version, no usage counts).
+// OpenOlder UI: DaVinci Resolve project downgrade.
 (function () {
   const $ = (s) => document.querySelector(s);
   const drop = $('#drop'), input = $('#file'), status = $('#status'), panel = $('#result');
+  const track = (e, d) => { try { navigator.sendBeacon('/api/e', JSON.stringify({ e, d: d || '', p: location.pathname })); } catch (_) { /* ignore */ } };
+  try { const q = new URLSearchParams(location.search).get('utm_source'); let src = q ? 'utm:' + q : ''; if (!src) { const r = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; src = !r ? 'direct' : (r === location.hostname.replace(/^www\./, '') ? 'internal' : r); } track('view', src); } catch (_) { /* ignore */ }
   const worker = new Worker('/worker-drp.js', { type: 'module' });
   let reqId = 0; const pending = new Map(); let current = null; let context = {};
   worker.onmessage = (e) => { const p = pending.get(e.data.id); if (!p) return; pending.delete(e.data.id); e.data.ok ? p.resolve(e.data.result) : p.reject(Object.assign(new Error(e.data.error), { code: e.data.code })); };
   worker.onerror = () => { for (const p of pending.values()) p.reject(new Error('This browser could not run the converter. Please try an up-to-date Chrome, Edge, Firefox or Safari.')); pending.clear(); };
   const call = (payload) => new Promise((resolve, reject) => { const id = ++reqId; pending.set(id, { resolve, reject }); worker.postMessage({ id, payload }); });
-  const FB_BUTTON = '<button type="button" class="link" data-feedback>Report this problem · 反馈这个问题</button>';
+  const FB_BUTTON = '<button type="button" class="link" data-feedback>Report this problem</button>';
   const setStatus = (m, k) => { status.textContent = m; status.className = 'status ' + (k || ''); if (k === 'error') { context.error = m; status.insertAdjacentHTML('beforeend', ' ' + FB_BUTTON); } };
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const table = (rows) => `<table class="spec"><tbody>${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('')}</tbody></table>`;
@@ -19,7 +21,7 @@
     const check = [];
     if (v.speedEased) check.push('Eased speed ramps were rebuilt from short straight pieces. Play them once.');
     if (v.speedFreeze) check.push('Freeze frames were rewritten. Check that they hold the right frame.');
-    if (r.check.includes('clip-eq-19')) check.push('If a clip uses the clip equalizer, Resolve 19 may fail to open this copy: it has 4 bands where Resolve 20 and 21 have 6, and this is not converted yet.');
+    if (r.check.includes('clip-eq-19')) check.push('If a clip uses the clip equalizer, Resolve 19 may fail to open this copy: it has 4 bands where Resolve 20 and 21 have 6, and this is not converted yet. Remove those settings in a duplicate of the project before exporting it.');
     if (r.check.includes('fusion')) check.push('Fusion compositions and Text+ titles are copied unchanged. Tools the older Resolve does not have will not render.');
     if (r.removed.some((x) => /had content/.test(x))) check.push('A track feature that only exists in the newer Resolve was removed.');
     const bad = r.notConverted.length;
@@ -40,16 +42,16 @@
       const name = file.name.replace(/\.drp$/i, '') + `_Resolve${target}.drp`;
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type: 'application/zip' })); a.download = name;
       document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 5000);
-      setStatus(`Downloaded ${name}`, 'ok');
+      setStatus(`Downloaded ${name}`, 'ok'); track('drp_convert_ok', `r${report.source.release}:${target}`);
       context.report = { ...report.contents, converted: report.converted, removed: report.removed, notConverted: report.notConverted, check: report.check };
       $('#done').innerHTML = `<h3>Conversion report: Resolve ${esc(report.source.release)} to ${target}</h3>${reportHtml(report)}<p>Did it open in Resolve ${target}? If not, or if something is missing: ${FB_BUTTON}</p>`;
-    } catch (err) { setStatus(err.message, 'error'); }
+    } catch (err) { track('drp_convert_fail', err.code || 'error'); setStatus(err.message, 'error'); }
   }
 
   async function handle(file) {
     if (!file) return;
     panel.hidden = true; $('#done').innerHTML = ''; context = {};
-    if (!/\.drp$/i.test(file.name)) return setStatus('Please choose a DaVinci Resolve project export (.drp).', 'error');
+    if (!/\.drp$/i.test(file.name)) return track('drp_fail', 'ext'), setStatus('Please choose a DaVinci Resolve project export (.drp).', 'error');
     setStatus(`Reading ${file.name}…`, 'busy');
     try {
       const r = await call({ file }); current = { file }; context.savedWith = `Resolve ${r.app} (format ${r.version})`; context.size = `${Math.max(1, Math.round(file.size / 1024))} KB`;
@@ -58,8 +60,8 @@
       $('#targets').innerHTML = !r.release ? '<p class="warnbox">This project was saved by a Resolve version this tool does not know yet.</p>'
         : targets.length ? targets.map(([t]) => `<button type="button" class="btn-primary" data-t="${t}">Convert for Resolve ${t}</button>`).join(' ')
           : '<p class="muted">This project is already in the Resolve 19 format. Resolve 19 and newer can import it as it is.</p>';
-      panel.hidden = false; setStatus('');
-    } catch (err) { setStatus(err.message, 'error'); }
+      panel.hidden = false; setStatus(''); track(r.release ? 'drp_ok' : 'drp_fail', r.release ? `r${r.release}` : `format${r.version}`);
+    } catch (err) { track('drp_fail', err.code || 'error'); setStatus(err.message, 'error'); }
   }
   $('#targets').addEventListener('click', (e) => { const t = e.target.closest('[data-t]'); if (t) convert(Number(t.dataset.t)); });
   drop.addEventListener('click', () => input.click());
@@ -81,16 +83,16 @@
   $('#fb-close').addEventListener('click', () => fb.close());
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!form.kind.value) return say('Please choose the kind of problem. 请选择问题类型。', 'error');
-    if (!form.message.value.trim() && form.kind.value !== 'works') return say('Please write a few words about what happened. 请写几个字说明情况。', 'error');
-    if (!form.email.checkValidity()) return say('Please check the email address, or leave it empty. 请检查邮箱，或者留空。', 'error');
-    send.disabled = true; say('Sending… 正在发送…', 'busy');
+    if (!form.kind.value) return say('Please choose the kind of problem.', 'error');
+    if (!form.message.value.trim() && form.kind.value !== 'works') return say('Please write a few words about what happened.', 'error');
+    if (!form.email.checkValidity()) return say('Please check the email address, or leave it empty.', 'error');
+    send.disabled = true; say('Sending…', 'busy');
     try {
       const r = await fetch('/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ page: location.pathname, kind: form.kind.value, message: form.message.value, email: form.email.value, website: form.website.value, context: contextText() }) });
       if (!r.ok) throw new Error(String(r.status));
-      form.reset(); say('Sent. Thank you! 已发送，谢谢！', 'ok');
+      form.reset(); say('Sent. Thank you!', 'ok');
     } catch (_) {
-      send.disabled = false; say('It could not be sent. Please try again, or email hello@openolder.com. 没有发送成功，请再试一次，或发邮件到 hello@openolder.com。', 'error');
+      send.disabled = false; say('It could not be sent. Please try again, or email hello@openolder.com.', 'error');
     }
   });
 })();

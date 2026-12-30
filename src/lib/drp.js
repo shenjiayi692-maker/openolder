@@ -1,4 +1,4 @@
-// DaVinci Resolve project (.drp) downgrade: 21/20 -> 20/19. PROTOTYPE, not used by any page.
+// DaVinci Resolve project (.drp) downgrade: 21/20 -> 20/19.
 //
 // Own code. The format is undocumented; facts used here come from comparing real exports and from
 // notes published in MIT-licensed projects: Kirtikklz/drp-inspect (container, blob layout),

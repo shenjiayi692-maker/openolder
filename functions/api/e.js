@@ -4,7 +4,7 @@
 // stored, and nothing can identify a visitor.
 const SITES = {
   'geounpack.com': ['engine_fail', 'open_ok', 'open_fail', 'preview_fail', 'export_ok', 'export_fail', 'crash'],
-  'openolder.com': ['view', 'analyze_ok', 'analyze_fail', 'convert_ok', 'convert_partial', 'convert_fail', 'als_ok', 'als_fail', 'als_convert_ok', 'als_convert_fail', 'versions_csv', 'view_ok', 'view_fail', 'view_csv', 'tl_ok', 'tl_fail', 'tl_download', 'xml_extract_ok', 'xml_extract_fail', 'conv_nth', 'crash', 'opened', 'share_copy', 'video_play', 'tip_click'],
+  'openolder.com': ['view', 'analyze_ok', 'analyze_fail', 'convert_ok', 'convert_partial', 'convert_fail', 'als_ok', 'als_fail', 'als_convert_ok', 'als_convert_fail', 'versions_csv', 'view_ok', 'view_fail', 'view_csv', 'tl_ok', 'tl_fail', 'tl_download', 'xml_extract_ok', 'xml_extract_fail', 'conv_nth', 'crash', 'drp_ok', 'drp_fail', 'drp_convert_ok', 'drp_convert_fail', 'opened', 'share_copy', 'video_play', 'tip_click'],
 };
 // Pages that exist on openolder.com, without the slashes ('' is the home page, '404' the not-found page).
 // A count sent with any other page path is dropped, so a made-up address cannot add rows to the statistics.

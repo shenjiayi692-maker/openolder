@@ -50,6 +50,7 @@ const TOOLS = [
   { slug: 'prproj-viewer', name: 'PRPROJ file viewer', updated: '2026-11-28', about: 'see which Premiere version saved a .prproj, its sequences, bins and the media files it links to, without Premiere.' },
   { slug: 'fcpxml-to-xml', name: 'FCPXML to Premiere XML', updated: '2026-12-01', about: 'convert a Final Cut Pro .fcpxml timeline to Premiere Pro XML; keeps tracks, cuts and media links.' },
   { slug: 'xml-to-fcpxml', name: 'Premiere XML to FCPXML', updated: '2026-12-01', about: 'convert a Premiere Pro XML export to .fcpxml for Final Cut Pro or DaVinci Resolve; keeps tracks, cuts and media links.' },
+  { slug: 'davinci-resolve-downgrade', name: 'DaVinci Resolve 21 to 20 or 19', updated: '2027-01-10', about: 'convert a DaVinci Resolve 21 or 20 project (.drp) so Resolve 20 or 19 can import it; rewrites markers and speed changes and lists what was converted.' },
 ];
 
 // Premiere pages from the template
@@ -185,7 +186,7 @@ for (const p of pages) {
 
 // hand-written pages: add robots, canonical and share-preview tags
 // Test pages: built and always noindex, not linked from anywhere and not in the sitemap or llms.txt.
-const TEST_PAGES = ['davinci-resolve-downgrade'];
+const TEST_PAGES = [];
 const STATIC = ['licenses', 'ableton-12-to-11', 'about', 'changelog', ...TOOLS.map((t) => t.slug), ...TEST_PAGES];
 for (const slug of STATIC) {
   const p = path.join(dist, slug, 'index.html');

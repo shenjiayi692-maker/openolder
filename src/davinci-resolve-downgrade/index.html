@@ -8,6 +8,7 @@
 <meta name="description" content="Convert a DaVinci Resolve 21 or 20 project (.drp) in your browser so Resolve 20 or 19 can import it, with a list of what was converted. Nothing uploaded.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"SoftwareApplication","name":"OpenOlder DaVinci Resolve Project Downgrader","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why can't Resolve 19 or 20 open a Resolve 21 project?","acceptedAnswer":{"@type":"Answer","text":"Every project stores a format number, and Resolve refuses to import a project with a higher number than its own. Changing only that number is not enough: Resolve 19 does not read the way 21 stores speed changes and plays those clips at 100% without a warning. This tool rewrites the markers and speed changes too."}},{"@type":"Question","name":"Has this been tested in real Resolve?","acceptedAnswer":{"@type":"Answer","text":"Yes. In December 2026, converted copies were opened in DaVinci Resolve 20 and in DaVinci Resolve 19. Projects differ, so keep the original and play the converted timeline once before you continue working on it."}},{"@type":"Question","name":"What about the clip equalizer?","acceptedAnswer":{"@type":"Answer","text":"This is a known limit for Resolve 19. Its clip equalizer has 4 bands, while 20 and 21 have 6, and the tool does not convert it yet. If a clip uses it, Resolve 19 may fail to open the copy. Before exporting, remove the clip equalizer settings in a duplicate of the project. Copies for Resolve 20 are not affected."}},{"@type":"Question","name":"Will my grades and titles survive?","acceptedAnswer":{"@type":"Answer","text":"Grades, titles, subtitles and Fusion compositions are copied unchanged. Effects and tools that only exist in the newer Resolve will not work in the older one."}},{"@type":"Question","name":"Is my project uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The conversion runs in your browser and the project never leaves your computer. A .drp file holds the edit, not your media."}}]}]</script>
 <style>
 .fb { width: min(560px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto; box-sizing: border-box; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--fg); padding: 22px; }
 .fb::backdrop { background: rgba(0,0,0,.5); }
@@ -25,9 +26,8 @@
 </div></header>
 
 <section class="hero"><div class="wrap">
-  <p class="warnbox" style="margin-bottom:28px"><strong>Test version.</strong> Converted projects have not been checked in real Resolve 20 or 19 yet. Use a test project, not real work. 测试版：转换结果还没在真的 Resolve 里验证过，请只用测试工程。</p>
   <h1>Open a DaVinci Resolve 21 project in Resolve 20 or 19</h1>
-  <p class="subtitle">Resolve says a newer version is needed to import this project? Convert the exported .drp here and import the copy.</p>
+  <p class="subtitle">Convert a DaVinci Resolve 21 or 20 project (.drp) so Resolve 20 or 19 can import it, with a list of what was converted. Free, in your browser, nothing uploaded.</p>
   <div class="tool">
     <div class="convert-row"><span class="pill">.drp from 21 or 20</span><span class="arrow" aria-hidden="true">→</span><span class="pill">.drp for 20 or 19</span></div>
     <div id="drop" class="drop" tabindex="0" role="button" aria-label="Choose a .drp file">
@@ -43,7 +43,7 @@
       <div id="done"></div>
     </div>
   </div>
-  <p class="small" style="text-align:center;margin-top:14px"><button type="button" class="link" data-feedback>Something wrong? Tell us · 遇到问题？告诉我们</button></p>
+  <p class="small" style="text-align:center;margin-top:14px"><button type="button" class="link" data-feedback>Something wrong? Tell us</button></p>
   <ul class="trust"><li>Files stay on your device</li><li>No sign-up</li><li>Free</li></ul>
 </div></section>
 
@@ -63,7 +63,19 @@
       <li>Timeline and clip markers, rewritten in the older layout with their colours, names and notes.</li>
       <li>Speed changes. Constant speeds and straight ramps keep their exact values; eased ramps are rebuilt from short straight pieces.</li>
     </ul>
-    <p>Grades, titles, subtitles and Fusion compositions are copied unchanged. Effects that only exist in the newer Resolve will not work in the older one.</p>
+    <p>Grades, titles, subtitles and Fusion compositions are copied unchanged. Effects that only exist in the newer Resolve will not work in the older one. The clip equalizer is not converted for Resolve 19 yet (see below).</p>
+  </section>
+  <section>
+    <h2>FAQ</h2>
+    <details><summary>Why can't Resolve 19 or 20 open a Resolve 21 project?</summary><p>Every project stores a format number, and Resolve refuses to import a project with a higher number than its own. Changing only that number is not enough: Resolve 19 does not read the way 21 stores speed changes and plays those clips at 100% without a warning. This tool rewrites the markers and speed changes too.</p></details>
+    <details><summary>Has this been tested in real Resolve?</summary><p>Yes. In December 2026, converted copies were opened in DaVinci Resolve 20 and in DaVinci Resolve 19. Projects differ, so keep the original and play the converted timeline once before you continue working on it.</p></details>
+    <details><summary>What about the clip equalizer?</summary><p>This is a known limit for Resolve 19. Its clip equalizer has 4 bands, while 20 and 21 have 6, and the tool does not convert it yet. If a clip uses it, Resolve 19 may fail to open the copy. Before exporting, remove the clip equalizer settings in a duplicate of the project. Copies for Resolve 20 are not affected.</p></details>
+    <details><summary>Will my grades and titles survive?</summary><p>Grades, titles, subtitles and Fusion compositions are copied unchanged. Effects and tools that only exist in the newer Resolve will not work in the older one.</p></details>
+    <details><summary>Is my project uploaded?</summary><p>No. The conversion runs in your browser and the project never leaves your computer. A .drp file holds the edit, not your media.</p></details>
+  </section>
+  <section>
+    <h2>Other pages</h2>
+    <div class="linkgrid"><a href="/">Open newer Premiere projects in older versions</a><a href="/xml-to-fcpxml/">Premiere XML to FCPXML</a><a href="/fcpxml-to-xml/">FCPXML to Premiere XML</a><a href="/ableton-12-to-11/">Ableton Live 12 to 11</a></div>
   </section>
 </main>
 
@@ -73,26 +85,26 @@
 </div><div class="wrap"><p class="small muted legal">OpenOlder is an independent tool, not affiliated with or endorsed by Blackmagic Design. DaVinci Resolve is a trademark of Blackmagic Design.</p></div></footer>
 <dialog id="fb" class="fb" aria-labelledby="fb-h">
   <form id="fb-form" method="dialog" novalidate>
-    <h2 id="fb-h">What happened? <span class="muted">遇到了什么问题？</span></h2>
-    <label>Problem 问题类型
+    <h2 id="fb-h">What happened?</h2>
+    <label>Problem
       <select name="kind">
-        <option value="">Choose one 请选择</option>
-        <option value="wont_open">Resolve won't import or open the converted project 旧版打不开</option>
-        <option value="crash">Resolve crashed 软件闪退</option>
-        <option value="missing">It opened, but something is missing or wrong 打开了，但少了东西或不对</option>
-        <option value="convert_error">This page showed an error 网页报错</option>
-        <option value="works">It worked 能正常打开</option>
-        <option value="other">Something else 其他</option>
+        <option value="">Choose one</option>
+        <option value="wont_open">Resolve won't import or open the converted project</option>
+        <option value="crash">Resolve crashed</option>
+        <option value="missing">It opened, but something is missing or wrong</option>
+        <option value="convert_error">This page showed an error</option>
+        <option value="works">It worked</option>
+        <option value="other">Something else</option>
       </select></label>
-    <label>Details 具体情况
-      <textarea name="message" rows="5" maxlength="4000" placeholder="Which Resolve version did you open it in? What did it say? 用哪个版本打开的？提示了什么？"></textarea></label>
-    <label>Email, if you want a reply 邮箱（想收到回复就填）
+    <label>Details
+      <textarea name="message" rows="5" maxlength="4000" placeholder="Which Resolve version did you open it in? What did it say?"></textarea></label>
+    <label>Email, if you want a reply
       <input name="email" type="email" maxlength="254" autocomplete="email"></label>
     <div class="fb-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-    <details><summary>Also sent with your message 一起发送的信息</summary><pre id="fb-ctx"></pre></details>
-    <p class="small muted">Your project file is not sent. We keep your message and email only to fix the problem and answer you. 不会发送你的工程文件。</p>
+    <details><summary>Also sent with your message</summary><pre id="fb-ctx"></pre></details>
+    <p class="small muted">Your project file is not sent. We keep your message and email only to fix the problem and answer you.</p>
     <p id="fb-status" class="status" role="status" aria-live="polite"></p>
-    <div class="actions"><button type="submit" class="btn-primary">Send 发送</button><button type="button" class="link" id="fb-close">Close 关闭</button></div>
+    <div class="actions"><button type="submit" class="btn-primary">Send</button><button type="button" class="link" id="fb-close">Close</button></div>
   </form>
 </dialog>
 <script src="/app-drp.js" defer></script>
