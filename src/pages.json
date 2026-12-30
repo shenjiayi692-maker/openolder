@@ -184,7 +184,19 @@
         ]
       }
     ],
-    "updated": "2026-12-26"
+    "updated": "2026-12-26",
+    "sources": [
+      [
+        "The yearly major update changes the project file structure, so a project in the version 26 format does not open in version 25",
+        "Adobe Community post by Adobe's Principal Product Manager",
+        "https://community.adobe.com/bug-reports-728/premiere-projects-saved-in-v25-6-0-cannot-be-opened-in-other-v25-x-versions-1332291"
+      ],
+      [
+        "Premiere Pro projects cannot be opened in an earlier version",
+        "Adobe Community FAQ by Adobe staff: How to open a Premiere Pro project in a previous version",
+        "https://community.adobe.com/t5/premiere-pro-discussions/faq-how-to-open-a-premiere-pro-project-in-a-previous-version/td-p/11091665"
+      ]
+    ]
   },
   {
     "slug": "premiere-2026-to-2024",
