@@ -25,7 +25,7 @@
 | /premiere-27-to-2026/、/premiere-2026-to-2025/ | nav-prep 2/3 | 接在 1/3 后面 | “At a glance” 小框：工程版本号、改了什么、可能丢什么、真机测试日期 |
 | 英文内页 | nav-prep 3/3 | 接在 2/3 后面 | 面包屑和对应的结构化数据 |
 | /ableton-13-to-12/（新页） | live13-prep | 没定，缺真实的 Live 13 工程；1-29 查一次 | 转换器和草稿页。版本号是占位值，没在真 Live 12 里打开过，**不能直接上** |
-| DaVinci Resolve 工程（.drp）降级的**正式发布** | drp-release（测试页已在线上：/davinci-resolve-downgrade/） | 日期等 Jiayi 定，建议 1-10；真机 12-30 确认能打开 | 12-28 起测试页可用，但不让搜索引擎收录、站内没有链接、页面写明是测试版。正式发布 = 去掉 noindex 和提示框、加进站点地图和内链。片段均衡器转 19 可能崩溃，还没处理，页面写明了。记录在 docs/research/drp-prototype.md |
+| DaVinci Resolve 工程（.drp）降级的**正式发布** | drp-release（测试页已在线上：/davinci-resolve-downgrade/） | 1-10（Jiayi 12-30 同意；前两次上线没问题才上）；真机 12-30 确认能打开 | 12-28 起测试页可用，但不让搜索引擎收录、站内没有链接、页面写明是测试版。正式发布 = 去掉 noindex 和提示框、加进站点地图和内链。片段均衡器转 19 可能崩溃，还没处理，页面写明了。记录在 docs/research/drp-prototype.md |
 
 nav-prep 建在 geo-prep 上面，要按先后上。
 
