@@ -473,10 +473,12 @@
 - 决定：不改页面。用 01-04～10 和 01-11～17 两周对比 12-14～20（ChatGPT 609 次、转换 783 次）。Trends 回来了而 ChatGPT 仍低于约 480 次，就按被分流处理：无痕窗口问真实问题，看推荐了谁，再上 geo-prep 剩下的改动。01-12 的定时检查顺带看第一周。
 
 ### 18. DaVinci Resolve 工程降级（A 线 12-28 转来，只做原型）
-- 状态：12-28 原型和测试页做好；Jiayi 当天决定直接放到正式网址上找人测（不用分支预览）。已上线 https://openolder.com/davinci-resolve-downgrade/ ：noindex、不在站点地图、站内没有链接、不计入统计、页面写明测试版。原有页面除许可证页外没有变化。**真机闸门还没过**。细节见 `docs/research/drp-prototype.md`。
+- 状态：12-28 原型和测试页做好；Jiayi 当天决定直接放到正式网址上找人测（不用分支预览）。已上线 https://openolder.com/davinci-resolve-downgrade/ ：noindex、不在站点地图、站内没有链接、不计入统计、页面写明测试版。原有页面除许可证页外没有变化。**真机：12-30 Jiayi 确认，转换后的工程在真的 Resolve 20 和 19 里都打开了**（没拿到 .drp 和截图；标记、变速、定格、调色、字幕逐项对不对，以及工程里有没有均衡器，没有说明）。细节见 `docs/research/drp-prototype.md`。
 - 通过标准（A 线定）：一个含标记、变速、调色、字幕的真实 21 工程，转成 20 和 19 后都能打开，丢了什么能在报告里列清。做不到就停。
 - 等测试：Jiayi 请别人在网页里实测。装了 21 的人做测试工程、在网页里转成 20 和 19，再由装了 20 和 19 的人打开核对；原 .drp 和截图发回来给 Claude 查。闸门过了再去掉 noindex、排进上线顺序；没过就撤下测试页。
 - 反馈框（12-28，Jiayi 要的）：页面上“遇到问题？告诉我们”，网页报错和转换报告旁边也有。内容存进 D1 的 `feedback` 表（functions/api/feedback.js；不含工程文件和文件名）。查看：`SELECT * FROM feedback WHERE site='openolder.com' AND status<>'done' ORDER BY id`；处理完把 status 改成 done。自动通知 12-29 接上（Jiayi 同意）：定时任务“网站异常报警（每 6 小时）”会报新反馈，报过的 status 改成 'notified'；处理完改成 'done'，所以查未处理的要用 status<>'done'。12-28 线上自测过一条（id 1，已标 done）。脚本网址带内容哈希，改了就立刻换新。以后要给别的页面用，把页面名加进 feedback.js 的 PAGES。
+- **正式版 12-30 做好，在分支 `drp-release`，没上线**：去掉测试提示和 noindex、只留英文、加常见问题和结构化数据、进站点地图和 llms.txt、各 Premiere 页的工具链接里多一条、开始计数（drp_ok、drp_fail、drp_convert_ok、drp_convert_fail）。npm test 58/58，四个 smoke failures: 0，电脑和手机截图看过。上线日期等 Jiayi 定；上线时把 build.mjs 里的 updated 改成当天、加 changelog、6 小时检查的事件表加上 drp_*。它会改动所有 Premiere 页的工具链接，所以算“一处”，单独上。
+- **片段均衡器仍没处理**：5 个样例都没有均衡器，三个 MIT 仓库和网上也没有格式记录，不能猜。页面和转换报告写明了这个限制和避开的办法。要解决需要两个小工程：21 里开了 6 段均衡器的 .drp，和 19 里开了 4 段的 .drp。
 - 收费：先不定。闸门过了、并看到有人用再定；Premiere 降级和 Ableton 页继续免费。
 - 日期：2026-12-28
 
