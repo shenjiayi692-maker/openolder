@@ -17,6 +17,8 @@
 | 首页、/premiere-27-to-2026/ | geo-prep | 1-05（1-04 复查没问题才上） | 页尾 “Sources” 小节，链到 Adobe 官方说明；首页副标题写明最早支持到 CS4，新增常见问题「能转多大的项目」；27→2026 一条常见问题的说法更正 |
 | 2026→2025、2026→2024、2026→2023、Production、/open-premiere-project-in-older-version/ | geo-prep | 接在上一条后面，逐页上 | 副标题第一句直接说清做什么 |
 | 两个报错页、/open-premiere-project-in-older-version/ | geo-prep | 接在上一条后面 | “Sources” 小节 |
+| 2026→2025 页 | geo-prep | 跟上面那条副标题一起 | “Sources” 小节：Adobe 首席产品经理的说明和官方 FAQ（12-30 加） |
+| 所有 Premiere 转换页（4 种语言） | feedback-prep | 1-07（1-04、1-05 没问题才上） | 点“没打开”弹出反馈框，代替邮件链接；页面文字不变 |
 | /prproj-to-xml/ | geo-prep | 1-18 以后 | 只加 “Sources” 小节。这页 12-18 改过，排名正在涨，先不碰 |
 | /ableton-12-to-11/、/fcpxml-to-xml/、/xml-to-fcpxml/ | geo-prep | 接在后面 | 句子旁的官方出处链接；Ableton 页写明 Live 11.3 或更新，补常见问题的结构化数据 |
 | 首页和英文内页的内链 | nav-prep 1/3 | geo-prep 上完之后 | 底部链接分两组、英文页页脚分四组、首页列出 5 个工具；各 Premiere 页用 “Premiere Pro downgrader” 链回首页 |
@@ -39,8 +41,6 @@ nav-prep 建在 geo-prep 上面，要按先后上。
 | Production 页标题里的 “Downgrade” 要不要改（可能在和首页抢词） | nav-prep 上线 4 周后 |
 | 批量和 Production 收费 | 1-28 月底汇总看使用次数；12-28 时批量 13 次、Production 0 次 |
 | Premiere 转 DaVinci Resolve 的报告 | 没排；12-14 时站内 0 次相关搜索，已有付费同款 |
-| Premiere 页点“没打开”后弹反馈框（代替邮件链接） | 12-30 提的，等 Jiayi 确认；最早 1-04 之后 |
-| 2026→2025 页补 Adobe 官方出处 | 12-30 提的，等 Jiayi 确认；跟 geo-prep 一起排 |
 | After Effects 工程降版本 | 没排；要新写引擎，还要真 AE 验证 |
 
 ## 三、评估过、不做（详细理由在 TODO.md 对应日期）
