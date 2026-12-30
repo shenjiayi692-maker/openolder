@@ -109,6 +109,8 @@ fs.writeFileSync(prodZip, Buffer.from(zipSync({
     await p3.waitForSelector('#result:not([hidden])', { timeout: 60000 });
     const opened = [];
     p3.on('request', (req) => { if (req.url().endsWith('/api/e') && /"opened"/.test(req.postData() || '')) opened.push(JSON.parse(req.postData()).d); });
+    let sent = null, answer = 500; // the endpoint is faked here; functions/api/feedback.js has its own tests
+    await p3.route('**/api/feedback', (r) => { sent = r.request().postDataJSON(); return r.fulfill({ status: answer, body: '' }); });
     for (const ans of ['yes', 'no']) {
       await Promise.all([p3.waitForEvent('download', { timeout: 60000 }), p3.click('#convert')]);
       await p3.waitForSelector('#after:not([hidden])');
@@ -117,9 +119,17 @@ fs.writeFileSync(prodZip, Buffer.from(zipSync({
     const tip = await p3.$eval('#tip', (e) => !e.hidden && e.querySelector('a').href);
     check('tip link after conversion', tip === 'https://ko-fi.com/jiayi0607', String(tip));
     const noMsg = await p3.textContent('#after-msg');
+    const boxOpen = await p3.$eval('#fb', (d) => d.open);
+    await p3.click('#fb [type=submit]'); const noKind = await p3.textContent('#fb .status');
+    await p3.selectOption('#fb select', 'wont_open'); await p3.click('#fb [type=submit]'); await p3.waitForFunction(() => /could not be sent/.test(document.querySelector('#fb .status').textContent));
+    answer = 201; await p3.click('#fb [type=submit]'); await p3.waitForFunction(() => /^Sent/.test(document.querySelector('#fb .status').textContent));
+    const mail = await p3.$eval('#fb .status a', (a) => a.href);
+    check('feedback box after "No"', boxOpen && /choose/.test(noKind) && sent.kind === 'wont_open' && sent.page === '/premiere-27-to-2026/' && /Converted: single:2026\nSaved with: 27/.test(sent.context) && !/fixture/.test(JSON.stringify(sent)) && mail.startsWith('mailto:hello@openolder.com'), JSON.stringify(sent).slice(0, 160));
+    await p3.click('#fb [data-close]');
+    check('feedback box closes', !(await p3.$eval('#fb', (d) => d.open)));
     await p3.click('#copy-link'); await p3.waitForTimeout(300);
     const copyTxt = await p3.textContent('#copy-link');
-    check('after: opened yes/no counted', opened.length === 2 && /^yes:/.test(opened[0]) && /^no:/.test(opened[1]) && /Email us/i.test(noMsg), opened.join(' | '));
+    check('after: opened yes/no counted', opened.length === 2 && /^yes:/.test(opened[0]) && /^no:/.test(opened[1]) && /Tell us what happened/.test(noMsg), opened.join(' | '));
     check('after: copy link', copyTxt === 'Link copied', copyTxt);
     // 5d. the same file chosen twice in a row is read again
     await p3.goto(BASE + '/');

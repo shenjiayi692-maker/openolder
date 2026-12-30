@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
+import fs from 'node:fs';
 import { onRequestPost } from '../functions/api/feedback.js';
 
 function d1() {
@@ -27,4 +28,20 @@ test('"it worked" needs no text, and a flood is stopped', async () => {
   assert.equal((await post(DB, { ...good, kind: 'works', message: '' })).status, 201);
   for (let i = 1; i < 200; i++) await post(DB, good);
   assert.equal((await post(DB, good)).status, 429);
+});
+
+test('every Premiere page may send feedback; the choice alone is enough except for "something else"', async () => {
+  const DB = d1();
+  const read = (f) => JSON.parse(fs.readFileSync(new URL('../src/' + f, import.meta.url), 'utf8'));
+  const slugs = read('pages.json').map((p) => p.slug);
+  for (const f of ['es', 'ja', 'pt']) { const l = read(`i18n/${f}.json`); for (const s of Object.keys(l.pages)) slugs.push([l.path, s].filter(Boolean).join('/')); }
+  assert.ok(slugs.length > 10);
+  for (const s of slugs) assert.equal((await post(DB, { page: s ? `/${s}/` : '/', kind: 'wont_open', message: '', email: '', context: '' })).status, 201, s);
+  assert.equal((await post(DB, { page: '/', kind: 'other', message: '' })).status, 400);
+  assert.equal((await post(DB, { kind: 'wont_open', message: 'no page' })).status, 400);
+});
+test('the translated feedback box has every text the English one has', () => {
+  const keys = [...new Set(fs.readFileSync(new URL('../src/app.js', import.meta.url), 'utf8').match(/\bfb[A-Z]\w*(?=: ')/g))];
+  assert.ok(keys.length >= 22, String(keys.length));
+  for (const f of ['es', 'ja', 'pt']) { const app = JSON.parse(fs.readFileSync(new URL(`../src/i18n/${f}.json`, import.meta.url), 'utf8')).app; for (const k of keys) assert.ok(app[k], `${f} ${k}`); }
 });

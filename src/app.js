@@ -12,7 +12,13 @@
     noStart: 'The converter could not start in this browser. Please update your browser (Chrome, Edge, Firefox or Safari) or try another one, then drop the file again.',
     crashed: 'The converter stopped, most likely because this project is too large for the memory available to this browser tab. Close other tabs and drop the file again; converting to 2026 needs the least memory.',
     untested: 'This project was saved by a Premiere release newer than Premiere {newest}. Converting it has not been tested yet, so the result may not open. Keep the original. If it fails, email hello@openolder.com: support for the new release is being added.',
-    thanksYes: 'Thanks! Good to know it works.', thanksNo: 'Sorry about that. Email us the project (it holds only the edit, no media) and we will look into it:', copied: 'Link copied',
+    thanksYes: 'Thanks! Good to know it works.', thanksNo: 'Sorry about that.', copied: 'Link copied',
+    fbOpen: 'Tell us what happened', fbTitle: 'What happened in Premiere?', fbKind: 'Problem', fbChoose: 'Choose one',
+    fbWont: 'Premiere showed an error and did not open it', fbCrash: 'Premiere crashed or froze', fbMissing: 'It opened, but something is missing or wrong', fbNotTried: 'I have not tried it yet', fbOther: 'Something else',
+    fbDetails: 'Details (optional)', fbHint: 'What did Premiere say? What is missing?', fbEmail: 'Email, if you want a reply', fbAlso: 'Also sent with your message',
+    fbNote: 'Your project is not sent. We keep your message and email only to fix the problem and answer you.', fbSend: 'Send', fbClose: 'Close',
+    fbPick: 'Please choose what happened.', fbWrite: 'Please write a few words about what happened.', fbBadMail: 'Please check the email address, or leave it empty.',
+    fbSending: 'Sending…', fbSent: 'Sent. Thank you! If you can, email us the project too (it holds only the edit, no media):', fbFail: 'It could not be sent. Please try again, or email hello@openolder.com.',
   }, window.OPENOLDER_I18N || {});
   const t = (k, v) => MSG[k].replace(/\{(\w+)\}/g, (_, n) => v[n]);
   const tErr = (m) => MSG.errors[m] || m;
@@ -69,20 +75,65 @@
   // After a successful conversion: ask whether the project opened (one anonymous yes/no count) and offer the
   // page link to keep or pass on. A tip link shows only when the build sets one (scripts/build.mjs TIP_URL).
   const after = $('#after'), afterQ = $('#after-q'), afterMsg = $('#after-msg');
-  let lastDone = '';
+  let lastDone = '', lastFrom = '';
   const showAfter = (mode, target) => {
     if (!after) return;
+    lastFrom = [...new Set(analysis.items.map((it) => it.version).filter(Boolean))].map(relName).join(', ');
     lastDone = `${mode}:${relName(target)}`;
     afterQ.hidden = false; afterMsg.hidden = true; afterMsg.textContent = '';
     if (CFG.tipUrl) { $('#tip-link').href = CFG.tipUrl; $('#tip').hidden = false; }
     after.hidden = false;
+  };
+  // Feedback box after "No, it did not open" (functions/api/feedback.js). Built only when needed, so the pages' own
+  // text does not change. The project and its file name are never sent; the visitor can read what is.
+  let fb = null;
+  const openFeedback = () => {
+    const context = [`Converted: ${lastDone}`, `Saved with: ${lastFrom}`, `Page language: ${document.documentElement.lang}`, `Browser: ${navigator.userAgent}`].join('\n');
+    if (!fb) {
+      const css = document.createElement('style');
+      css.textContent = '.fb{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-sizing:border-box;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);padding:22px}.fb::backdrop{background:rgba(0,0,0,.5)}.fb h2{margin:0 0 12px;font-size:1.15rem}.fb label{display:block;margin:12px 0 0;font-size:.92rem}.fb select,.fb textarea,.fb input{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:9px 10px;font:inherit;font-size:16px;color:var(--fg);background:var(--bg-soft);border:1px solid var(--line);border-radius:8px}.fb details{margin-top:12px;font-size:.88rem}.fb pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.8rem}.fb-hp{position:absolute;left:-9999px}';
+      document.head.append(css);
+      fb = document.createElement('dialog'); fb.id = 'fb'; fb.className = 'fb'; fb.setAttribute('aria-labelledby', 'fb-h');
+      const m = (k) => esc(MSG[k]);
+      fb.innerHTML = `<form method="dialog" novalidate><h2 id="fb-h">${m('fbTitle')}</h2>
+        <label>${m('fbKind')}<select name="kind"><option value="">${m('fbChoose')}</option><option value="wont_open">${m('fbWont')}</option><option value="crash">${m('fbCrash')}</option><option value="missing">${m('fbMissing')}</option><option value="not_tried">${m('fbNotTried')}</option><option value="other">${m('fbOther')}</option></select></label>
+        <label>${m('fbDetails')}<textarea name="message" rows="4" maxlength="4000" placeholder="${m('fbHint')}"></textarea></label>
+        <label>${m('fbEmail')}<input name="email" type="email" maxlength="254" autocomplete="email"></label>
+        <div class="fb-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <details><summary>${m('fbAlso')}</summary><pre></pre></details>
+        <p class="small muted">${m('fbNote')}</p><p class="status" role="status" aria-live="polite"></p>
+        <div class="actions"><button type="submit" class="btn-primary">${m('fbSend')}</button><button type="button" class="link" data-close>${m('fbClose')}</button></div></form>`;
+      document.body.append(fb);
+      const form = fb.querySelector('form'), out = fb.querySelector('.status'), send = form.querySelector('[type=submit]');
+      const say = (text, k) => { out.textContent = text; out.className = 'status ' + (k || ''); };
+      fb.querySelector('[data-close]').addEventListener('click', () => fb.close());
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const kind = form.kind.value;
+        if (!kind) return say(MSG.fbPick, 'error');
+        if (kind === 'other' && !form.message.value.trim()) return say(MSG.fbWrite, 'error');
+        if (!form.email.checkValidity()) return say(MSG.fbBadMail, 'error');
+        send.disabled = true; say(MSG.fbSending, 'busy');
+        try {
+          const r = await fetch('/api/feedback', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ page: location.pathname, kind, message: form.message.value, email: form.email.value, website: form.website.value, context: fb.querySelector('pre').textContent }) });
+          if (!r.ok) throw new Error(String(r.status));
+          form.reset(); say(MSG.fbSent, 'ok'); addReportLink(`converted to ${lastDone}, but the result did not open`, out);
+        } catch (_) { send.disabled = false; say(MSG.fbFail, 'error'); }
+      });
+    }
+    fb.querySelector('pre').textContent = context;
+    fb.querySelector('.status').textContent = ''; fb.querySelector('[type=submit]').disabled = false;
+    fb.showModal();
   };
   if (after) {
     after.querySelectorAll('[data-opened]').forEach((b) => b.addEventListener('click', () => {
       const yes = b.dataset.opened === 'yes';
       track('opened', `${yes ? 'yes' : 'no'}:${lastDone}`);
       afterQ.hidden = true; afterMsg.textContent = yes ? MSG.thanksYes : MSG.thanksNo; afterMsg.hidden = false;
-      if (!yes) addReportLink(`converted to ${lastDone}, but the result did not open`, afterMsg);
+      if (yes) return;
+      const again = document.createElement('button'); again.type = 'button'; again.className = 'link'; again.textContent = MSG.fbOpen;
+      again.addEventListener('click', openFeedback); afterMsg.append(' ', again);
+      openFeedback();
     }));
     $('#copy-link').addEventListener('click', async (e) => {
       const link = location.origin + location.pathname;
